@@ -315,8 +315,8 @@ android/app/src/main/assets
 
 # .ai
 .ai
+/docs/*
 graphify-out
-*.md
 !docs/colony_map_protocol.md
 
 # sciprt
