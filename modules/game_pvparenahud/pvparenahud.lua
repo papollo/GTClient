@@ -208,9 +208,24 @@ local function showFinish(data)
     end, FINISH_DISPLAY_TIME)
 end
 
+local function resetSession()
+    resetHud()
+    modules.game_skills.setArenaExperienceBonus(0)
+    modules.game_interface.StatsBar.setArenaExperienceBonus(0)
+end
+
 local function onExtendedOpcode(protocol, opcode, data)
     if opcode ~= PVP_ARENA_OPCODE or type(data) ~= 'table' or data.version ~= PROTOCOL_VERSION or
         type(data.action) ~= 'string' then
+        return
+    end
+
+    if data.action == 'experienceBonus' then
+        local percent = data.experiencePercent
+        if type(percent) == 'number' and percent >= 0 and percent < math.huge and percent == math.floor(percent) then
+            modules.game_skills.setArenaExperienceBonus(percent)
+            modules.game_interface.StatsBar.setArenaExperienceBonus(percent)
+        end
         return
     end
 
@@ -249,19 +264,19 @@ function init()
 
     ProtocolGame.registerExtendedJSONOpcode(PVP_ARENA_OPCODE, onExtendedOpcode)
     connect(g_game, {
-        onGameStart = resetHud,
-        onGameEnd = resetHud
+        onGameStart = resetSession,
+        onGameEnd = resetSession
     })
 end
 
 function terminate()
     disconnect(g_game, {
-        onGameStart = resetHud,
-        onGameEnd = resetHud
+        onGameStart = resetSession,
+        onGameEnd = resetSession
     })
     pcall(ProtocolGame.unregisterExtendedJSONOpcode, PVP_ARENA_OPCODE)
 
-    resetHud()
+    resetSession()
     if hudPanel then
         hudPanel:destroy()
         hudPanel = nil

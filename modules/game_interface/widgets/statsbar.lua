@@ -280,6 +280,31 @@ local function getStatsBarsIconContent()
     return iconContents
 end
 
+function StatsBar.setArenaExperienceBonus(percent)
+    for _, contentData in ipairs(getStatsBarsIconContent()) do
+        local content = contentData.content
+        local icon = content:getChildById('condition_exchange_arena_exp')
+        if percent > 0 then
+            if not icon then
+                icon = g_ui.createWidget('ConditionWidget', content)
+                icon:setId('condition_exchange_arena_exp')
+                icon:setImageSource('/images/icons/icon_experience')
+                icon:setImageSize(tosize('9 9'))
+                icon:setMarginRight(-1)
+                if contentData.loadIconTransparent then
+                    icon:setMarginTop(5)
+                    icon:setMarginLeft(2)
+                    icon:setMarginRight(-2)
+                end
+            end
+            icon:setTooltip(utf8ToCp1250(string.format(
+                '+%d%% doświadczenia z potworów za zwycięstwo w Exchange Place Arena.', percent)))
+        elseif icon then
+            icon:destroy()
+        end
+    end
+end
+
 local function toggleIcon(bitChanged)
     local contents = getStatsBarsIconContent()
 

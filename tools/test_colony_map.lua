@@ -44,7 +44,7 @@ end, function(id) forgotten[id] = true end)
 local function response(id, owner, seconds)
     return { version = 1, domain = 'territories', action = 'status',
         requestId = id, ok = true, data = { territories = {
-            { arenaId = 'exchange_square', owner = 'oldCamp', remainingSeconds = 99 },
+            { arenaId = 'exchange_place_arena', owner = 'oldCamp', remainingSeconds = 99 },
             { arenaId = 'old_mine_arena', owner = owner, remainingSeconds = seconds }
         } } }
 end
@@ -55,6 +55,7 @@ for _, owner in ipairs({ 'oldCamp', 'newCamp', 'swampCamp', 'neutral' }) do
     local seconds = owner == 'neutral' and 0 or 60
     assert(map.handleResponse(response(id, owner, seconds)))
     assert(map.getOwner() == owner)
+    assert(map.getOwner('exchange_place_arena') == 'oldCamp')
     assert(forgotten[id])
     assert(events[#events].cancelled, 'snapshot must not schedule background timers')
 end
@@ -64,6 +65,7 @@ map.reset()
 map.activate()
 map.handleResponse(response(stale, 'oldCamp', 60))
 assert(map.getOwner() == nil, 'old session response must be ignored')
+assert(map.getOwner('exchange_place_arena') == nil)
 map.handleResponse(response(tostring(serial), 'invalid', 60))
 assert(map.getOwner() == nil)
 map.activate()
@@ -209,12 +211,34 @@ for owner, color in pairs({ oldCamp = '#e05252', newCamp = '#528fe0',
     map.activate()
     map.handleResponse(response(tostring(serial), owner, owner == 'neutral' and 0 or 60))
     assert(mine.color == color)
-    assert(exchange.color == nil, 'response must not recolor exchange square')
+    assert(exchange.color == '#e05252', 'exchange must have its own owner color')
     for _, overlay in pairs(newImages) do
         assert(overlay.color == nil, 'response must not recolor inactive sectors')
         assert(overlay.imageWidth == canvas.width)
     end
 end
+for owner, color in pairs({ oldCamp = '#e05252', newCamp = '#528fe0', neutral = '#dddddd' }) do
+    map.activate()
+    local payload = response(tostring(serial), 'newCamp', 60)
+    payload.data.territories[1].owner = owner
+    payload.data.territories[1].remainingSeconds = owner == 'neutral' and 0 or 99
+    map.handleResponse(payload)
+    assert(exchange.color == color)
+    assert(mine.color == '#528fe0', 'exchange owner must not change mine owner')
+    move(550, 110)
+    assert(displayed and displayed:find('+15%', 1, true))
+    assert(not displayed:find('Terytorium niedost', 1, true))
+end
+map.activate()
+local malformed = response(tostring(serial), 'oldCamp', 60)
+malformed.data.territories[1].remainingSeconds = -1
+map.handleResponse(malformed)
+assert(map.getOwner('exchange_place_arena') == nil)
+assert(exchange.color == '#dddddd')
+map.activate()
+events[#events].callback()
+assert(map.getOwner('exchange_place_arena') == nil)
+assert(exchange.color == '#dddddd')
 map.activate()
 map.handleResponse(response(tostring(serial), 'oldCamp', 60))
 map.setZoom(2)

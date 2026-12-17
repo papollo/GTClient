@@ -7,7 +7,7 @@ local sectorNames = {
     free_mine = 'Wolna kopalnia', orc_lands = 'Ziemie orków', old_fortress = 'Stara forteca'
 }
 local ui, sendRequest, forgetRequest
-local requestId, timeoutEvent, owner, hoveredSector
+local requestId, timeoutEvent, owner, exchangeOwner, hoveredSector
 local zoom, centerX, centerY = 1, 0.5, 0.5
 local dragging = false
 
@@ -26,9 +26,16 @@ function ColonyMap.containsPoint(polygon, x, y)
     return inside
 end
 
-function ColonyMap.getOwner() return owner end
+function ColonyMap.getOwner(arenaId)
+    if arenaId == 'exchange_place_arena' then return exchangeOwner end
+    return owner
+end
 
 local function tooltip(sector)
+    if sector == 'exchange_square' then
+        return text(sectorNames[sector] .. '\n' .. (campNames[exchangeOwner] or 'Brak danych o kontroli') ..
+            '\nBonus dla członków obozu kontrolującego:\n+15% doświadczenia z potworów')
+    end
     if sectorNames[sector] then
         return text(sectorNames[sector] .. '\nTerytorium niedostępne do przejęcia')
     end
@@ -50,6 +57,7 @@ end
 local function render()
     if not ui then return end
     ui.mine:setImageColor(colors[owner] or colors.neutral)
+    ui.exchange:setImageColor(colors[exchangeOwner] or colors.neutral)
     if hoveredSector then g_tooltip.display(tooltip(hoveredSector)) end
 end
 
@@ -67,7 +75,7 @@ end
 
 function ColonyMap.reset()
     ColonyMap.deactivate()
-    owner = nil
+    owner, exchangeOwner = nil, nil
     ColonyMap.resetView()
     ColonyMap.clearHover()
     render()
@@ -196,7 +204,7 @@ function ColonyMap.activate()
         timeoutEvent = scheduleEvent(function()
             timeoutEvent = nil
             cancelRequest()
-            owner = nil
+            owner, exchangeOwner = nil, nil
             render()
         end, 5000)
     end
@@ -206,18 +214,22 @@ function ColonyMap.handleResponse(payload)
     if payload.domain ~= ColonyMap.DOMAIN then return false end
     if not requestId or payload.requestId ~= requestId then return true end
     cancelRequest()
-    owner = nil
+    owner, exchangeOwner = nil, nil
     if payload.version == 1 and payload.action == 'status' and payload.ok == true and
         type(payload.data) == 'table' and type(payload.data.territories) == 'table' then
         for _, territory in pairs(payload.data.territories) do
-            if type(territory) == 'table' and territory.arenaId == 'old_mine_arena' then
+            if type(territory) == 'table' and
+                (territory.arenaId == 'old_mine_arena' or territory.arenaId == 'exchange_place_arena') then
                 local seconds = territory.remainingSeconds
                 if colors[territory.owner] and type(seconds) == 'number' and seconds >= 0 and
                     seconds < math.huge and seconds == math.floor(seconds) and
                     ((territory.owner == 'neutral' and seconds == 0) or (territory.owner ~= 'neutral' and seconds > 0)) then
-                    owner = territory.owner
+                    if territory.arenaId == 'old_mine_arena' then
+                        owner = territory.owner
+                    else
+                        exchangeOwner = territory.owner
+                    end
                 end
-                break
             end
         end
     end

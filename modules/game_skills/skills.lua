@@ -6,6 +6,7 @@ local baseXpRate = 0
 local staminaMultiplier = 0
 local foodXpBoost = 0
 local alchemyXpBoost = 0
+local arenaExperienceBonus = 0
 
 local magicLevelBonusSkill = 0
 local oneHandedBonusSkill = 0
@@ -569,6 +570,7 @@ function offline()
     g_settings.setNode('skills-hide', skillSettings)
     resistValues = { fire = 0, ice = 0, physical = 0, poison = 0, armor = 0 }
     baseXpRate, staminaMultiplier, foodXpBoost, alchemyXpBoost = 0, 0, 0, 0
+    arenaExperienceBonus = 0
     magicLevelBonusSkill, oneHandedBonusSkill, twoHandedBonusSkill, bowBonusSkill, crossbowBonusSkill = 0, 0, 0, 0, 0
     SkillData.reset()
 end
@@ -679,16 +681,23 @@ function onAlchemyXpBoostChange(LocalPlayer, value)
     updateXpRate()
 end
 
+function setArenaExperienceBonus(percent)
+    arenaExperienceBonus = percent
+    updateXpRate()
+end
+
 function updateXpRate()
-    local total = ( baseXpRate * ( staminaMultiplier / 10.0) ) + foodXpBoost + alchemyXpBoost
+    local total = baseXpRate * (staminaMultiplier / 10.0 + (foodXpBoost + alchemyXpBoost) / 100) *
+        (1 + arenaExperienceBonus / 100)
     local tooltip = tr('XP Rate Breakdown:\n') ..
-                    tr('(Base * stamina) + food + alchemy\n') ..
+                    tr('Base * (stamina + food + alchemy) * arena\n') ..
                     tr('Base: %d%%\n', baseXpRate) ..
                     tr('Stamina: %.1fx\n', staminaMultiplier / 10.0) ..
                     tr('Food: %d%%\n', foodXpBoost) ..
-                    tr('Alchemy: %d%%', alchemyXpBoost)
+                    tr('Alchemy: %d%%\n', alchemyXpBoost) ..
+                    tr('Exchange Place Arena: +%d%%', arenaExperienceBonus)
 
-    setSkillValue('xpRate', total .. '%')
+    setSkillValue('xpRate', string.format('%.2f', total):gsub('%.?0+$', '') .. '%')
     local color = total > 150 and '#e5c300' or total > 100 and '#89F013' or total < 51 and '#e81a1a' or '#bbbbbb'
     setSkillColor('xpRate', color)
     setSkillRowTooltip('xpRate', tooltip)
