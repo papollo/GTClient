@@ -30,5 +30,25 @@ TutorialHints = {
         title = 'Training',
         image = '/game_tutorialpopup/images/training_tutorial_window.png',
         text = 'W obozach znajdują się trainery, na których można trenować umiejętności podczas pozostawania online. Po 15 minutach bezczynności postać zostanie automatycznie wylogowana.\n\nW pobliżu trainerów znajduje się również Offline Training Dummy. Po jego użyciu pojawi się okno pozwalające wybrać trenowaną umiejętność: broń jednoręczną, broń dwuręczną, łuki, kusze lub poziom magiczny. Po zatwierdzeniu wyboru postać zostanie wylogowana i rozpocznie trening offline.\n\nKażda postać może zgromadzić maksymalnie 12 godzin czasu treningu offline. Podczas treningu zapas jest zużywany w proporcji 1:1 — jedna minuta treningu zużywa jedną minutę zgromadzonego czasu.\n\nCzas treningu offline odnawia się również w proporcji 1:1, czyli jedna minuta bez korzystania z treningu przywraca jedną minutę zapasu. Czas ładuje się zarówno podczas gry online, jak i podczas zwykłego wylogowania bez aktywnego treningu. Pełne odnowienie pustego zapasu trwa 12 godzin.\n\nAby trening offline został naliczony, postać musi pozostać wylogowana przez co najmniej 10 minut.'
+    },
+    [7] = {
+        title = 'Chapter II',
+        image = '/game_tutorialpopup/images/chapter_2.png',
+        text = nil
+    },
+    [8] = {
+        title = 'Chapter III',
+        image = '/game_tutorialpopup/images/chapter_3.png',
+        text = nil
+    },
+    [9] = {
+        title = 'Chapter IV',
+        image = '/game_tutorialpopup/images/chapter_4.png',
+        text = nil
+    },
+    [10] = {
+        title = 'Chapter V',
+        image = '/game_tutorialpopup/images/chapter_5.png',
+        text = nil
     }
 }
