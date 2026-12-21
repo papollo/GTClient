@@ -125,5 +125,4 @@ MainWindow
     margin-bottom: 10
     width: 82
     height: 24
-    !text: tr('Zamknij')
     @onClick: modules.game_job_board.close()

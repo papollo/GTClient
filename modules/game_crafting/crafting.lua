@@ -78,7 +78,7 @@ local STATION_TITLES = {
     smith = 'Smithing',
     bowmaster = 'Bowcrafting',
     armorer = 'Armoring',
-    rune = 'Runecrafting',
+    rune = 'Rune upgrades',
     alchemy = 'Alchemy',
     cooking = 'Cooking'
 }
@@ -551,6 +551,7 @@ local function clearDetails()
     setBlockCode(nil)
     clearItem(ui.resultIcon)
     ui.resultName:setText('')
+    ui.craftButton:setText(tr('Craft'))
     ui.quantityPanel:hide()
     setQuantityControlsEnabled(false)
     ui.craftButton:setEnabled(false)
@@ -898,7 +899,7 @@ local function renderRequirement(requirement)
     local value = row:recursiveGetChildById('value')
     local status = row:recursiveGetChildById('status')
 
-    name:setText(requirement.name)
+    name:setText(tr(requirement.name))
     value:setText(string.format('%s / %s', tostring(requirement.current), tostring(requirement.required)))
     if requirement.enough then
         name:setColor(COLOR_NORMAL)
@@ -1062,6 +1063,7 @@ local function renderDetail(detail)
     end
 
     updateResultPreview(detail)
+    ui.craftButton:setText(tr(detail.recipeType == 'upgrade' and 'Upgrade' or 'Craft'))
     ui.craftButton:setEnabled(detail.canCraft and detail.maxQuantity >= selectedQuantity
         and not craftPending and not claimPending)
 end
@@ -1241,7 +1243,14 @@ local function validateCraftResultData(data)
         and data.producedCount == 0
 end
 
-local function getCraftResultFeedback(data)
+local function getCraftResultFeedback(data, recipeType)
+    if recipeType == 'upgrade' then
+        if data.resultCode == 'SUCCESS' then
+            return tr('Item upgraded successfully.')
+        elseif data.resultCode == 'CRAFT_FAILED' then
+            return tr('Upgrade attempt failed.')
+        end
+    end
     if data.resultCode ~= 'SUCCESS' and data.resultCode ~= 'PARTIAL_SUCCESS' then
         return getMessage(data.resultCode)
     end
@@ -1267,6 +1276,7 @@ local function handleCraftResult(data)
         return
     end
 
+    local recipeType = selectedDetail and selectedDetail.recipeType
     local previousRecipeId = selectedRecipeId
     local previousQuantity = selectedQuantity
     craftPending = false
@@ -1310,7 +1320,7 @@ local function handleCraftResult(data)
         ui.detailScrollbar:setValue(0)
         setCraftingTab('queue')
     end
-    setFeedback(getCraftResultFeedback(data), color)
+    setFeedback(getCraftResultFeedback(data, recipeType), color)
 end
 
 local function validateClaimResultData(data)

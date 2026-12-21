@@ -1,6 +1,25 @@
--- Opcode 205 (daily job board): request `accept:<category>`; response JSON has action, open, message and offers with requirements and rewards.
+-- Opcode 205 (daily job board): request `accept:<category>`.
+-- Response JSON has action, open, language, message and offers with requirements and rewards.
 local JOB_BOARD_OPCODE = 205
 local categories = { smithing = true, alchemy = true, cooking = true, bowmaster = true }
+local labels = {
+    pl = {
+        title = 'Tablica ogłoszeń',
+        intro = 'Codzienne zlecenia od mieszkańców kolonii',
+        accept = 'Przyjmij',
+        close = 'Zamknij',
+        empty = 'Nie ma już wolnych ogłoszeń.',
+        rewards = 'Nagroda: %d PD, %s x %d'
+    },
+    en = {
+        title = 'Job board',
+        intro = 'Daily jobs from the people of the colony',
+        accept = 'Accept',
+        close = 'Close',
+        empty = 'There are no jobs left to accept.',
+        rewards = 'Reward: %d XP, %s x %d'
+    }
+}
 local window
 local offersPanel
 local feedbackLabel
@@ -30,7 +49,7 @@ local function isOffer(offer)
     return true
 end
 
-local function renderOffer(offer)
+local function renderOffer(offer, text)
     local card = g_ui.createWidget('JobBoardOffer', offersPanel)
     card:setId(offer.category)
     card:getChildById('npc'):setText(displayText(offer.categoryName .. ' - ' .. offer.npcName))
@@ -45,11 +64,11 @@ local function renderOffer(offer)
         requirementLines[#requirementLines + 1] = string.format('%s x %d', requirement.name, requirement.count)
     end
     card:getChildById('requirements'):setText(displayText(table.concat(requirementLines, '  •  ')))
-    card:getChildById('rewards'):setText(displayText(string.format('Nagroda: %d exp, %s x %d',
+    card:getChildById('rewards'):setText(displayText(string.format(text.rewards,
         tonumber(offer.rewards.experience) or 0, offer.rewards.itemName or '', tonumber(offer.rewards.itemCount) or 0)))
 
     local accept = card:getChildById('accept')
-    accept:setText('Przyjmij')
+    accept:setText(displayText(text.accept))
     accept:setEnabled(not pending[offer.category])
     card:setHeight(116 + descriptionHeight - 22)
 end
@@ -65,14 +84,19 @@ local function onJobBoardOpcode(protocol, opcode, message)
         end
     end
 
+    local text = labels[message.language] or labels.pl
+    window:setText(displayText(text.title))
+    window:getChildById('intro'):setText(displayText(text.intro))
+    window:getChildById('closeButton'):setText(displayText(text.close))
+
     pending = {}
     offersPanel:destroyChildren()
     for _, offer in ipairs(message.offers) do
-        renderOffer(offer)
+        renderOffer(offer, text)
     end
     if #message.offers == 0 then
         local emptyLabel = g_ui.createWidget('Label', offersPanel)
-        emptyLabel:setText(displayText('Nie ma już wolnych ogłoszeń.'))
+        emptyLabel:setText(displayText(text.empty))
         emptyLabel:setColor('#D9C68C')
         emptyLabel:setTextAlign(AlignCenter)
         emptyLabel:setTextWrap(true)
@@ -91,8 +115,6 @@ function init()
     window = g_ui.loadUI('/game_job_board/job_board', g_ui.getRootWidget())
     offersPanel = window:getChildById('offers')
     feedbackLabel = window:getChildById('feedback')
-    window:setText(displayText('Tablica ogłoszeń'))
-    window:getChildById('intro'):setText(displayText('Codzienne zlecenia od mieszkańców kolonii'))
     window:hide()
     ProtocolGame.registerExtendedJSONOpcode(JOB_BOARD_OPCODE, onJobBoardOpcode)
     connect(g_game, { onGameEnd = onGameEnd })

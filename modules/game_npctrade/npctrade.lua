@@ -40,6 +40,68 @@ selectedItem = nil
 
 cancelNextRelease = nil
 
+local NPC_TRADE_LIMIT_OPCODE = 224
+local NPC_TRADE_LIMIT_DOMAIN = 'npc_trade'
+local strictShopSession
+local limitItemId
+local purchaseLimit
+local limitPollingEvent
+local requestId = 0
+local lastLimitResponse = 0
+
+local function requestPurchaseLimit()
+    if not strictShopSession or getCurrentTradeType() ~= BUY or not selectedItem then
+        return
+    end
+    local protocol = g_game.getProtocolGame()
+    if not protocol then
+        return
+    end
+    requestId = requestId + 1
+    local request = string.format('%s:limit:%d:%d:%d',
+        NPC_TRADE_LIMIT_DOMAIN, strictShopSession, selectedItem.ptr:getId(), requestId)
+    protocol:sendExtendedOpcode(NPC_TRADE_LIMIT_OPCODE, request)
+end
+
+local function clearPurchaseLimit()
+    limitItemId = nil
+    purchaseLimit = nil
+    lastLimitResponse = requestId
+end
+
+local function resetShopLimits()
+    if limitPollingEvent then
+        removeEvent(limitPollingEvent)
+        limitPollingEvent = nil
+    end
+    strictShopSession = nil
+    clearPurchaseLimit()
+end
+
+local function onShopLimitOpcode(_, _, data)
+    if type(data) ~= 'table' or data.domain ~= NPC_TRADE_LIMIT_DOMAIN then
+        return
+    end
+    if data.action == 'open' and type(data.session) == 'number' then
+        resetShopLimits()
+        strictShopSession = data.session
+        buyWithBackpack:setVisible(false)
+        ignoreCapacity:setVisible(false)
+        refreshPlayerGoods()
+        -- Moving an item between closed bags can change the number of free
+        -- slots without a capacity or container update reaching the client.
+        limitPollingEvent = cycleEvent(requestPurchaseLimit, 500)
+    elseif data.action == 'limit' and strictShopSession and data.session == strictShopSession
+        and data.itemId == limitItemId and type(data.requestId) == 'number'
+        and data.requestId > lastLimitResponse and type(data.maxAmount) == 'number' then
+        lastLimitResponse = data.requestId
+        purchaseLimit = math.max(0, math.min(100, math.floor(data.maxAmount)))
+        if selectedItem and getCurrentTradeType() == BUY then
+            refreshItem(selectedItem)
+        end
+    end
+end
+
 function init()
     npcWindow = g_ui.displayUI('npctrade')
     npcWindow:setVisible(false)
@@ -90,12 +152,15 @@ function init()
         onFreeCapacityChange = onFreeCapacityChange,
         onInventoryChange = onInventoryChange
     })
+    ProtocolGame.registerExtendedJSONOpcode(NPC_TRADE_LIMIT_OPCODE, onShopLimitOpcode)
 
     initialized = true
 end
 
 function terminate()
     initialized = false
+    resetShopLimits()
+    ProtocolGame.unregisterExtendedJSONOpcode(NPC_TRADE_LIMIT_OPCODE)
     npcWindow:destroy()
 
     disconnect(g_game, {
@@ -126,6 +191,7 @@ function show()
 end
 
 function hide()
+    resetShopLimits()
     npcWindow:hide()
 end
 
@@ -134,7 +200,6 @@ function onItemBoxChecked(widget)
         local item = widget.item
         selectedItem = item
         refreshItem(item)
-        tradeButton:enable()
 
         if getCurrentTradeType() == SELL then
             quantityScroll:setValue(quantityScroll:getMaximum())
@@ -155,8 +220,8 @@ function onTradeTypeChange(radioTabs, selected, deselected)
     deselected:setOn(false)
 
     local currentTradeType = getCurrentTradeType()
-    buyWithBackpack:setVisible(currentTradeType == BUY)
-    ignoreCapacity:setVisible(currentTradeType == BUY)
+    buyWithBackpack:setVisible(currentTradeType == BUY and not strictShopSession)
+    ignoreCapacity:setVisible(currentTradeType == BUY and not strictShopSession)
     ignoreEquipped:setVisible(currentTradeType == SELL)
     showAllItems:setVisible(currentTradeType == SELL)
     sellAllButton:setVisible(currentTradeType == SELL)
@@ -166,9 +231,15 @@ function onTradeTypeChange(radioTabs, selected, deselected)
 end
 
 function onTradeClick()
+    if not selectedItem or quantityScroll:getValue() < 1 then
+        return
+    end
     if getCurrentTradeType() == BUY then
-        g_game.buyItem(selectedItem.ptr, quantityScroll:getValue(), ignoreCapacity:isChecked(),
-                       buyWithBackpack:isChecked())
+        if strictShopSession and (not purchaseLimit or quantityScroll:getValue() > purchaseLimit) then
+            return
+        end
+        g_game.buyItem(selectedItem.ptr, quantityScroll:getValue(), not strictShopSession and ignoreCapacity:isChecked(),
+                       not strictShopSession and buyWithBackpack:isChecked())
     else
         g_game.sellItem(selectedItem.ptr, quantityScroll:getValue(), ignoreEquipped:isChecked())
     end
@@ -233,10 +304,11 @@ end
 function setShowYourCapacity(state)
     capacityDesc:setVisible(state)
     capacityLabel:setVisible(state)
-    ignoreCapacity:setVisible(state)
+    ignoreCapacity:setVisible(state and not strictShopSession)
 end
 
 function clearSelectedItem()
+    clearPurchaseLimit()
     nameLabel:clearText()
     weightLabel:clearText()
     priceLabel:clearText()
@@ -264,7 +336,7 @@ function getItemPrice(item, single)
         amount = quantityScroll:getValue()
     end
     if getCurrentTradeType() == BUY then
-        if buyWithBackpack:isChecked() then
+        if not strictShopSession and buyWithBackpack:isChecked() then
             if item.ptr:isStackable() then
                 return item.price * amount + 20
             else
@@ -297,7 +369,7 @@ end
 function canTradeItem(item)
     if getCurrentTradeType() == BUY then
         return
-            (ignoreCapacity:isChecked() or (not ignoreCapacity:isChecked() and playerFreeCapacity >= item.weight)) and
+            (playerFreeCapacity >= item.weight or (not strictShopSession and ignoreCapacity:isChecked())) and
                 playerMoney >= getItemPrice(item, true)
     else
         return getSellQuantity(item.ptr) > 0
@@ -308,18 +380,30 @@ function refreshItem(item)
     nameLabel:setText(item.name)
 
     if getCurrentTradeType() == BUY then
-        local capacityMaxCount = math.floor(playerFreeCapacity / item.weight)
-        if ignoreCapacity:isChecked() then
-            capacityMaxCount = 65535
+        local finalCount
+        if strictShopSession then
+            if limitItemId ~= item.ptr:getId() then
+                clearPurchaseLimit()
+                limitItemId = item.ptr:getId()
+                requestPurchaseLimit()
+            end
+            local capacityMaxCount = item.weight > 0 and math.floor(playerFreeCapacity / item.weight) or getMaxAmount()
+            local priceMaxCount = math.floor(playerMoney / item.price)
+            finalCount = math.max(0, math.min(purchaseLimit or 0, capacityMaxCount, priceMaxCount))
+        else
+            local capacityMaxCount = getMaxAmount()
+            if item.weight > 0 and not ignoreCapacity:isChecked() then
+                capacityMaxCount = math.floor(playerFreeCapacity / item.weight)
+            end
+            local priceMaxCount = math.floor(playerMoney / getItemPrice(item, true))
+            finalCount = math.max(0, math.min(getMaxAmount(), priceMaxCount, capacityMaxCount))
         end
-        local priceMaxCount = math.floor(playerMoney / getItemPrice(item, true))
-        local finalCount = math.max(0, math.min(getMaxAmount(), math.min(priceMaxCount, capacityMaxCount)))
-        quantityScroll:setMinimum(1)
-        quantityScroll:setMaximum(finalCount)
+        quantityScroll:setRange(finalCount > 0 and 1 or 0, finalCount)
     else
-        quantityScroll:setMinimum(1)
-        quantityScroll:setMaximum(math.max(0, math.min(getMaxAmount(), getSellQuantity(item.ptr))))
+        local finalCount = math.max(0, math.min(getMaxAmount(), getSellQuantity(item.ptr)))
+        quantityScroll:setRange(finalCount > 0 and 1 or 0, finalCount)
     end
+    tradeButton:setEnabled(quantityScroll:getMaximum() > 0)
 
     onQuantityValueChange(quantityScroll:getValue())
 
@@ -412,6 +496,9 @@ function refreshPlayerGoods()
 end
 
 function onOpenNpcTrade(items)
+    resetShopLimits()
+    buyWithBackpack:setVisible(getCurrentTradeType() == BUY)
+    ignoreCapacity:setVisible(getCurrentTradeType() == BUY)
     tradeItems[BUY] = {}
     tradeItems[SELL] = {}
 
