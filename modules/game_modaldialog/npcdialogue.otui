@@ -1,0 +1,81 @@
+NpcDialogueText < Label
+  font: npc-dialogue-20px
+  text-wrap: true
+  text-vertical-auto-resize: true
+
+NpcDialogueSpeaker < NpcDialogueText
+  color: #e8c98d
+  text-align: center
+  padding-bottom: 6
+
+NpcDialogueSpeech < NpcDialogueText
+  color: #fff0d6
+  text-align: center
+
+NpcDialogueChoice < NpcDialogueText
+  phantom: false
+  focusable: true
+  background-color: alpha
+  color: #f5e7cc
+  text-align: left
+  text-offset: 12 0
+  padding-top: 5
+  padding-bottom: 5
+  border-width-left: 2
+  border-color-left: alpha
+
+  $hover:
+    background-color: #b4986440
+    color: #fff7e6
+
+  $focus:
+    background-color: #b4986466
+    border-color-left: #c5a36d
+    color: #fff7e6
+
+NpcDialoguePanel < Panel
+  background-color: #1b1511f0
+  border-width: 1
+  border-color: #b6925ac0
+  padding: 14
+  focusable: false
+  phantom: false
+  @onMousePress: return true
+  @onMouseRelease: return true
+  @onMouseWheel: return true
+
+  UIScrollArea
+    id: content
+    anchors.fill: parent
+    layout: verticalBox
+    vertical-scrollbar: scrollbar
+    auto-focus: none
+    focusable: false
+
+  VerticalQtScrollBar
+    id: scrollbar
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    step: 28
+    focusable: false
+    visible: false
+
+UIWidget
+  id: npcDialogue
+  anchors.fill: parent
+  focusable: false
+  phantom: true
+
+  NpcDialoguePanel
+    id: speechPanel
+    background-color: #161513f2
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12
+
+  NpcDialoguePanel
+    id: repliesPanel
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 12

@@ -5,6 +5,6 @@ Module
   website: https://github.com/edubart/otclient
   sandboxed: true
   dependencies: [ game_interface ]
-  scripts: [ modaldialog ]
+  scripts: [ modaldialog, npcdialogue ]
   @onLoad: init()
   @onUnload: terminate()

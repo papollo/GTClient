@@ -1,0 +1,9 @@
+// Source Sans 3 Semibold 3.052R, rasterized at 20 px in Windows-1250 order.
+// https://github.com/adobe-fonts/source-sans/tree/3.052R
+Font
+  name: npc-dialogue-20px
+  texture: npc-dialogue-20px
+  height: 24
+  glyph-size: 24 24
+  spacing: 1 0
+  space-width: 4

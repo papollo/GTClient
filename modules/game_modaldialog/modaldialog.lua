@@ -1,6 +1,10 @@
 modalDialog = nil
 
+-- GothicTalesOTS reserves modal window 1 for NPC conversations.
+local NPC_DIALOGUE_ID = 1
+
 function init()
+    g_fonts.importFont('fonts/npc-dialogue-20px')
     g_ui.importStyle('modaldialog')
 
     connect(g_game, {
@@ -19,11 +23,17 @@ function terminate()
         onModalDialog = onModalDialog,
         onGameEnd = destroyDialog
     })
+
+    if modalDialog and modalDialog:getId() == 'npcDialogue' then
+        destroyDialog()
+    end
 end
 
 function destroyDialog()
     if modalDialog then
-        modalDialog:destroy()
+        if not modalDialog:isDestroyed() then
+            modalDialog:destroy()
+        end
         modalDialog = nil
     end
 end
@@ -32,6 +42,13 @@ function onModalDialog(id, title, message, buttons, enterButton, escapeButton, c
     -- priority parameter is unused, not sure what its use is.
     if modalDialog then
         return
+    end
+
+    if id == NPC_DIALOGUE_ID then
+        modalDialog = createNpcDialogue(id, title, message, buttons, enterButton, escapeButton, choices)
+        if modalDialog then
+            return
+        end
     end
 
     modalDialog = g_ui.createWidget('ModalDialog', rootWidget)
