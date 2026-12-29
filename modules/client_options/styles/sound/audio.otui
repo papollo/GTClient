@@ -1,7 +1,7 @@
 UIWidget
   anchors.fill: parent
   visible: false
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
@@ -11,12 +11,12 @@ UIWidget
       id: enableAudio
       !text: tr('Enable audio')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
     margin-top: 7
-    height: 44
+    height: 46
   
     OptionCheckBox
       id: enableMusicSound

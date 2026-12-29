@@ -1,7 +1,7 @@
 UIWidget
   anchors.fill: parent
   visible: false
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
@@ -12,7 +12,7 @@ UIWidget
       !text: tr('Show connection ping')
       !tooltip: tr('Display connection speed to the server (milliseconds)')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -31,7 +31,7 @@ UIWidget
       $mobile:
         visible: false
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -42,7 +42,7 @@ UIWidget
       id: autoChaseOverride
       !text: tr('Allow auto chase override')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -53,7 +53,7 @@ UIWidget
       id: moveStack
       !text: tr('Move stacks directly')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -65,7 +65,7 @@ UIWidget
       !text: tr('Enable smart walking')
       !tooltip: tr('Will detect when to use diagonal step based on the\nkeys you are pressing')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -76,7 +76,7 @@ UIWidget
       id: openMaximized
       !text: tr('Open containers maximized')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -87,7 +87,7 @@ UIWidget
       id: displayText
       !text: tr('Display text messages')
       
-  SmallReversedQtPanel
+  OptionPanel
     id: hotkeyDelay_label
     anchors.left: parent.left
     anchors.right: parent.right
@@ -106,7 +106,7 @@ UIWidget
         local value = modules.client_options.getOption('hotkeyDelay')
         self:setText(tr('Hotkey delay: %dms', value))
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -124,7 +124,7 @@ UIWidget
         local value = modules.client_options.getOption('walkTurnDelay')
         self:setText(tr('Walk delay after turn: %dms', value))
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -142,7 +142,7 @@ UIWidget
         local value = modules.client_options.getOption('walkTeleportDelay')
         self:setText(tr('Walk delay after turn: %dms', value))
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -160,7 +160,7 @@ UIWidget
         local value = modules.client_options.getOption('walkStairsDelay')
         self:setText(tr('Walk delay after turn: %dms', value))
 
-  QtButton
+  GothicButton
     id: hotkeysButton
     !text: tr('Hotkeys Manager')
     @onClick: modules.game_hotkeys.show()
@@ -168,4 +168,4 @@ UIWidget
     anchors.left: parent.left
     margin-top: 12
 
-    size: 120 20
+    size: 150 26

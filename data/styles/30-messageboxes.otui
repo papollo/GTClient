@@ -143,3 +143,56 @@ MessageBoxShopWindow < UIMessageBox
     anchors.bottom: parent.bottom
     margin-top: 12
     margin-right: 10
+
+GothicMessageBox < UIMessageBox
+  size: 300 160
+  image-source: /images/ui/gothic-window
+  image-border: 52
+  anchors.centerIn: parent
+  draggable: false
+
+  UIWidget
+    id: miniwindowTopBar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.left: parent.left
+    height: 40
+    phantom: true
+
+  GothicLabel
+    id: title
+    font: npc-dialogue-20px
+    color: #e8c98d
+    text-align: center
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 14
+    height: 26
+
+  GothicLabel
+    id: content
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    text-wrap: true
+    text-auto-resize: true
+    margin-top: 50
+
+  GothicSeparator
+    id: separator
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: content.bottom
+    margin-top: 12
+    margin-right: 20
+    margin-left: 20
+
+  UIWidget
+    id: holder
+    anchors.right: separator.right
+    anchors.left: separator.left
+    anchors.top: separator.bottom
+    anchors.bottom: parent.bottom
+    margin-top: 10
+    margin-left: 14
+    margin-right: 14

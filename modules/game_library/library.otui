@@ -272,7 +272,7 @@ LibraryDropSourceItem < UIWidget
   size: 116 44
   background-color: #33251c
   border-width: 1
-  border-color: #626A72
+  border-color: #543c2a
 
   GothicItemFrame
     id: iconBackground
@@ -302,7 +302,7 @@ LibraryDropSourceItem < UIWidget
 
   $hover:
     background-color: #463221
-    border-color: #91B7D0
+    border-color: #a28154
 
 LibraryDropSourceCategoryLabel < GothicLabel
   size: 360 18

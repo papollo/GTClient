@@ -1,7 +1,7 @@
 UIWidget
   anchors.fill: parent
   visible: false
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
@@ -12,7 +12,7 @@ UIWidget
       id: displayNames
       !text: tr('Display creature names')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -23,7 +23,7 @@ UIWidget
       id: displayHealth
       !text: tr('Display creature health bars')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -34,7 +34,7 @@ UIWidget
       id: displayMana
       !text: tr('Display player mana bar')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -53,7 +53,7 @@ UIWidget
       $!mobile:
         visible: false
       
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -66,7 +66,7 @@ UIWidget
       &maximumScrollValue: 5
       &scrollSize: 21
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -79,7 +79,7 @@ UIWidget
       &maximumScrollValue: 9
       &scrollSize: 21
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -93,7 +93,7 @@ UIWidget
       &maximumScrollValue: 9
       &scrollSize: 21
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom

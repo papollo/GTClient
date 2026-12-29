@@ -1,74 +1,76 @@
 HotkeyListLabel < UILabel
-  font: verdana-11px-monochrome
+  height: 19
+  font: source-sans-3-14px
+  color: #f5e7cc
   background-color: alpha
-  text-offset: 2 0
+  text-offset: 4 0
   focusable: true
   phantom: false
 
   $focus:
-    background-color: #ffffff22
+    background-color: #523b27
 
-MainWindow
+GothicDialogWindow
   id: hotkeysWindow
   !text: tr('Hotkeys')
-  size: 340 470
+  size: 400 566
 
   @onEnter: modules.game_hotkeys.ok()
   @onEscape: modules.game_hotkeys.cancel()
 
-  Label
+  GothicLabel
     id: currentHotkeysLabel
     !text: tr('Current hotkeys') .. ':'
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
 
-  VerticalScrollBar
-    id: currentHotkeysScrollBar
-    height: 150
-    anchors.top: parent.top
-    anchors.right: parent.right
-    step: 14
-    pixels-scroll: true
-
-  TextList
+  GothicTextList
     id: currentHotkeys
     vertical-scrollbar: currentHotkeysScrollBar
     anchors.left: parent.left
-    anchors.right: prev.left
-    anchors.top: prev.top
-    anchors.bottom: prev.bottom
+    anchors.right: parent.right
+    anchors.top: currentHotkeysLabel.bottom
+    margin-top: 4
+    height: 150
     focusable: false
 
-  Button
+  GothicVerticalScrollBar
+    id: currentHotkeysScrollBar
+    anchors.top: currentHotkeys.top
+    anchors.bottom: currentHotkeys.bottom
+    anchors.right: currentHotkeys.right
+    step: 19
+
+  GothicButton
     id: resetButton
-    width: 96
+    size: 110 26
     !text: tr('Reset All')
     anchors.left: parent.left
     anchors.top: next.top
     @onClick: modules.game_hotkeys.reset()
     margin-right: 10
 
-  Button
+  GothicButton
     id: addHotkeyButton
     !text: tr('Add')
-    width: 64
+    size: 84 26
     anchors.right: next.left
     anchors.top: next.top
     margin-right: 5
     @onClick: modules.game_hotkeys.addHotkey()
 
-  Button
+  GothicButton
     id: removeHotkeyButton
     !text: tr('Remove')
-    width: 64
+    size: 84 26
     enabled: false
     anchors.right: parent.right
     anchors.top: currentHotkeys.bottom
     margin-top: 8
     @onClick: modules.game_hotkeys.removeHotkey()
 
-  Label
+  GothicLabel
     id: hotKeyActionLabel
     !text: tr('Hotkey Action') .. ':'
     enable: false
@@ -77,7 +79,7 @@ MainWindow
     anchors.top: prev.bottom
     margin-top: 10
 
-  ComboBox
+  GothicComboBox
     id: hotkeyActionCombo
     enabled: false
     anchors.left: parent.left
@@ -86,7 +88,7 @@ MainWindow
     margin-top: 2
     mouse-scroll: false
 
-  Label
+  GothicLabel
     id: hotKeyTextLabel
     !text: tr('Edit hotkey text') .. ':'
     enable: false
@@ -95,7 +97,7 @@ MainWindow
     anchors.top: prev.bottom
     margin-top: 10
 
-  TextEdit
+  GothicTextEdit
     id: hotkeyText
     enabled: false
     anchors.left: parent.left
@@ -104,7 +106,7 @@ MainWindow
     margin-top: 2
     @onTextChange: modules.game_hotkeys.onHotkeyTextChange(self:getText())
 
-  CheckBox
+  GothicCheckBox
     id: sendAutomatically
     !text: tr('Send automatically')
     anchors.left: parent.left
@@ -120,21 +122,25 @@ MainWindow
     anchors.top: prev.bottom
     margin-top: 10
     virtual: true
+    image-source: none
+    background-color: #1b1410
+    border-width: 1
+    border-color: #75583b
 
-  Button
+  GothicButton
     id: selectObjectButton
     !text: tr('Select object')
-    width: 128
+    size: 155 26
     enabled: false
     anchors.left: prev.right
     anchors.top: prev.top
     margin-left: 10
     @onClick: modules.game_hotkeys.startChooseItem()
 
-  Button
+  GothicButton
     id: clearObjectButton
     !text: tr('Clear object')
-    width: 128
+    size: 155 26
     enabled: false
     anchors.left: prev.left
     anchors.right: prev.right
@@ -142,10 +148,10 @@ MainWindow
     margin-top: 2
     @onClick: modules.game_hotkeys.clearObject()
 
-  ButtonBox
+  GothicToggleButton
     id: useOnSelf
     !text: tr('Use on yourself')
-    width: 128
+    size: 155 26
     enabled: false
     anchors.left: selectObjectButton.right
     anchors.right: parent.right
@@ -153,10 +159,10 @@ MainWindow
     checked: false
     margin-left: 10
 
-  ButtonBox
+  GothicToggleButton
     id: useOnTarget
     !text: tr('Use on target')
-    width: 128
+    size: 155 26
     enabled: false
     anchors.left: prev.left
     anchors.right: parent.right
@@ -164,10 +170,10 @@ MainWindow
     checked: false
     margin-top: 2
 
-  ButtonBox
+  GothicToggleButton
     id: useWith
     !text: tr('With crosshair')
-    width: 128
+    size: 155 26
     enabled: false
     anchors.left: prev.left
     anchors.right: parent.right
@@ -175,37 +181,38 @@ MainWindow
     checked: false
     margin-top: 2
 
-  HorizontalSeparator
+  GothicSeparator
     id: separator
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: next.top
     margin-bottom: 10
 
-  Button
+  GothicButton
     id: okButton
     !text: tr('Ok')
-    width: 64
+    size: 84 26
     anchors.right: next.left
     anchors.bottom: parent.bottom
     @onClick: modules.game_hotkeys.ok()
     margin-right: 10
 
-  Button
+  GothicButton
     id: cancelButton
+    margin-right: 24
     !text: tr('Cancel')
-    width: 64
+    size: 84 26
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: modules.game_hotkeys.cancel()
 
-HotkeyAssignWindow < MainWindow
+HotkeyAssignWindow < GothicDialogWindow
   id: assignWindow
   !text: tr('Button Assign')
-  size: 360 150
+  size: 460 178
   @onEscape: self:destroy()
 
-  Label
+  GothicLabel
     !text: tr('Please, press the key you wish to add onto your hotkeys manager')
     anchors.left: parent.left
     anchors.right: parent.right
@@ -213,7 +220,7 @@ HotkeyAssignWindow < MainWindow
     text-auto-resize: true
     text-align: left
 
-  Label
+  GothicLabel
     id: comboPreview
     !text: tr('Current hotkey to add: %s', 'none')
     anchors.horizontalCenter: parent.horizontalCenter
@@ -221,26 +228,27 @@ HotkeyAssignWindow < MainWindow
     margin-top: 10
     text-auto-resize: true
 
-  HorizontalSeparator
+  GothicSeparator
     id: separator
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: next.top
     margin-bottom: 10
 
-  Button
+  GothicButton
     id: addButton
     !text: tr('Add')
-    width: 64
+    size: 84 26
     anchors.right: next.left
     anchors.bottom: parent.bottom
     margin-right: 10
     @onClick: modules.game_hotkeys.hotkeyCaptureOk(self:getParent(), self:getParent():getChildById('comboPreview').keyCombo)
 
-  Button
+  GothicButton
     id: cancelButton
+    margin-right: 24
     !text: tr('Cancel')
-    width: 64
+    size: 84 26
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: self:getParent():destroy()

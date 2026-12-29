@@ -5,8 +5,8 @@ SpelllistSettings = {
             width = 32,
             height = 32
         },
-        spellListWidth = 210,
-        spellWindowWidth = 550,
+        spellListWidth = 250,
+        spellWindowWidth = 650,
         spellOrder = {
            'Jump - up',
            'Jump - down',

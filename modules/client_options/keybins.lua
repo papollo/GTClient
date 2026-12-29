@@ -390,7 +390,7 @@ end
 function addKeybind(category, action, primary, secondary)
     local displayAction = displayKeybindAction(action)
     local rawText = string.format('%s: %s', category, displayAction)
-    local text = string.format('[color=#ffffff]%s:[/color] %s', category, displayAction)
+    local text = string.format('[color=#e8c98d]%s:[/color] %s', category, displayAction)
     local tooltip = nil
 
     if rawText:len() > actionNameLimit then
@@ -402,17 +402,17 @@ function addKeybind(category, action, primary, secondary)
     local row = panels.keybindsPanel.tablePanel.keybinds:addRow({ {
         coloredText = {
             text = text,
-            color = '#c0c0c0'
+            color = '#f5e7cc'
         },
         width = 286
     }, {
-        style = 'VerticalSeparator'
+        style = 'KeybindsVerticalSeparator'
     }, {
         style = 'EditableKeybindsTableColumn',
         text = primary,
         width = 100
     }, {
-        style = 'VerticalSeparator'
+        style = 'KeybindsVerticalSeparator'
     }, {
         style = 'EditableKeybindsTableColumn',
         text = secondary,

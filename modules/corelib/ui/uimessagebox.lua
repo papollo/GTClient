@@ -15,7 +15,7 @@ function UIMessageBox.display(title, message, buttons, onEnterCallback, onEscape
     local staticSizes = {
         width = {
             max = 916,
-            min = 116
+            min = 300
         },
         height = {
             min = 56,
@@ -27,7 +27,7 @@ function UIMessageBox.display(title, message, buttons, onEnterCallback, onEscape
         height = 0
     }
 
-    local messageBox = g_ui.createWidget('MessageBoxWindow', rootWidget)
+    local messageBox = g_ui.createWidget('GothicMessageBox', rootWidget)
     messageBox.title = messageBox:getChildById('title')
     messageBox.title:setText(title)
 
@@ -35,24 +35,27 @@ function UIMessageBox.display(title, message, buttons, onEnterCallback, onEscape
     messageBox.content:setText(message)
     messageBox.content:resizeToText()
     messageBox.content:resize(messageBox.content:getWidth(), messageBox.content:getHeight())
-    currentSizes.width = currentSizes.width + messageBox.content:getWidth() + 32
-    currentSizes.height = currentSizes.height + messageBox.content:getHeight() + 20
+    currentSizes.width = math.max(messageBox.content:getWidth(), messageBox.title:getTextSize().width) + 56
+    -- title, separator margins and bottom frame of GothicMessageBox
+    currentSizes.height = messageBox.content:getHeight() + 93
 
     messageBox.holder = messageBox:getChildById('holder')
 
-    currentSizes.height = currentSizes.height + 22
+    local buttonsWidth = 68
     for i = 1, #buttons do
-        local button = messageBox:addButton(buttons[i].text, buttons[i].callback)
+        local button = messageBox:addButton(buttons[i].text, buttons[i].callback, 'GothicButton')
+        buttonsWidth = buttonsWidth + button:getWidth() + (i > 1 and 10 or 0)
         button:addAnchor(AnchorTop, 'parent', AnchorTop)
         if i == 1 then
             button:addAnchor(AnchorRight, 'parent', AnchorRight)
-            currentSizes.height = currentSizes.height + button:getHeight() + 22
+            currentSizes.height = currentSizes.height + button:getHeight()
         else
             button:addAnchor(AnchorRight, 'prev', AnchorLeft)
             button:setMarginRight(10)
         end
     end
 
+    currentSizes.width = math.max(currentSizes.width, buttonsWidth)
     messageBox:setWidth(math.min(staticSizes.width.max, math.max(staticSizes.width.min, currentSizes.width)))
     messageBox:setHeight(math.min(staticSizes.height.max, math.max(staticSizes.height.min, currentSizes.height)))
 
@@ -114,11 +117,11 @@ function displayGeneralSHOPBox(title, message,description, buttons, onEnterCallb
     return UIMessageBox.displaySHOP(title, message,description, buttons, onEnterCallback, onEscapeCallback)
 end
 
-function UIMessageBox:addButton(text, callback)
+function UIMessageBox:addButton(text, callback, style)
     local holder = self:getChildById('holder')
-    local button = g_ui.createWidget('QtButton', holder)
-    button:setWidth(math.max(48, 10 + (string.len(text) * 8)))
-    button:setHeight(20)
+    local button = g_ui.createWidget(style or 'QtButton', holder)
+    button:setWidth(math.max(style and 84 or 48, 10 + (string.len(text) * 8)))
+    button:setHeight(style and 26 or 20)
     button:setText(text)
     connect(button, {
         onClick = callback

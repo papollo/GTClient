@@ -10,8 +10,8 @@ local optionPanel = nil
 local buttonConfigs = {}
 local buttonOrder = {}
 local COLORS = {
-    BASE_1 = "#484848",
-    BASE_2 = "#414141"
+    BASE_1 = "#33251c",
+    BASE_2 = "#2c2018"
 }
 
 local PANEL_CONSTANTS = {

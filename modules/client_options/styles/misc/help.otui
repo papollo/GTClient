@@ -1,24 +1,25 @@
 UIWidget
   anchors.fill: parent
   visible: false
-  SmallReversedQtPanel
+  OptionPanel
+    padding: 6
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
-    height: 60
+    height: 67
 
-    QtButton
+    GothicButton
       !text: tr('Wiki')
       anchors.left: parent.left
       anchors.top: parent.top
-      size: 130 20
+      size: 150 25
       margin-bottom: 10
       margin-right: 10
       @onClick: g_platform.openUrl("https://github.com/mehah/otclient/wiki")
 
-    QtButton
+    GothicButton
       !text: tr('Info')
-      size: 130 20
+      size: 150 25
       margin-top: 5
      
       anchors.top: prev.bottom
@@ -26,16 +27,17 @@ UIWidget
 
       @onClick: g_platform.openUrl("https://github.com/mehah/otclient/wiki")
 
-  SmallReversedQtPanel
+  OptionPanel
+    padding: 6
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
-    height: 55
+    height: 67
     margin-top: 5
 
-    QtButton
+    GothicButton
       !text: tr('Clear Cache')
-      size: 130 20
+      size: 150 25
       margin-bottom: 10
       margin-right: 10
       anchors.left: parent.left
@@ -45,9 +47,9 @@ UIWidget
         controller:scheduleEvent(function()
           g_app.restart()
         end, 1000)
-    QtButton
+    GothicButton
       !text: tr('Change language')
-      size: 130 20
+      size: 150 25
       margin-top: 5
       anchors.top: prev.bottom
       anchors.left: parent.left

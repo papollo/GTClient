@@ -316,32 +316,32 @@ function QuickLoot.Define()
         quickLootController.ui.fallbackPanel.checkbox:setChecked(fallback)
         -- LuaFormatter off
 		local slotBags = {
-			{ color = "#484848", name = "Unassigned", type = 31 },
-			{ color = "#414141", name = "Gold", type = 30 },
-			{ color = "#484848", name = "Armors", type = 1 },
-			{ color = "#414141", name = "Amulets", type = 2  },
-			{ color = "#484848", name = "Boots", type = 3 },
-			{ color = "#414141", name = "Containers", type = 4 },
-			{ color = "#484848", name = "Creature\nProducts", type = 24 },
-			{ color = "#414141", name = "Decoration", type = 5 },
-			{ color = "#484848", name = "Food", type = 6 },
-			{ color = "#414141", name = "Helmets\nand Hats", type =7 },
-			{ color = "#484848", name = "Legs", type = 8 },
-			{ color = "#414141", name = "Others", type = 9 },
+			{ color = "#33251c", name = "Unassigned", type = 31 },
+			{ color = "#2c2018", name = "Gold", type = 30 },
+			{ color = "#33251c", name = "Armors", type = 1 },
+			{ color = "#2c2018", name = "Amulets", type = 2  },
+			{ color = "#33251c", name = "Boots", type = 3 },
+			{ color = "#2c2018", name = "Containers", type = 4 },
+			{ color = "#33251c", name = "Creature\nProducts", type = 24 },
+			{ color = "#2c2018", name = "Decoration", type = 5 },
+			{ color = "#33251c", name = "Food", type = 6 },
+			{ color = "#2c2018", name = "Helmets\nand Hats", type =7 },
+			{ color = "#33251c", name = "Legs", type = 8 },
+			{ color = "#2c2018", name = "Others", type = 9 },
 
-			{ color = "#414141", name = "Potions", type = 10 },
-			{ color = "#484848", name = "Rings", type = 11 },
-			{ color = "#414141", name = "Runes", type = 12 },
-			{ color = "#484848", name = "Shields", type = 13 },
-			{ color = "#414141", name = "Tools", type = 14 },
-			{ color = "#484848", name = "Valuables", type = 15 },
-			{ color = "#414141", name = "Weapons:\nAmmo", type = 16 },
-			{ color = "#484848", name = "Weapons:\nAxes", type = 17 },
-			{ color = "#414141", name = "Weapons:\nClubs", type = 18 },
-			{ color = "#484848", name = "Weapons:\nDistance", type = 19 },
-			{ color = "#414141", name = "Weapons:\nSwords", type = 20 },
-			{ color = "#484848", name = "Weapons:\nWands", type = 21 },
-			--{ color = "#414141", name = "Quivers" , type = 25 },
+			{ color = "#2c2018", name = "Potions", type = 10 },
+			{ color = "#33251c", name = "Rings", type = 11 },
+			{ color = "#2c2018", name = "Runes", type = 12 },
+			{ color = "#33251c", name = "Shields", type = 13 },
+			{ color = "#2c2018", name = "Tools", type = 14 },
+			{ color = "#33251c", name = "Valuables", type = 15 },
+			{ color = "#2c2018", name = "Weapons:\nAmmo", type = 16 },
+			{ color = "#33251c", name = "Weapons:\nAxes", type = 17 },
+			{ color = "#2c2018", name = "Weapons:\nClubs", type = 18 },
+			{ color = "#33251c", name = "Weapons:\nDistance", type = 19 },
+			{ color = "#2c2018", name = "Weapons:\nSwords", type = 20 },
+			{ color = "#33251c", name = "Weapons:\nWands", type = 21 },
+			--{ color = "#2c2018", name = "Quivers" , type = 25 },
 
 		}
 		-- LuaFormatter on
@@ -372,7 +372,7 @@ function QuickLoot.Define()
     function QuickLoot.loadFilterItems()
         quickLootController.ui.ignoreList:destroyChildren()
 
-        local color = "#484848"
+        local color = "#33251c"
 
         for _, itemId in ipairs(QuickLoot.data.loots[QuickLoot.data.filter]) do
             local internalData = g_things.getThingType(itemId, ThingCategoryItem):getMarketData()
@@ -383,7 +383,7 @@ function QuickLoot.Define()
             widget.label:setText(internalData.name)
             widget.item:setItemId(itemId)
 
-            color = color == "#484848" and "#414141" or "#484848"
+            color = color == "#33251c" and "#2c2018" or "#33251c"
         end
     end
 

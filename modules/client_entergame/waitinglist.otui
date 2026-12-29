@@ -1,11 +1,11 @@
-MainWindow
+GothicDialogWindow
   id: waitingWindow
   !text: tr('Waiting List')
-  size: 260 180
+  size: 380 230
   draggable: false
   @onEscape: CharacterList.cancelWait()
 
-  Label
+  GothicLabel
     id: infoLabel
     anchors.top: parent.top
     anchors.bottom: progressBar.top
@@ -16,30 +16,31 @@ MainWindow
   ProgressBar
     id: progressBar
     height: 15
-    background-color: #4444ff
+    background-color: #946c44
     anchors.bottom: timeLabel.top
     anchors.left: parent.left
     anchors.right: parent.right
     margin-bottom: 10
 
-  Label
+  GothicLabel
     id: timeLabel
     anchors.bottom: separator.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     margin-bottom: 10
 
-  HorizontalSeparator
+  GothicSeparator
     id: separator
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: next.top
     margin-bottom: 10
 
-  Button
+  GothicButton
     id: buttonCancel
     !text: tr('Cancel')
-    width: 64
+    size: 90 26
+    margin-right: 24
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: CharacterList.cancelWait()

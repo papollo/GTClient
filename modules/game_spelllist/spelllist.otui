@@ -1,7 +1,7 @@
-SpellListLabel < Label
-  font: verdana-11px-monochrome
+SpellBookEntry < GothicLabel
   background-color: alpha
-  text-offset: 42 3
+  text-offset: 42 0
+  text-align: left
   focusable: true
   height: 36
   image-clip: 0 0 32 32
@@ -9,84 +9,108 @@ SpellListLabel < Label
   image-offset: 2 2
   image-source: /images/game/spells/defaultspells
 
+  $hover:
+    background-color: #33251c
+
   $focus:
-    background-color: #ffffff22
-    color: #ffffff
+    background-color: #523b27
+    color: #fff0d6
 
-SpellInfoLabel < Label
-  width: 70
-  font: verdana-11px-monochrome
-  text-align: right
-  margin-left: 10
-  margin-top: 5
-
-SpellInfoValueLabel < Label
+SpellInfoLabel < GothicLabel
+  width: 100
+  height: 18
+  color: #d2bd9d
   text-align: left
-  width: 190
-  margin-left: 10
-  margin-top: 5
+  margin-left: 20
+  margin-top: 4
 
-FilterButton < Button
-  width: 64
+SpellInfoValueLabel < GothicLabel
+  text-align: left
+  width: 230
+  height: 18
+  margin-left: 6
+  margin-top: 4
+
+SpellFilterTitle < GothicLabel
+  height: 18
+  color: #e8c98d
+  text-align: left
+
+SpellFilterButton < GothicButton
+  size: 92 26
   anchors.left: prev.right
-  anchors.top: spellList.bottom
+  anchors.top: buttonCancel.top
+  margin-left: 6
   @onClick: toggleFilter(self)
-  margin: 5 0 0 6
-  color: #630000
-  $on:
-    color: green
 
-MainWindow
+  $on:
+    background-color: #553d28
+    border-color: #c5a36d
+    color: #fff0d6
+
+GothicMainWindow
   id: spelllistWindow
   !text: tr('Spell List')
-  size: 550 400
+  size: 650 560
   @onEscape: toggle()
 
-  TextList
+  GothicTextList
     id: spellList
     vertical-scrollbar: spellsScrollBar
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.bottom: next.top
     margin-bottom: 10
-    padding: 1
-    width: 210
+    width: 250
     focusable: false
 
-  Button
+  GothicButton
     id: buttonCancel
     !text: tr('Close')
-    width: 64
+    size: 100 26
     anchors.right: parent.right
     anchors.bottom: parent.bottom
+    margin-right: 24
     @onClick: toggle()
 
-  VerticalScrollBar
+  GothicVerticalScrollBar
     id: spellsScrollBar
     anchors.top: spellList.top
     anchors.bottom: spellList.bottom
     anchors.right: spellList.right
     step: 50
-    pixels-scroll: true
+
+  GothicInsetPanel
+    id: infoBackground
+    anchors.left: spellList.right
+    anchors.right: parent.right
+    anchors.top: spellList.top
+    anchors.bottom: spellList.bottom
+    margin-left: 10
 
   SpellInfoLabel
     id: labelName
     anchors.left: spellList.right
     anchors.top: spellList.top
+    margin-top: 8
     !text: tr('Name') .. ':'
 
-  Label
+  GothicLabel
+    id: filtersLabel
     anchors.left: parent.left
-    anchors.top: spellList.bottom
+    anchors.top: buttonCancel.top
+    anchors.bottom: buttonCancel.bottom
+    margin-left: 24
+    width: 50
+    text-align: left
     !text: tr('Filters') .. ':'
-    margin-top: 8
 
-  FilterButton
+  SpellFilterButton
     id: buttonFilterLevel
     !text: tr('Level')
     !tooltip: tr('Hide spells for higher exp. levels')
 
-  FilterButton
+  SpellFilterButton
     id: buttonFilterVocation
     !text: tr('Weapon type')
     !tooltip: tr('Hide spells for other weapon types')
@@ -148,8 +172,10 @@ MainWindow
 
   SpellInfoValueLabel
     id: labelNameValue
+    color: #e8c98d
     anchors.left: labelName.right
     anchors.top: spellList.top
+    margin-top: 8
 
   SpellInfoValueLabel
     id: labelFormulaValue
@@ -195,18 +221,20 @@ MainWindow
     id: labelDescriptionValue
     anchors.left: labelDescription.right
     anchors.top: labelPremiumValue.bottom
+    height: 36
+    text-align: topLeft
+    text-wrap: true
 
-  Label
+  SpellFilterTitle
     id: labelVocationFilter
     anchors.top: premiumBoxAny.bottom
     anchors.left: spellList.right
     width: 120
-    font: verdana-11px-monochrome
     !text: tr('Weapon type')
     margin-top: 14
     margin-left: 20
 
-  CheckBox
+  GothicCheckBox
     id: vocationBoxAny
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -215,7 +243,7 @@ MainWindow
     !text: tr('Any')
     width: 120
 
-  CheckBox
+  GothicCheckBox
     id: vocationBoxOneHanded
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -223,7 +251,7 @@ MainWindow
     !text: tr('One handed')
     width: 120
 
-  CheckBox
+  GothicCheckBox
     id: vocationBoxTwoHanded
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -231,7 +259,7 @@ MainWindow
     !text: tr('Two handed')
     width: 120
 
-  CheckBox
+  GothicCheckBox
     id: vocationBoxCrossbow
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -239,7 +267,7 @@ MainWindow
     !text: tr('Crossbow')
     width: 120
 
-  CheckBox
+  GothicCheckBox
     id: vocationBoxBow
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -247,17 +275,16 @@ MainWindow
     !text: tr('Bow')
     width: 120
 
-  Label
+  SpellFilterTitle
     id: labelGroupFilter
     anchors.top: labelVocationFilter.top
     anchors.left: labelVocationFilter.right
     width: 70
-    font: verdana-11px-monochrome
     !text: tr('Group')
     margin-top: 0
     margin-left: 20
 
-  CheckBox
+  GothicCheckBox
     id: groupBoxAny
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -266,7 +293,7 @@ MainWindow
     !text: tr('Any')
     width: 75
 
-  CheckBox
+  GothicCheckBox
     id: groupBoxAttack
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -274,7 +301,7 @@ MainWindow
     !text: tr('Attack')
     width: 75
 
-  CheckBox
+  GothicCheckBox
     id: groupBoxHealing
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -282,7 +309,7 @@ MainWindow
     !text: tr('Healing')
     width: 75
 
-  CheckBox
+  GothicCheckBox
     id: groupBoxSupport
     anchors.left: prev.left
     anchors.top: prev.bottom
@@ -290,17 +317,16 @@ MainWindow
     !text: tr('Support')
     width: 75
 
-  Label
+  SpellFilterTitle
     id: labelPremiumFilter
     anchors.top: labelDescriptionValue.bottom
     anchors.left: spellList.right
     width: 70
-    font: verdana-11px-monochrome
     !text: tr('Premium')
     margin-top: 10
     margin-left: 20
 
-  CheckBox
+  GothicCheckBox
     id: premiumBoxAny
     anchors.left: labelPremiumFilter.left
     anchors.top: labelPremiumFilter.bottom
@@ -309,7 +335,7 @@ MainWindow
     !text: tr('Any')
     width: 75
 
-  CheckBox
+  GothicCheckBox
     id: premiumBoxYes
     anchors.left: premiumBoxAny.right
     anchors.top: premiumBoxAny.top
@@ -318,7 +344,7 @@ MainWindow
     !text: tr('Yes')
     width: 75
 
-  CheckBox
+  GothicCheckBox
     id: premiumBoxNo
     anchors.left: premiumBoxYes.right
     anchors.top: premiumBoxAny.top

@@ -1,38 +1,32 @@
 UIWidget
   anchors.fill: parent
   visible: false
-  QtButton
+  GothicButton
     id: reset
-    text: "Reset"
+    !text: tr('Reset')
+    size: 90 26
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: reset()
 
-  Panel
+  GothicInsetPanel
     id: panelDisplayedButtons
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
     size: 502 248
-    border-width-top: 1
-    border-color-top: black
-    border-width-left: 1
-    border-color-left: black
-    border-width-bottom: 1
-    border-color-bottom: #747474
-    border-width-right: 1
-    border-color-right: #747474
+    border-width: 1
+    border-color: #543c2a
     
-    Label
+    OptionLabel
       id: displayedButtonsLabel
       !text: tr('Displayed Buttons')
       anchors.top: parent.top
       anchors.left: parent.left
       margin-top: 5
       margin-left: 10
-      color: #C0C0C0
       
-    TextList
+    GothicTextList
       id: displayedButtonsList
       anchors.top: displayedButtonsLabel.bottom
       anchors.left: parent.left
@@ -42,8 +36,7 @@ UIWidget
       margin-left: 10
       margin-right: 35
       vertical-scrollbar: displayedButtonsScrollBar
-      background-color: #404040
-    VerticalQtScrollBar
+    GothicVerticalScrollBar
       id: displayedButtonsScrollBar
       anchors.top: displayedButtonsList.top
       anchors.bottom: displayedButtonsList.bottom
@@ -57,6 +50,7 @@ UIWidget
       anchors.right: parent.right
       margin-right: 10
       image-source: /images/ui/buttons/button-clear-18x18-up
+      image-color: #d3a578
       image-clip: 0 0 20 20
       width: 20
       @onClick: moveToAvailable()
@@ -70,6 +64,7 @@ UIWidget
       margin-right: 10
       margin-top: 5
       image-source: /images/ui/buttons/automap-button-moveup-up
+      image-color: #d3a578
       image-clip: 0 0 20 20
       width: 20
       @onClick: moveButtonUp()
@@ -83,37 +78,31 @@ UIWidget
       margin-right: 10
       margin-top: 5
       image-source: /images/ui/buttons/automap-button-movedown-up
+      image-color: #d3a578
       image-clip: 0 0 20 20
       width: 20
       @onClick: moveButtonDown()
       $pressed:
         image-source: /images/ui/buttons/automap-button-movedown-down
       
-  Panel
+  GothicInsetPanel
     id: panelAvailableButtons
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
     size: 508 100
     margin-top: 10
-    border-width-top: 1
-    border-color-top: black
-    border-width-left: 1
-    border-color-left: black
-    border-width-bottom: 1
-    border-color-bottom: #747474
-    border-width-right: 1
-    border-color-right: #747474
-    Label
+    border-width: 1
+    border-color: #543c2a
+    OptionLabel
       id: displayedButtonsLabel
       !text: tr('Available Buttons')
       anchors.top: parent.top
       anchors.left: parent.left
       margin-top: 5
       margin-left: 10
-      color: #C0C0C0
       
-    TextList
+    GothicTextList
       id: displayedAvailableButtonsList
       anchors.top: displayedButtonsLabel.bottom
       anchors.left: parent.left
@@ -123,8 +112,7 @@ UIWidget
       margin-left: 10
       margin-right: 35
       vertical-scrollbar: displayedButtonsScrollBar
-      background-color: #404040
-    VerticalQtScrollBar
+    GothicVerticalScrollBar
       id: displayedButtonsScrollBar
       anchors.top: prev.top
       anchors.bottom: prev.bottom
@@ -137,6 +125,7 @@ UIWidget
       anchors.right: parent.right
       margin-right: 10
       image-source: /images/options/button_control
+      image-color: #d3a578
       width: 20      
       @onClick: moveToDisplayed()
       image-clip: 0 0 20 20

@@ -1,7 +1,7 @@
 UIWidget
   anchors.fill: parent
   visible: false
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
@@ -18,7 +18,7 @@ UIWidget
           modules.game_healthcircle.setHealthCircle(false)
         end
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -36,7 +36,7 @@ UIWidget
           modules.game_healthcircle.setManaCircle(false)
         end
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -54,7 +54,7 @@ UIWidget
           modules.game_healthcircle.setExpCircle(false)
         end
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -72,21 +72,20 @@ UIWidget
           modules.game_healthcircle.setSkillCircle(false)
         end
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
     margin-top: 7
-    height: 32
+    height: 30
   
-    Label
+    OptionLabel
       !text: tr('Skill:')
       anchors.left: parent.left
       margin-left: 18
-      color: #c0c0c0ff
       anchors.verticalCenter: parent.verticalCenter
 
-    QtComboBox
+    GothicComboBox
       id: chooseSkillComboBox
       width: 120
       margin-left: 10
@@ -95,15 +94,13 @@ UIWidget
       mouse-scroll: false
       @onTextChange: modules.game_healthcircle.setSkillType(self:getCurrentOption().data)
 
-    UIWidget
+    OptionHelpIcon
       !tooltip: tr('Choose skill to show in skill circle.')
-      image-source: /images/icons/show_gui_help_grey
-      size: 12 12
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
       margin-right: 3
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -118,7 +115,7 @@ UIWidget
       &minimumScrollValue: 0
       &maximumScrollValue: 100
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -133,21 +130,20 @@ UIWidget
       &minimumScrollValue: 0
       &maximumScrollValue: 100
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
     margin-top: 7
-    height: 32
+    height: 30
   
-    Label
+    OptionLabel
       !text: tr('Bar Style:')
       anchors.left: parent.left
       margin-left: 18
-      color: #c0c0c0ff
       anchors.verticalCenter: parent.verticalCenter
 
-    QtComboBox
+    GothicComboBox
       id: chooseStatsBarPlacement
       width: 120
       margin-left: 10
@@ -156,7 +152,7 @@ UIWidget
       mouse-scroll: false
       @onTextChange: modules.game_healthcircle.updateStatsBar()
 
-    QtComboBox
+    GothicComboBox
       id: chooseStatsBarDimension
       width: 120
       margin-left: 10

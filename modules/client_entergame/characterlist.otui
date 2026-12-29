@@ -1,5 +1,5 @@
 CharacterWidget < UIWidget
-  height: 14
+  height: 21
   background-color: alpha
   &updateOnStates: |
     function(self)
@@ -15,8 +15,11 @@ CharacterWidget < UIWidget
       self:setHeight(64)
     end
 
+  $hover !focus:
+    background-color: #33251c
+
   $focus:
-    background-color: #ffffff22
+    background-color: #523b27
 
   Creature
     id: outfitCreatureBox
@@ -32,22 +35,21 @@ CharacterWidget < UIWidget
         self:hide()
       end
 
-  Label
+  GothicLabel
     id: name
-    color: #bbbbbb
     anchors.top: parent.top
+    margin-top: 2
     anchors.left: parent.left
-    font: verdana-11px-monochrome
     text-auto-resize: true
     background-color: alpha
-    text-offset: 2 0
+    text-offset: 4 0
     @onSetup: |
       if g_game.getFeature(GameEnterGameShowAppearance) then
         self:setMarginLeft(65)
       end
 
     $on:
-      color: #ffffff
+      color: #fff0d6
 
   Label
     id: mainCharacter
@@ -91,13 +93,12 @@ CharacterWidget < UIWidget
         self:hide()
       end
 
-  Label
+  GothicLabel
     id: level
-    color: #bbbbbb
     anchors.top: parent.top
+    margin-top: 2
     anchors.left: parent.left
     margin-left: 350
-    font: verdana-11px-monochrome
     text-auto-resize: true
     background-color: alpha
     text-offset: 2 0
@@ -107,15 +108,14 @@ CharacterWidget < UIWidget
       end
 
     $on:
-      color: #ffffff
+      color: #fff0d6
 
-  Label
+  GothicLabel
     id: vocation
-    color: #bbbbbb
     anchors.top: parent.top
+    margin-top: 2
     anchors.left: parent.left
     margin-left: 410
-    font: verdana-11px-monochrome
     text-auto-resize: true
     background-color: alpha
     text-offset: 2 0
@@ -125,13 +125,12 @@ CharacterWidget < UIWidget
       end
 
     $on:
-      color: #ffffff
+      color: #fff0d6
 
-  Label
+  GothicLabel
     id: worldName
-    color: #bbbbbb
     anchors.top: parent.top
-    font: verdana-11px-monochrome
+    margin-top: 2
     text-auto-resize: true
     background-color: alpha
     &baseText: '(%s)'
@@ -146,9 +145,16 @@ CharacterWidget < UIWidget
       end
 
     $on:
-      color: #ffffff
+      color: #fff0d6
 
-MainWindow
+CharacterListHeader < GothicLabel
+  height: 21
+  color: #e8c98d
+  background-color: #3a291d
+  text-offset: 4 0
+  text-align: left
+
+GothicMainWindow
   id: charactersWindow
   !text: tr('Character List')
   visible: false
@@ -159,36 +165,31 @@ MainWindow
     g_keyboard.bindKeyPress('Down', function() self:getChildById('characters'):focusNextChild(KeyboardFocusReason) end, self)
     if g_game.getFeature(GamePreviewState) then
       if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setSize({width = 745, height = 430})
+        self:setSize({width = 756, height = 470})
       else
-        self:setSize({width = 350, height = 400})
+        self:setSize({width = 440, height = 430})
       end
     else
-      self:setSize({width = 250, height = 248})
+      self:setSize({width = 440, height = 300})
     end
 
-  TextList
+  GothicTextList
     id: characters
-    background-color: #404040
     anchors.top: parent.top
     anchors.left: parent.left
-    anchors.right: characterListScrollBar.left
+    anchors.right: parent.right
     anchors.bottom: accountStatusCaption.top
-    margin-bottom: 5
-    padding: 1
+    margin-bottom: 8
     focusable: false
     vertical-scrollbar: characterListScrollBar
     auto-focus: first
     @onSetup: |
       if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setBackgroundColor("#404040")
-        self:setPaddingTop(20)
-      else
-        self:setBackgroundColor("#565656")
+        self:setPaddingTop(22)
       end
 
 
-  FlatLabel
+  CharacterListHeader
     width: 250
     anchors.left: parent.left
     anchors.top: characters.top
@@ -198,7 +199,7 @@ MainWindow
         self:hide()
       end
 
-  FlatLabel
+  CharacterListHeader
     width: 100
     anchors.left: parent.left
     anchors.top: characters.top
@@ -209,7 +210,7 @@ MainWindow
         self:hide()
       end
 
-  FlatLabel
+  CharacterListHeader
     width: 60
     anchors.left: parent.left
     anchors.top: characters.top
@@ -220,7 +221,7 @@ MainWindow
         self:hide()
       end
 
-  FlatLabel
+  CharacterListHeader
     width: 150
     anchors.left: parent.left
     anchors.top: characters.top
@@ -231,7 +232,7 @@ MainWindow
         self:hide()
       end
 
-  FlatLabel
+  CharacterListHeader
     width: 200
     anchors.right: characters.right
     anchors.top: characters.top
@@ -242,16 +243,17 @@ MainWindow
         self:hide()
       end
 
-  VerticalScrollBar
+  GothicVerticalScrollBar
     id: characterListScrollBar
-    anchors.top: parent.top
-    anchors.bottom: accountStatusCaption.top
-    anchors.right: parent.right
-    margin-bottom: 5
-    step: 14
-    pixels-scroll: true
+    anchors.top: characters.top
+    anchors.bottom: characters.bottom
+    anchors.right: characters.right
+    step: 21
 
-  VerticalSeparator
+  UIWidget
+    width: 1
+    background-color: #543c2a
+    phantom: true
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: prev.bottom
@@ -261,7 +263,10 @@ MainWindow
         self:hide()
       end
 
-  VerticalSeparator
+  UIWidget
+    width: 1
+    background-color: #543c2a
+    phantom: true
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: prev.bottom
@@ -271,7 +276,10 @@ MainWindow
         self:hide()
       end
 
-  VerticalSeparator
+  UIWidget
+    width: 1
+    background-color: #543c2a
+    phantom: true
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: prev.bottom
@@ -281,7 +289,10 @@ MainWindow
         self:hide()
       end
 
-  VerticalSeparator
+  UIWidget
+    width: 1
+    background-color: #543c2a
+    phantom: true
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: prev.bottom
@@ -291,9 +302,10 @@ MainWindow
         self:hide()
       end
 
-  Label
+  GothicLabel
     id: accountStatusCaption
     !text: tr('Account Status') .. ':'
+    color: #d2bd9d
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: next.top
@@ -316,7 +328,7 @@ MainWindow
         self:hide()
       end
 
-  Label
+  GothicLabel
     id: accountStatusLabel
     !text: tr('Free Account')
     anchors.left: parent.left
@@ -334,44 +346,40 @@ MainWindow
       end
 
     $on:
-      color: #FF0000
+      color: #f28d7e
 
-  HorizontalSeparator
+  GothicSeparator
     id: separator
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: next.top
     margin-bottom: 10
 
-  Button
+  GothicButton
     id: autoReconnect
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    @onSetup: |
-      if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setWidth(140)
-      else
-        self:setWidth(75)
-        self:setFont('small-9px')
-      end
+    size: 176 26
+    margin-left: 24
     $!on:
-      image-color: red    
+      border-color: #a5493b
     $on:
-      image-color: green
+      border-color: #9ccb82
 
-  Button
+  GothicButton
     id: buttonOk
     !text: tr('Ok')
-    width: 64
+    size: 80 26
     anchors.right: next.left
     anchors.bottom: parent.bottom
-    margin-right: 10
+    margin-right: 8
     @onClick: CharacterList.doLogin()
 
-  Button
+  GothicButton
     id: buttonCancel
     !text: tr('Cancel')
-    width: 64
+    size: 80 26
+    margin-right: 24
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: CharacterList.hide(true)

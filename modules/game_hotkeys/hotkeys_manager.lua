@@ -23,8 +23,8 @@ HotkeyActions = {{
 }}
 
 HotkeyColors = {
-    text = '#888888',
-    textAutoSend = '#FFFFFF',
+    text = '#baa58c',
+    textAutoSend = '#fff0d6',
     itemUse = '#8888FF',
     itemUseSelf = '#00FF00',
     itemUseTarget = '#FF0000',
@@ -613,7 +613,7 @@ function updateHotkeyLabel(hotkeyLabel)
         end
         hotkeyLabel:setText(text)
         if hotkeyLabel.autoSend then
-            hotkeyLabel:setColor(HotkeyColors.autoSend)
+            hotkeyLabel:setColor(HotkeyColors.textAutoSend)
         else
             hotkeyLabel:setColor(HotkeyColors.text)
         end

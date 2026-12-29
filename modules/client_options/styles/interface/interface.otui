@@ -1,7 +1,7 @@
 UIWidget
   anchors.fill: parent
   visible: false
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
@@ -11,7 +11,7 @@ UIWidget
       id: enableHighlightMouseTarget
       !text: tr('Highlight mouse target')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -30,7 +30,7 @@ UIWidget
       $mobile:
         visible: false
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -41,7 +41,7 @@ UIWidget
       id: showRightExtraPanel
       !text: tr('Show an extra right panel')
       
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -52,7 +52,7 @@ UIWidget
       id: showActionbar
       !text: tr('Show action bar')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -64,21 +64,20 @@ UIWidget
       !text: tr('Show spell group cooldowns')
       !tooltip: tr('Can be enabled only in version 8.7x or higher')
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
     margin-top: 7
-    height: 32
+    height: 30
   
-    Label
+    OptionLabel
       !text: 'Crosshair:'
       anchors.left: parent.left
       margin-left: 18
-      color: #c0c0c0ff
       anchors.verticalCenter: parent.verticalCenter
 
-    QtComboBox
+    GothicComboBox
       id: crosshair
       width: 120
       margin-left: 10
@@ -86,35 +85,34 @@ UIWidget
       anchors.left: prev.right
       mouse-scroll: false
 
-  SmallReversedQtPanel
+  OptionPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
     margin-top: 7
-    height: 86
+    height: 106
 
-    Label
+    OptionLabel
       !text: 'Colourise Loot Value: '
       anchors.left: parent.left
+      margin-left: 18
       anchors.top: parent.top
-      margin-left: 10
-      margin-top: -25
-      color: #c0c0c0ff
-      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 6
 
-    QtComboBox
+    GothicComboBox
       id: frames
       width: 120
       margin-left: 10
-      anchors.verticalCenter: prev.verticalCenter
+      margin-top: 2
+      anchors.top: parent.top
       anchors.left: prev.right
       mouse-scroll: false
 
       
-    UIWidget
+    OptionHelpIcon
       id: toolTipWidget
-      image-source: /images/icons/show_gui_help_grey
-      size: 12 12  
+      anchors.top: parent.top
+      margin-top: 8
       anchors.right: parent.right
       margin-right: 3
       !tooltip: tr('If you select Frames or Corners, your loot will be marked with \ndifferent colours in loot messages, containers and the Bestiary.\n\nThe colour depends on the loot value, which can be determined in\n the Items Cyclopedia, either using the NPC buy value, the average\n Market price or your own preferred value.')

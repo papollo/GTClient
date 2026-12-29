@@ -1,48 +1,34 @@
 OptionsCategory < UIWidget
-  size: 115 22
-  image-source: /images/game/actionbar/1pixel-down-frame
-  image-border: 5
+  size: 130 22
+  background-color: #1b1410
   UIWidget
     id: Button
-    size: 115 20
+    size: 130 21
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 1
-    margin-top: 1
-    image-source: /images/ui/button-grey-up
-    image-border: 5
-    opacity: 1.0
-    $pressed:
-      image-source: /images/ui/button-grey-down
+    background-color: #39291d
+    border-width: 1
+    border-color: #75583b
+    $hover !checked:
+      background-color: #503a26
+      border-color: #b6925a
     $checked:
-      image-source: /images/ui/button-grey-down
+      background-color: #553d28
+      border-color: #c5a36d
     UIWidget
       id: Icon
       size: 13 13
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
-      margin-left: 10
+      margin-left: 7
       phantom: true
-      $checked:
-        margin-left: 11
-        margin-top: 1
-      $!checked:
-        margin-left: 10
-        margin-top: 0
-    Label
+    GothicLabel
       id: Title
       anchors.left: Icon.right
-      anchors.verticalCenter: Icon.verticalCenter
-      margin-left: 10
-      text-align: center
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 7
       text-auto-resize: true
       !text: tr('General Stats')
-      color: #ffffff
-      font: cipsoftFont
-      $checked:
-        text-offset: 12 10
-      $!checked:
-        text-offset: 0 0
     UIWidget
       id: Arrow
       size: 7 7
@@ -51,35 +37,47 @@ OptionsCategory < UIWidget
       margin-right: 5
       phantom: true
       image-source: /images/ui/icon-arrow7x7-down
+      image-color: #e8c98d
       visible: false
 
-OptionCheckBox < QtCheckBox
+OptionPanel < GothicInsetPanel
+  padding: 2 6
+
+OptionLabel < GothicLabel
+  text-auto-resize: true
+
+OptionHelpIcon < UIWidget
+  image-source: /images/icons/show_gui_help_grey
+  image-color: #e8c98d
+  size: 12 12
+
+OptionCheckBox < GothicCheckBox
+  height: 18
   anchors.left: parent.left
   anchors.right: parent.right
   anchors.top: parent.top
-  color: #c0c0c0ff
   @onCheckChange: modules.client_options.setOption(self:getId(), self:isChecked())
 
 OptionCheckBoxMarked < OptionCheckBox
-  UIWidget
+  OptionHelpIcon
     id: toolTipWidget
-    image-source: /images/icons/show_gui_help_grey
-    size: 12 12  
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 3
 
-OptionScaleScroll < Label
+OptionScaleScroll < GothicLabel
+  height: 18
   anchors.left: parent.left
   anchors.right: parent.right
   anchors.top: parent.top
   text-align: left
   text-offset: 18 0
-  color: #c0c0c0ff
 
-  HorizontalQtScrollBar
+  GothicHorizontalScrollBar
     id: valueBar
     step: 1
+    pixels-scroll: true
+    parent-scroll: true
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 3
@@ -87,25 +85,25 @@ OptionScaleScroll < Label
     @onValueChange: |
       modules.client_options.setOption(self:getParent():getId(), self:getValue())
 
-OptionScaleScrollMarked < Label
+OptionScaleScrollMarked < GothicLabel
+  height: 18
   anchors.left: parent.left
   anchors.right: parent.right
   anchors.top: parent.top
   text-align: left
   text-offset: 18 0
-  color: #c0c0c0ff
 
-  UIWidget
+  OptionHelpIcon
     id: toolTipWidget
-    image-source: /images/icons/show_gui_help_grey
-    size: 12 12
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 3
 
-  HorizontalQtScrollBar
+  GothicHorizontalScrollBar
     id: valueBar
     step: 1
+    pixels-scroll: true
+    parent-scroll: true
     anchors.right: toolTipWidget.left
     anchors.verticalCenter: toolTipWidget.verticalCenter
     margin-right: 10
@@ -113,74 +111,45 @@ OptionScaleScrollMarked < Label
     @onValueChange: |
       modules.client_options.setOption(self:getParent():getId(), self:getValue())
 
-MainWindow
+GothicMainWindow
   id: optionsWindow
-  size: 686 534
-  anchors.centerIn: parent
+  !text: tr('Options')
+  size: 740 600
   visible: false
-  draggable: true
-  icon-rect: 4 4 16 16
-
-  image-source: /images/ui/window_new
-  image-border: 4
-  image-border-top: 16
-  image-border-bottom: 4
-  &minimizedHeight: 17
-  draggable: true
-
-  $on:
-    image-border-bottom: 2
   @onEnter: modules.client_options.hide()
   @onEscape: modules.client_options.hide()
   $mobile:
-    size: 500 380
+    size: 520 380
 
-  HorizontalSeparator
+  GothicSeparator
     id: separator
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    image-source: /images/ui/horizontal_line_bright
-    height: 1
-    margin-bottom: 15
+    anchors.bottom: okButton.top
+    margin-bottom: 8
 
-  Label
-    !text: tr('Options')
-    font: verdana-11px-antialised
-    margin-top: -35
-    text-align: top
-    anchors.top: parent.top
-
-    anchors.left: parent.left
-    anchors.right: parent.right
-    opacity: 0.5
-
-  UIWidget
+  GothicInsetPanel
     id: optionsTabBar
     anchors.top: parent.top
     anchors.left: parent.left
-    anchors.bottom: separator.bottom
-    margin-left: 1
-    margin-top: -10
-    image-border: 3
-    image-source: /images/ui/2pixel_up_frame_borderimage_dark
-    size: 128 453
+    anchors.bottom: separator.top
+    margin-bottom: 8
+    width: 144
 
-  QtPanel
+  GothicInsetPanel
     id: optionsTabContent
     anchors.top: optionsTabBar.top
     anchors.left: optionsTabBar.right
     anchors.right: parent.right
-    anchors.bottom: separator.bottom
-    margin-left: 10
+    anchors.bottom: optionsTabBar.bottom
+    margin-left: 8
+    padding: 10
 
-
-
-  QtButton
+  GothicButton
+    id: okButton
     !text: tr('Ok')
-    size: 64 20
+    size: 100 26
     anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 5
-    margin-right: 10
+    anchors.bottom: parent.bottom
+    margin-right: 32
     @onClick: modules.client_options.hide()

@@ -408,11 +408,7 @@ function CharacterList.create(characters, account, otui)
         local autoReconnect = not g_settings.getBoolean('autoReconnect', false)
         autoReconnectButton:setOn(autoReconnect)
         g_settings.set('autoReconnect', autoReconnect)
-        local statusText = autoReconnect and 'Auto reconnect: On' or 'Auto reconnect: off'
-        if not g_game.getFeature(GameEnterGameShowAppearance) then
-            statusText = autoReconnect and 'Auto reconnect:\n On' or 'Auto reconnect:\n off'
-        end
-        
+        local statusText = autoReconnect and 'Auto reconnect: On' or 'Auto reconnect: Off'
         autoReconnectButton:setText(statusText)
     end
 end
@@ -438,11 +434,7 @@ function CharacterList.show()
     local autoReconnect = g_settings.getBoolean('autoReconnect', false)
     autoReconnectButton:setOn(autoReconnect)
     local reconnectStatus = autoReconnect and "On" or "Off"
-    if not g_game.getFeature(GameEnterGameShowAppearance) then
-        autoReconnectButton:setText('Auto reconnect:\n ' .. reconnectStatus)
-    else
-        autoReconnectButton:setText('Auto reconnect: ' .. reconnectStatus)
-    end
+    autoReconnectButton:setText('Auto reconnect: ' .. reconnectStatus)
 end
 
 function CharacterList.hide(showLogin)

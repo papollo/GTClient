@@ -144,3 +144,95 @@ GothicHorizontalScrollBar < GothicScrollTrack
 
   GothicScrollThumb
     size: 22 12
+
+GothicDialogWindow < GothicMainWindow
+  image-border: 52
+
+GothicSeparator < UIWidget
+  height: 1
+  background-color: #75583b
+  phantom: true
+  focusable: false
+
+GothicTextList < TextList
+  background-color: #1b1410
+  border-color: #543c2a
+  padding: 2 14 2 2
+
+GothicCheckBox < CheckBox
+  height: 19
+  font: source-sans-3-14px
+  color: #f5e7cc
+  image-color: #e8c98d
+  image-rect: 0 2 15 15
+
+  $hover !disabled:
+    color: #fff0d6
+
+  $disabled:
+    color: #a48e74
+    image-color: #e8c98d88
+
+GothicToggleButton < UICheckBox
+  font: source-sans-3-14px
+  color: #f5e7cc
+  text-align: center
+  background-color: #39291d
+  border-width: 1
+  border-color: #75583b
+
+  $hover !disabled:
+    background-color: #503a26
+    border-color: #b6925a
+
+  $checked:
+    background-color: #553d28
+    border-color: #c5a36d
+    color: #fff0d6
+
+  $disabled:
+    background-color: #291f19
+    border-color: #4a3628
+    color: #a48e74
+
+GothicComboBoxPopupMenuButton < GothicButton
+  height: 24
+  text-align: left
+  text-offset: 8 0
+  border-width: 0
+
+GothicComboBoxPopupMenu < UIPopupMenu
+  background-color: #211813
+  border-width: 1
+  border-color: #75583b
+  padding: 3
+
+GothicComboBox < UIComboBox
+  height: 25
+  font: source-sans-3-14px
+  text-align: left
+  text-offset: 8 0
+  color: #f5e7cc
+  background-color: #39291d
+  border-width: 1
+  border-color: #75583b
+
+  $hover !disabled:
+    border-color: #b6925a
+
+  $on:
+    background-color: #503a26
+
+  $disabled:
+    background-color: #291f19
+    border-color: #4a3628
+    color: #a48e74
+
+  UIWidget
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 9
+    size: 7 7
+    image-source: /images/ui/icon-arrow7x7-down
+    image-color: #e8c98d
+    phantom: true

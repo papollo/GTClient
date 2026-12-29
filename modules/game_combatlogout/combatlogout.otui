@@ -8,19 +8,21 @@ Panel
     background-color: #00000055
     phantom: true
 
-  StaticMainWindow
+  GothicDialogWindow
     id: combatLogoutWindow
-    size: 320 154
+    size: 380 194
+    draggable: false
     text: Logging out
 
     UIButton
       id: closeButton
       anchors.top: parent.top
       anchors.right: parent.right
-      margin-top: -29
-      margin-right: -10
+      margin-top: -30
+      margin-right: 24
       size: 14 14
       image-source: /images/ui/miniwindow_buttons
+      image-color: #d3a578
       image-clip: 28 0 14 14
 
       $hover:
@@ -29,7 +31,7 @@ Panel
       $pressed:
         image-clip: 28 28 14 14
 
-    Label
+    GothicLabel
       id: description
       anchors.top: parent.top
       anchors.left: parent.left
@@ -39,27 +41,27 @@ Panel
       text-align: center
       text-wrap: true
 
-    Label
+    GothicLabel
       id: countdown
       anchors.top: description.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 6
-      height: 24
-      font: verdana-14px-bold
-      color: #ffffff
+      height: 26
+      font: npc-dialogue-20px
+      color: #e8c98d
       text-align: center
       text: 10
 
-    HorizontalSeparator
+    GothicSeparator
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: cancelButton.top
       margin-bottom: 10
 
-    Button
+    GothicButton
       id: cancelButton
-      width: 90
+      size: 130 26
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
       text: Cancel

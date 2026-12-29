@@ -235,7 +235,7 @@ function initializeSpelllist()
         local spell = CUSTOM_SPELL_ORDER[i]
         local info = CUSTOM_SPELL_INFO[spell]
 
-        local tmpLabel = g_ui.createWidget('SpellListLabel', spellList)
+        local tmpLabel = g_ui.createWidget('SpellBookEntry', spellList)
         tmpLabel:setId(spell)
         local formulaText = info.words and info.words ~= '' and ('\n\'' .. info.words .. '\'') or ''
         tmpLabel:setText(spell .. formulaText)
