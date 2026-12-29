@@ -4,7 +4,6 @@ modalDialog = nil
 local NPC_DIALOGUE_ID = 1
 
 function init()
-    g_fonts.importFont('fonts/npc-dialogue-20px')
     g_ui.importStyle('modaldialog')
 
     connect(g_game, {

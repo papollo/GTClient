@@ -1,16 +1,15 @@
 CraftingRecipeRow < UICheckBox
   size: 220 46
-  background-color: #454545
+  background-color: #33251c
   border-width: 1
-  border-color: #303030
+  border-color: #50392a
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 36 36
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 5
-    image-source: /images/ui/item
 
     UIItem
       id: icon
@@ -19,7 +18,7 @@ CraftingRecipeRow < UICheckBox
       virtual: true
       draggable: false
 
-  Label
+  GothicLabel
     id: name
     anchors.left: iconBackground.right
     anchors.right: parent.right
@@ -27,50 +26,52 @@ CraftingRecipeRow < UICheckBox
     anchors.bottom: parent.bottom
     margin-left: 8
     margin-right: 7
-    color: #D4D4D4
+    color: #f5e7cc
     text-align: left
     text-wrap: true
 
   $hover:
-    background-color: #515151
-    border-color: #666666
+    background-color: #463221
+    border-color: #a28154
 
   $checked:
-    background-color: #5B5B5B
-    border-color: #8A8A8A
+    background-color: #523b27
+    border-color: #c5a36d
 
-CraftingSectionLabel < Label
+CraftingSectionLabel < GothicLabel
   height: 22
   width: 438
-  color: #E0E0E0
-  background-color: #3E3E3E
-  padding-left: 6
+  color: #e8c98d
+  background-color: #3a291d
+  border-width-left: 2
+  border-color-left: #a28154
+  text-offset: 8 0
   text-align: left
 
 CraftingRequirementRow < UIWidget
-  size: 438 30
-  background-color: #484848
+  size: 438 36
+  background-color: #302219
 
-  Label
+  GothicLabel
     id: name
     anchors.left: parent.left
     anchors.right: value.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 8
     margin-right: 8
-    color: #CFCFCF
+    color: #f5e7cc
     text-wrap: true
 
-  Label
+  GothicLabel
     id: value
     anchors.right: status.left
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 8
     width: 72
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: right
 
-  Label
+  GothicLabel
     id: status
     anchors.right: parent.right
     anchors.top: parent.top
@@ -79,21 +80,20 @@ CraftingRequirementRow < UIWidget
     margin-bottom: 1
     margin-right: 8
     width: 132
-    color: #E86A6A
+    color: #f28d7e
     text-align: right
     text-wrap: true
 
 CraftingMaterialRow < UIWidget
   size: 438 44
-  background-color: #484848
+  background-color: #302219
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 36 36
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 4
-    image-source: /images/ui/item
 
     UIItem
       id: icon
@@ -102,7 +102,7 @@ CraftingMaterialRow < UIWidget
       virtual: true
       draggable: false
 
-  Label
+  GothicLabel
     id: name
     anchors.left: iconBackground.right
     anchors.right: amount.left
@@ -110,20 +110,20 @@ CraftingMaterialRow < UIWidget
     anchors.bottom: parent.bottom
     margin-left: 8
     margin-right: 8
-    color: #CFCFCF
+    color: #f5e7cc
     text-align: left
     text-wrap: true
 
-  Label
+  GothicLabel
     id: amount
     anchors.right: status.left
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 8
     width: 68
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: right
 
-  Label
+  GothicLabel
     id: status
     anchors.right: parent.right
     anchors.top: parent.top
@@ -132,45 +132,35 @@ CraftingMaterialRow < UIWidget
     margin-bottom: 4
     margin-right: 8
     width: 150
-    color: #E86A6A
+    color: #f28d7e
     text-align: right
     text-wrap: true
 
-CraftingEmptyRow < Label
+CraftingEmptyRow < GothicLabel
   size: 438 26
-  color: #999999
+  color: #baa58c
   text-align: center
 
-CraftingTabButton < UIButton
-  size: 112 24
-  background-color: #3A3A3A
-  border-width: 1
-  border-color: #2A2A2A
-  color: #CFCFCF
-  text-align: center
-
-  $hover:
-    background-color: #484848
-    border-color: #606060
+CraftingTabButton < GothicButton
+  size: 112 26
 
   $checked:
-    background-color: #565656
-    border-color: #8A8A8A
-    color: #FFFFFF
+    background-color: #553d28
+    border-color: #c5a36d
+    color: #fff0d6
 
 CraftingMasteryRow < Panel
   size: 704 64
-  background-color: #3B3B3B
+  background-color: #35261c
   border-width: 1
-  border-color: #4A4A4A
+  border-color: #5a412e
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 52 52
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 6
-    image-source: /images/ui/item
 
     UIItem
       id: icon
@@ -179,7 +169,7 @@ CraftingMasteryRow < Panel
       virtual: true
       draggable: false
 
-  Label
+  GothicLabel
     id: name
     anchors.top: parent.top
     anchors.left: iconBackground.right
@@ -188,11 +178,11 @@ CraftingMasteryRow < Panel
     margin-left: 10
     margin-right: 10
     height: 20
-    color: #CFCFCF
+    color: #f5e7cc
     text-align: left
     text-wrap: true
 
-  Label
+  GothicLabel
     id: status
     anchors.top: parent.top
     anchors.right: parent.right
@@ -200,7 +190,7 @@ CraftingMasteryRow < Panel
     margin-right: 9
     width: 145
     height: 20
-    color: #E5B85C
+    color: #e8c98d
     text-align: right
 
   ProgressBar
@@ -212,23 +202,25 @@ CraftingMasteryRow < Panel
     margin-right: 9
     margin-bottom: 8
     height: 20
-    background-color: #4B8F45
-    color: #FFFFFF
+    font: source-sans-3-14px
+    text-offset: 0 0
+    background-color: #527443
+    color: #fff0d6
     text-align: center
 
 CraftingJobSlot < Panel
   height: 70
-  background-color: #3B3B3B
+  background-color: #35261c
   border-width: 1
-  border-color: #4A4A4A
+  border-color: #5a412e
 
-  Label
+  GothicLabel
     id: slotTitle
     width: 88
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    color: #BEBEBE
+    color: #d2bd9d
     text-align: center
     text-wrap: true
 
@@ -240,13 +232,12 @@ CraftingJobSlot < Panel
     anchors.bottom: parent.bottom
     visible: false
 
-    UIWidget
+    GothicItemFrame
       id: jobIconBackground
       size: 54 54
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 8
-      image-source: /images/ui/item
 
       UIItem
         id: jobIcon
@@ -255,7 +246,7 @@ CraftingJobSlot < Panel
         virtual: true
         draggable: false
 
-    Label
+    GothicLabel
       id: jobName
       anchors.top: parent.top
       anchors.left: jobIconBackground.right
@@ -264,17 +255,17 @@ CraftingJobSlot < Panel
       margin-left: 10
       margin-right: 10
       height: 20
-      color: #E0E0E0
+      color: #e8c98d
       text-align: left
       text-wrap: true
 
-    Label
+    GothicLabel
       id: jobStatus
       anchors.top: jobName.bottom
       anchors.left: jobName.left
       width: 92
       height: 20
-      color: #E5B85C
+      color: #e8c98d
       text-align: left
 
     ProgressBar
@@ -285,11 +276,13 @@ CraftingJobSlot < Panel
       margin-left: 8
       margin-right: 10
       height: 18
-      background-color: #4B8F45
-      color: #FFFFFF
+      font: source-sans-3-14px
+      text-offset: 0 0
+      background-color: #527443
+      color: #fff0d6
       text-align: center
 
-    Button
+    GothicButton
       id: claimButton
       size: 88 24
       anchors.right: parent.right
@@ -299,19 +292,19 @@ CraftingJobSlot < Panel
       enabled: false
       @onClick: modules.game_crafting.claimCraft(self:getParent():getParent():getId())
 
-  Label
+  GothicLabel
     id: emptyLabel
     anchors.top: parent.top
     anchors.left: slotTitle.right
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    color: #898989
+    color: #baa58c
     text-align: center
     !text: tr('Free crafting slot')
 
-MainWindow
+GothicMainWindow
   id: craftingWindow
-  size: 760 520
+  size: 760 540
   !text: tr('Crafting')
   @onEscape: modules.game_crafting.closeWindow()
 
@@ -325,7 +318,7 @@ MainWindow
 
     Panel
       id: craftingTabs
-      height: 24
+      height: 26
       anchors.top: parent.top
       anchors.left: parent.left
       anchors.right: parent.right
@@ -363,33 +356,31 @@ MainWindow
         visible: false
         @onClick: modules.game_crafting.selectCraftingTab('mastery')
 
-    Panel
+    GothicInsetPanel
       id: recipePanel
       width: 238
       anchors.top: craftingTabs.bottom
       anchors.left: parent.left
       anchors.bottom: parent.bottom
-      margin-top: 4
-      background-color: #363636
+      margin-top: 8
 
-      Label
+      GothicLabel
         id: recipesTitle
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        height: 25
-        color: #E0E0E0
+        height: 27
+        color: #e8c98d
         text-align: center
         !text: tr('Recipes')
 
-      TextEdit
+      GothicTextEdit
         id: recipeSearch
         anchors.top: recipesTitle.bottom
         anchors.left: parent.left
         anchors.right: parent.right
-        height: 22
-        margin-left: 5
-        margin-right: 5
+        margin-left: 7
+        margin-right: 7
         !placeholder: tr('Search')
         @onTextChange: modules.game_crafting.filterRecipes(self:getText())
 
@@ -417,43 +408,45 @@ MainWindow
         step: 48
         pixel-scroll: true
 
-      Label
+      GothicLabel
         id: recipesEmptyLabel
         anchors.centerIn: recipeList
         width: 190
         height: 48
-        color: #999999
+        color: #baa58c
         text-align: center
         text-wrap: true
         !text: tr('No unlocked recipes')
         visible: false
 
-    VerticalSeparator
+    UIWidget
       id: columnSeparator
+      width: 1
+      phantom: true
+      background-color: #543c2a
       anchors.top: craftingTabs.bottom
       anchors.bottom: parent.bottom
       anchors.left: recipePanel.right
-      margin-top: 4
+      margin-top: 8
       margin-left: 8
       margin-right: 8
 
-    Panel
+    GothicInsetPanel
       id: detailPanel
       anchors.top: craftingTabs.bottom
       anchors.left: columnSeparator.right
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      margin-top: 4
+      margin-top: 8
       margin-left: 8
-      background-color: #363636
 
-      Label
+      GothicLabel
         id: stationLabel
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        height: 20
-        color: #BEBEBE
+        height: 25
+        color: #e8c98d
         text-align: center
 
       Panel
@@ -461,9 +454,9 @@ MainWindow
         anchors.top: stationLabel.bottom
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        margin-top: 4
-        background-color: #303030
+        anchors.bottom: craftButtonPanel.top
+        margin: 4
+        background-color: #241a14
 
         ScrollablePanel
           id: detailScroll
@@ -479,27 +472,27 @@ MainWindow
             anchors.right: parent.right
             layout:
               type: verticalBox
-              spacing: 4
+              spacing: 3
               fit-children: true
 
-            Label
+            GothicLabel
               id: chanceLabel
               height: 20
-              color: #D7D7D7
+              color: #f5e7cc
               text-align: center
               visible: false
 
-            Label
+            GothicLabel
               id: durationLabel
               height: 20
-              color: #D7D7D7
+              color: #f5e7cc
               text-align: center
               visible: false
 
-            Label
+            GothicLabel
               id: blockLabel
               height: 30
-              color: #E86A6A
+              color: #f28d7e
               text-align: center
               text-wrap: true
               visible: false
@@ -507,15 +500,16 @@ MainWindow
             Panel
               id: resultPanel
               height: 80
-              background-color: #3B3B3B
+              background-color: #35261c
+              border-width: 1
+              border-color: #5a412e
 
-              UIWidget
+              GothicItemFrame
                 id: resultIconBackground
                 size: 52 52
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
-                margin-top: 3
-                image-source: /images/ui/item
+                margin-top: 6
 
                 UIItem
                   id: resultIcon
@@ -524,14 +518,14 @@ MainWindow
                   virtual: true
                   draggable: false
 
-              Label
+              GothicLabel
                 id: resultName
                 anchors.top: resultIconBackground.bottom
                 anchors.left: parent.left
                 anchors.right: parent.right
                 margin-top: 2
-                height: 20
-                color: #E0E0E0
+                height: 24
+                color: #e8c98d
                 text-align: center
                 text-wrap: true
 
@@ -547,22 +541,22 @@ MainWindow
               height: 32
               visible: false
 
-              Label
+              GothicLabel
                 id: quantityLabel
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 margin-left: 8
-                width: 52
-                color: #D7D7D7
+                width: 65
+                color: #f5e7cc
                 !text: tr('Quantity')
 
-              Label
+              GothicLabel
                 id: quantityValueLabel
                 anchors.left: quantityLabel.right
                 anchors.verticalCenter: parent.verticalCenter
                 margin-left: 5
                 width: 28
-                color: #E0E0E0
+                color: #e8c98d
                 text-align: center
                 text: 1
 
@@ -579,7 +573,7 @@ MainWindow
                 step: 1
                 @onValueChange: modules.game_crafting.onQuantityChange(self:getValue())
 
-              Button
+              GothicButton
                 id: quantityMaxButton
                 size: 62 22
                 anchors.right: parent.right
@@ -588,24 +582,12 @@ MainWindow
                 !text: tr('Max')
                 @onClick: modules.game_crafting.selectMaxQuantity()
 
-            Panel
-              id: craftButtonPanel
-              height: 30
-
-              Button
-                id: craftButton
-                size: 112 24
-                anchors.centerIn: parent
-                !text: tr('Craft')
-                enabled: false
-                @onClick: modules.game_crafting.craftSelected()
-
-            Label
+            GothicLabel
               id: feedbackLabel
               height: 52
               margin-left: 8
               margin-right: 8
-              color: #CFCFCF
+              color: #f5e7cc
               text-align: center
               text-wrap: true
 
@@ -617,14 +599,31 @@ MainWindow
           step: 45
           pixel-scroll: true
 
-    Panel
+      Panel
+        id: craftButtonPanel
+        height: 34
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-bottom: 4
+
+        GothicButton
+          id: craftButton
+          size: 128 26
+          background-color: #62472d
+          border-color: #b6925a
+          anchors.centerIn: parent
+          !text: tr('Craft')
+          enabled: false
+          @onClick: modules.game_crafting.craftSelected()
+
+    GothicInsetPanel
       id: queuePanel
       anchors.top: craftingTabs.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      margin-top: 4
-      background-color: #303030
+      margin-top: 8
       visible: false
 
       Panel
@@ -656,7 +655,7 @@ MainWindow
         CraftingJobSlot
           id: jobSlot5
 
-      Label
+      GothicLabel
         id: queueFeedbackLabel
         anchors.bottom: parent.bottom
         anchors.left: parent.left
@@ -665,19 +664,18 @@ MainWindow
         margin-right: 40
         margin-bottom: 4
         height: 38
-        color: #CFCFCF
+        color: #f5e7cc
         text-align: center
         text-wrap: true
         visible: false
 
-    Panel
+    GothicInsetPanel
       id: masteryPanel
       anchors.top: craftingTabs.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      margin-top: 4
-      background-color: #303030
+      margin-top: 8
       visible: false
 
       Panel
@@ -687,9 +685,9 @@ MainWindow
         anchors.right: parent.right
         height: 64
         margin: 7
-        background-color: #3B3B3B
+        background-color: #35261c
 
-        Label
+        GothicLabel
           id: masterySummaryLabel
           anchors.top: parent.top
           anchors.left: parent.left
@@ -698,20 +696,20 @@ MainWindow
           margin-left: 12
           margin-right: 10
           height: 20
-          color: #E0E0E0
+          color: #e8c98d
           text-align: left
 
-        Label
+        GothicLabel
           id: masteryBonusLabel
           anchors.top: masterySummaryLabel.bottom
           anchors.left: masterySummaryLabel.left
           anchors.right: masterySummaryLabel.right
           margin-top: 4
           height: 20
-          color: #70C66B
+          color: #9ccb82
           text-align: left
 
-        Button
+        GothicButton
           id: masteryRefreshButton
           size: 90 24
           anchors.right: parent.right
@@ -745,7 +743,7 @@ MainWindow
         step: 68
         pixel-scroll: true
 
-      Label
+      GothicLabel
         id: masteryFeedbackLabel
         anchors.left: parent.left
         anchors.right: parent.right
@@ -754,22 +752,26 @@ MainWindow
         margin-right: 40
         margin-bottom: 4
         height: 30
-        color: #CFCFCF
+        color: #f5e7cc
         text-align: center
         text-wrap: true
         visible: false
 
-  HorizontalSeparator
+  UIWidget
     id: bottomSeparator
+    height: 1
+    phantom: true
+    background-color: #75583b
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: closeButton.top
     margin-bottom: 8
 
-  Button
+  GothicButton
     id: closeButton
-    size: 76 22
+    size: 84 25
     anchors.right: parent.right
     anchors.bottom: parent.bottom
+    margin-right: 32
     !text: tr('Close')
     @onClick: modules.game_crafting.closeWindow()

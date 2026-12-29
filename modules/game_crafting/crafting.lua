@@ -5,11 +5,11 @@ local COUNTDOWN_INTERVAL = 250
 local MAX_BATCH_QUANTITY = 100
 local MAX_JOB_SLOTS = 5
 
-local COLOR_NORMAL = '#CFCFCF'
-local COLOR_MUTED = '#7F7F7F'
-local COLOR_ERROR = '#E86A6A'
-local COLOR_SUCCESS = '#70C66B'
-local COLOR_WARNING = '#E5B85C'
+local COLOR_NORMAL = '#f5e7cc'
+local COLOR_MUTED = '#baa58c'
+local COLOR_ERROR = '#f28d7e'
+local COLOR_SUCCESS = '#9ccb82'
+local COLOR_WARNING = '#e8c98d'
 
 local craftingWindow = nil
 local ui = nil

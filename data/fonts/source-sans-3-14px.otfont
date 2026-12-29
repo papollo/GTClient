@@ -1,0 +1,8 @@
+// Source Sans 3 Semibold, scaled from the 20 px Windows-1250 atlas.
+Font
+  name: source-sans-3-14px
+  texture: source-sans-3-14px
+  height: 17
+  glyph-size: 17 17
+  spacing: 1 0
+  space-width: 3

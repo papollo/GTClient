@@ -1,5 +1,10 @@
-JournalTab < TabButton
-  size: 180 24
+JournalTab < GothicButton
+  size: 180 26
+
+  $on:
+    background-color: #553d28
+    border-color: #c5a36d
+    color: #fff0d6
 
 JournalColumn < ScrollablePanel
   padding-right: 8
@@ -7,27 +12,26 @@ JournalColumn < ScrollablePanel
     type: verticalBox
     spacing: 8
 
-JournalSection < Panel
-  background-color: #363636
+JournalSection < GothicInsetPanel
   padding: 7
   layout:
     type: verticalBox
     spacing: 3
     fit-children: true
-  Label
+  GothicLabel
     id: title
     height: 23
     margin-bottom: 2
-    color: #dfdfdf
+    color: #e8c98d
     text-align: left
-    font: verdana-11px-antialised
+    text-offset: 4 0
 
 JournalStat < UIWidget
   height: 32
-  background-color: #ffffff05
+  background-color: #302219
   image-source: images/specialization-gradient
   image-color: #ffffff00
-  Label
+  GothicLabel
     id: name
     anchors.left: parent.left
     anchors.top: parent.top
@@ -37,9 +41,8 @@ JournalStat < UIWidget
     margin-right: 6
     text-wrap: true
     text-align: left
-    color: #bbbbbb
     phantom: true
-  Label
+  GothicLabel
     id: value
     width: 135
     anchors.right: parent.right
@@ -48,7 +51,6 @@ JournalStat < UIWidget
     margin-right: 4
     text-align: right
     text-wrap: true
-    color: #bbbbbb
     phantom: true
   ProgressBar
     id: progress
@@ -58,13 +60,12 @@ JournalStat < UIWidget
     margin-left: 4
     margin-right: 4
     height: 4
-    background-color: #008b00
+    background-color: #527443
     visible: false
     phantom: true
 
-AchievementRow < Panel
+AchievementRow < GothicInsetPanel
   height: 144
-  background-color: #ffffff05
   UIWidget
     id: icon
     size: 128 128
@@ -93,38 +94,40 @@ AchievementRow < Panel
     image-source: /images/game/prey/prey_nostar
     image-size: 18 20
     visible: false
-  Label
+  GothicLabel
     id: earnedTitle
     anchors.top: parent.top
     anchors.right: titleButton.left
     margin-right: 6
-    margin-top: 40
+    margin-top: 25
     width: 220
-    height: 18
-    color: #bbbbbb
+    height: 35
+    color: #e8c98d
     text-align: right
-    font: verdana-11px-antialised
+    text-wrap: true
     visible: false
-  Label
+  GothicLabel
     id: name
     anchors.left: icon.right
     anchors.right: earnedTitle.left
     anchors.top: parent.top
     margin-left: 10
     margin-right: 6
-    margin-top: 40
-    height: 18
-    color: #dfdfdf
-  Label
+    margin-top: 25
+    height: 35
+    text-align: left
+    text-wrap: true
+  GothicLabel
     id: description
     anchors.left: icon.right
     anchors.right: parent.right
     anchors.top: name.bottom
     margin-left: 10
     margin-right: 8
-    height: 15
-    color: #a0a0a0
-    font: verdana-11px-antialised
+    height: 36
+    color: #baa58c
+    text-align: left
+    text-wrap: true
   ProgressBar
     id: progress
     anchors.left: icon.right
@@ -132,16 +135,18 @@ AchievementRow < Panel
     anchors.bottom: parent.bottom
     margin-left: 10
     margin-right: 8
-    margin-bottom: 40
-    height: 16
-    background-color: #008b00
-    color: #ffffff
+    margin-bottom: 18
+    height: 21
+    font: source-sans-3-14px
+    text-offset: 0 0
+    background-color: #527443
+    color: #fff0d6
     text-align: center
 
-MainWindow
+GothicMainWindow
   id: journal
   !text: tr('Journal')
-  size: 790 639
+  size: 930 639
   @onEscape: modules.game_questlog.questLogController:close()
 
   JournalTab
@@ -172,7 +177,7 @@ MainWindow
     margin-left: 6
     @onClick: modules.game_questlog.questLogController:selectTab('achievements')
 
-  Panel
+  GothicInsetPanel
     id: achievementsPanel
     anchors.top: characterTab.bottom
     anchors.left: parent.left
@@ -180,6 +185,7 @@ MainWindow
     anchors.bottom: footer.top
     margin-top: 8
     margin-bottom: 8
+    padding: 7
     JournalColumn
       id: list
       anchors.top: parent.top
@@ -188,7 +194,7 @@ MainWindow
       anchors.right: scrollbar.left
       padding: 4
       vertical-scrollbar: scrollbar
-    VerticalScrollBar
+    JournalVerticalScrollBar
       id: scrollbar
       anchors.top: parent.top
       anchors.bottom: parent.bottom
@@ -211,7 +217,7 @@ MainWindow
       anchors.bottom: parent.bottom
       anchors.right: leftScroll.left
       vertical-scrollbar: leftScroll
-    VerticalScrollBar
+    JournalVerticalScrollBar
       id: leftScroll
       anchors.top: parent.top
       anchors.bottom: parent.bottom
@@ -228,7 +234,7 @@ MainWindow
       margin-left: 5
       padding-right: 8
       vertical-scrollbar: rightScroll
-    VerticalScrollBar
+    JournalVerticalScrollBar
       id: rightScroll
       anchors.top: parent.top
       anchors.bottom: parent.bottom
@@ -236,22 +242,25 @@ MainWindow
       step: 32
       pixels-scroll: true
 
-  Panel
+  GothicInsetPanel
     id: panelQuestLog
     anchors.top: characterTab.bottom
     anchors.left: parent.left
     anchors.right: parent.horizontalCenter
     anchors.bottom: footer.top
     margin-top: 8
-    margin-right: 6
+    margin-right: 5
     margin-bottom: 8
-    Label
+    padding: 8
+    GothicLabel
       id: title
       !text: tr('Quests')
       anchors.top: parent.top
       anchors.left: parent.left
       anchors.right: parent.right
-      height: 20
+      height: 29
+      color: #e8c98d
+      text-align: center
     Panel
       id: informationTabs
       anchors.top: title.bottom
@@ -259,7 +268,7 @@ MainWindow
       anchors.right: parent.right
       height: 0
       visible: false
-      TabButton
+      JournalTab
         id: informationListTab
         !text: tr('Information')
         anchors.top: parent.top
@@ -268,7 +277,7 @@ MainWindow
         anchors.bottom: parent.bottom
         margin-right: 3
         @onClick: modules.game_questlog.questLogController:selectInformationTab('information')
-      TabButton
+      JournalTab
         id: teachersTab
         !text: tr('Teachers')
         anchors.top: parent.top
@@ -285,12 +294,12 @@ MainWindow
       anchors.bottom: comboBoxFilter.top
       margin-top: 6
       margin-bottom: 6
-    ComboBox
+    JournalSort
       id: comboBoxFilter
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: textEditSearchQuest.top
-      margin-bottom: 5
+      margin-bottom: 6
     TextEditQuestLog
       id: textEditSearchQuest
       anchors.left: parent.left
@@ -303,50 +312,64 @@ MainWindow
       anchors.right: parent.right
       anchors.bottom: parent.bottom
       height: 44
-      CheckBox
+      JournalCheckBox
         id: checkboxShowComplete
         !text: tr('Show Completed')
         anchors.top: parent.top
         anchors.left: parent.left
-        width: 185
-        checked: true
-      Label
+        width: 180
+      GothicLabel
         id: lblCompleteNumber
         anchors.top: parent.top
         anchors.right: parent.right
-        width: 150
+        width: 112
+        height: 19
+        color: #baa58c
         text-align: right
-      CheckBox
+      JournalCheckBox
         id: checkboxShowShidden
         !text: tr('Show hidden')
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: 185
-      Label
+        width: 180
+      GothicLabel
         id: lblHiddenNumber
         anchors.bottom: parent.bottom
         anchors.right: parent.right
-        width: 150
+        width: 112
+        height: 19
+        color: #baa58c
         text-align: right
 
-  Panel
+  GothicInsetPanel
     id: panelQuestLineSelected
     anchors.top: characterTab.bottom
     anchors.left: parent.horizontalCenter
     anchors.right: parent.right
     anchors.bottom: footer.top
     margin-top: 8
-    margin-left: 6
+    margin-left: 5
     margin-bottom: 8
-    text-align: topLeft
-    padding-top: 25
-    !text: tr('No quest line Selected')
-    TextListQuestLog
-      id: ScrollAreaQuestList
+    padding: 8
+    GothicLabel
+      id: title
       anchors.top: parent.top
       anchors.left: parent.left
       anchors.right: parent.right
-      height: 180
+      margin-left: 3
+      margin-right: 3
+      height: 48
+      font: npc-dialogue-20px
+      color: #e8c98d
+      text-align: left
+      text-wrap: true
+      !text: tr('No quest line Selected')
+    TextListQuestLog
+      id: ScrollAreaQuestList
+      anchors.top: title.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 156
     MultiLineQuestLog
       id: panelQuestInfo
       anchors.top: ScrollAreaQuestList.bottom
@@ -354,31 +377,35 @@ MainWindow
       anchors.right: parent.right
       anchors.bottom: checkboxShowInQuestTracker.top
       margin-top: 6
-      margin-bottom: 6
-    CheckBox
+    JournalCheckBox
       id: checkboxShowInQuestTracker
       !text: tr('Show in quest tracker')
       anchors.bottom: parent.bottom
       anchors.left: parent.left
       anchors.right: parent.right
 
-  HorizontalSeparator
+  UIWidget
     id: footer
+    height: 1
+    phantom: true
+    background-color: #75583b
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: closeButton.top
     margin-bottom: 8
-  Button
+  GothicButton
     id: trackerButton
     !text: tr('Quest Tracker')
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    width: 180
+    size: 180 25
+    margin-left: 32
     @onClick: modules.game_questlog.questLogController:toggleMiniWindowsTracker()
-  Button
+  GothicButton
     id: closeButton
     !text: tr('Close')
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    width: 100
+    size: 100 25
+    margin-right: 32
     @onClick: modules.game_questlog.questLogController:close()

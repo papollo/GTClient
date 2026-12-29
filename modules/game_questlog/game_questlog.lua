@@ -88,9 +88,9 @@ local questLogCache = {
 
 -- const
 local COLORS = {
-    BASE_1 = "#484848",
-    BASE_2 = "#414141",
-    SELECTED = "#585858"
+    BASE_1 = "#33251c",
+    BASE_2 = "#2c2018",
+    SELECTED = "#523b27"
 }
 local file = "/settings/questtracking.json"
 local save
@@ -542,6 +542,8 @@ local function createQuestItem(parent, id, text, color, icon, trackQuestState)
     local item = g_ui.createWidget("QuestLogLabel", parent)
     item:setId(id)
     item:setText(text)
+    item.caption:setText(text)
+    item:setTooltip(text)
     item:setBackgroundColor(color)
     item:setPhantom(false)
     item:setFocusable(true)
@@ -568,14 +570,13 @@ local function updateQuestCounter()
 end
 
 local function recolorVisibleItems()
-    local categoryColor = COLORS.BASE_1
     local visibleIndex = 0
 
     for _, item in pairs(questLogCache.items) do
         if item:isExplicitlyVisible() then
             visibleIndex = visibleIndex + 1
-            item:setBackgroundColor(visibleIndex % 2 == 1 and COLORS.BASE_1 or COLORS.BASE_2)
-            item.BaseColor = item:getBackgroundColor()
+            item.BaseColor = visibleIndex % 2 == 1 and COLORS.BASE_1 or COLORS.BASE_2
+            item:setBackgroundColor(item:isChecked() and COLORS.SELECTED or item.BaseColor)
         end
     end
 end
@@ -629,7 +630,7 @@ local function setupQuestItemClickHandler(item, isQuestList, questControls)
             g_game.requestQuestLine(self:getId())
             self.iconShow:setVisible(questControls == true)
             self.iconPin:setVisible(questControls == true)
-            questLogController.ui.panelQuestLineSelected:setText(self:getText())
+            questLogController.ui.panelQuestLineSelected.title:setText(self:getText())
         else
             local text = self.description:gsub("\\n", "\n")
             UITextList.questLogInfo:setText(text)
@@ -721,7 +722,7 @@ local function resetJournalDetails()
     UITextList.questLogLine:destroyChildren()
     UITextList.questLogInfo:setText('')
     local emptyLabel = activeTab == 'information' and 'No information selected' or 'No quest line Selected'
-    questLogController.ui.panelQuestLineSelected:setText(tr(emptyLabel))
+    questLogController.ui.panelQuestLineSelected.title:setText(tr(emptyLabel))
     setTrackerChecked(false)
 end
 
@@ -740,19 +741,20 @@ end
 
 local function configureJournalControls(tab)
     local quests = tab == 'quests'
+    local showTracker = quests and g_game.getClientVersion() >= 1280
     local filterPanel = questLogController.ui.panelQuestLog.filterPanel
     local informationTabs = questLogController.ui.panelQuestLog.informationTabs
     questLogController.ui.panelQuestLog.title:setText(tr(quests and 'Quests' or
         (activeInformationTab == 'teachers' and 'Teachers' or 'Information')))
     informationTabs:setVisible(not quests)
-    informationTabs:setHeight(quests and 0 or 24)
+    informationTabs:setHeight(quests and 0 or 26)
     informationTabs.informationListTab:setOn(activeInformationTab == 'information')
     informationTabs.teachersTab:setOn(activeInformationTab == 'teachers')
     filterPanel:setVisible(quests)
     filterPanel:setHeight(quests and 44 or 0)
-    questLogController.ui.trackerButton:setVisible(quests and g_game.getClientVersion() >= 1280)
-    UICheckBox.showInQuestTracker:setVisible(quests and g_game.getClientVersion() >= 1280)
-    UICheckBox.showInQuestTracker:setHeight(quests and 18 or 0)
+    questLogController.ui.trackerButton:setVisible(showTracker)
+    UICheckBox.showInQuestTracker:setVisible(showTracker)
+    UICheckBox.showInQuestTracker:setHeight(showTracker and 19 or 0)
     configureSortOptions(tab)
 end
 
@@ -836,7 +838,7 @@ function questLogController:refreshCharacter()
             end
             row:getChildById('name'):setText(label)
             row:getChildById('value'):setText(value)
-            row:getChildById('value'):setColor(valueColor)
+            row:getChildById('value'):setColor(valueColor == '#bbbbbb' and '#f5e7cc' or valueColor)
             row:setImageColor(state.specializationRank and state.specializationRank > 0
                 and valueColor or '#ffffff00')
             local progress = row:getChildById('progress')
@@ -845,10 +847,12 @@ function questLogController:refreshCharacter()
                 progress:setPercent(state.percent)
                 progress:setBackgroundColor(state.progressColor or '#008b00')
             end
-            local tooltip = label .. ': ' .. value
+            local tooltipLabel = label:gsub(':%s*$', '')
+            local tooltip = tooltipLabel .. ': ' .. value
             for _, key in ipairs({'tooltip', 'valueTooltip', 'progressTooltip'}) do
-                if state[key] and state[key] ~= '' then
-                    tooltip = tooltip .. '\n' .. state[key]
+                local detail = state[key]
+                if detail and detail ~= '' and detail ~= tooltipLabel then
+                    tooltip = tooltip .. '\n' .. detail
                 end
             end
             row:setTooltip(tooltip)
@@ -1325,6 +1329,20 @@ function questLogController:onInit()
     questPinPanel:setVisible(false)
     questLogController:loadUI('journal')
     questLogController.ui:centerIn('parent')
+    local preferredWidth = self.ui:getWidth()
+    local tabs = { self.ui.characterTab, self.ui.questsTab, self.ui.informationTab, self.ui.achievementsTab }
+    local tabSpacing = self.ui.questsTab:getMarginLeft()
+    local tabInsets = self.ui:getPaddingLeft() + self.ui:getPaddingRight() + (#tabs - 1) * tabSpacing
+    local function fitJournalWidth()
+        local width = math.min(preferredWidth, math.max(790, rootWidget:getWidth() - 24))
+        self.ui:setWidth(width)
+        local tabWidth = math.floor((width - tabInsets) / #tabs)
+        for _, tab in ipairs(tabs) do
+            tab:setWidth(tabWidth)
+        end
+    end
+    fitJournalWidth()
+    self:registerEvents(rootWidget, { onGeometryChange = fitJournalWidth })
     hide()
 
     UITextList.questLogList = questLogController.ui.panelQuestLog.areaPanelQuestList.questList
@@ -1350,6 +1368,7 @@ function questLogController:onInit()
     UICheckBox.showInQuestTracker.onCheckChange = function(widget, checked)
         self:onCheckChangeQuestTracker({ checked = checked })
     end
+    UICheckBox.showComplete:setChecked(true)
     updateQuestCounter()
 
     local skillData = modules.game_skills.SkillData
@@ -1486,7 +1505,7 @@ function questLogController:onGameEnd()
         teachers = INFORMATION_SORT_OPTIONS[1]
     }
     configureSortOptions('quests')
-    self.ui.panelQuestLineSelected:setText(tr('No quest line Selected'))
+    self.ui.panelQuestLineSelected.title:setText(tr('No quest line Selected'))
     updateQuestCounter()
     for _, row in pairs(characterRows) do
         row:getChildById('value'):setText('')
