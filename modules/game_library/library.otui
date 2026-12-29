@@ -1,111 +1,60 @@
-LibraryTabButton < UIButton
-  size: 34 34
-  image-source: /images/game/cyclopedia/items_off
-  image-clip: 0 0 34 34
+LibraryTabButton < GothicButton
+  size: 184 26
 
   $on:
-    size: 150 34
-    image-source: /images/game/cyclopedia/items_on
-    image-clip: 0 0 150 34
+    background-color: #553d28
+    border-color: #c5a36d
+    color: #fff0d6
 
-  $pressed:
-    size: 34 34
-    image-source: /images/game/cyclopedia/items_off
-    image-clip: 0 34 34 34
+LibraryTextList < TextList
+  background-color: #1b1410
+  border-color: #543c2a
+  padding: 2 14 2 2
 
-LibraryDailyTabButton < UIButton
-  size: 34 34
-  image-source: /images/game/cyclopedia/daily_off
-  image-clip: 0 0 34 34
-  background-color: #484848
-  border-width: 1
-  border-color: #222222
+LibraryHorizontalSeparator < UIWidget
+  height: 1
+  background-color: #543c2a
+  phantom: true
+  focusable: false
 
-  $hover:
-    background-color: #525252
-
-  $on:
-    size: 150 34
-    image-source: /images/game/cyclopedia/daily_on
-    image-clip: 0 0 150 34
-    background-color: #585858
-    border-color: #747474
-
-  $pressed:
-    size: 34 34
-    image-source: /images/game/cyclopedia/daily_off
-    image-clip: 0 34 34 34
-    background-color: #404040
-
-LibraryDamageTabButton < UIButton
-  size: 34 34
-  image-source: /images/game/cyclopedia/calc
-  image-clip: 0 0 34 34
-
-  $on:
-    size: 150 34
-    image-source: /images/game/cyclopedia/calc_on
-    image-clip: 0 0 150 34
-
-  $pressed:
-    size: 34 34
-    image-source: /images/game/cyclopedia/calc
-    image-clip: 0 34 34 34
-
-LibraryMechanicsTabButton < UIButton
-  size: 34 34
-  image-source: /images/game/cyclopedia/Systems_off
-  image-clip: 0 0 34 34
-  text-align: center
-  text-offset: 10 0
-  color: #C0C0C0
-
-  $on:
-    size: 150 34
-    image-source: /images/game/cyclopedia/Systems_on
-    image-clip: 0 0 150 34
-    icon: /images/game/cyclopedia/Systems_off
-    icon-clip: 0 0 34 34
-    icon-align: left
-    color: #F4F4F4
-
-  $pressed:
-    size: 34 34
-    image-source: /images/game/cyclopedia/Systems_off
-    image-clip: 0 34 34 34
+LibraryVerticalSeparator < UIWidget
+  width: 1
+  background-color: #543c2a
+  phantom: true
+  focusable: false
 
 LibraryCategoryItem < UICheckBox
-  size: 182 18
-  color: #C0C0C0
+  size: 182 20
+  font: source-sans-3-14px
+  color: #f5e7cc
   text-align: left
-  background-color: #484848
+  background-color: #33251c
   text-offset: 4 0
   padding-left: 2
 
   $hover:
-    background-color: #525252
+    background-color: #463221
 
   $checked:
-    color: #F6F6F6
-    background-color: #585858
+    color: #fff0d6
+    background-color: #523b27
 
 LibraryMonsterListItem < UICheckBox
-  size: 182 44
-  background-color: #484848
+  size: 182 56
+  background-color: #33251c
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 32 32
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 2
-    image-source: /images/ui/item
 
     UICreature
       id: Creature
       anchors.fill: parent
 
-  Label
+  GothicLabel
     id: Name
     anchors.left: iconBackground.right
     anchors.right: parent.right
@@ -113,34 +62,34 @@ LibraryMonsterListItem < UICheckBox
     margin-top: 4
     margin-left: 8
     margin-right: 6
-    height: 18
-    color: #CFCFCF
+    height: 17
+    color: #f5e7cc
     text-wrap: true
+    text-vertical-auto-resize: true
     text-align: left
 
-  Label
+  GothicLabel
     id: BestiaryProgress
     anchors.right: parent.right
     anchors.top: Name.bottom
     margin-right: 24
     width: 82
-    height: 16
-    font: verdana-10px
+    height: 17
     color: #ff8a8a
     text-align: right
     visible: false
 
   $hover:
-    background-color: #525252
+    background-color: #463221
 
   $checked:
-    background-color: #585858
+    background-color: #523b27
 
 LibraryVocationListItem < UICheckBox
   size: 182 24
-  background-color: #484848
+  background-color: #33251c
 
-  Label
+  GothicLabel
     id: Name
     anchors.left: parent.left
     anchors.right: parent.right
@@ -148,27 +97,26 @@ LibraryVocationListItem < UICheckBox
     anchors.bottom: parent.bottom
     margin-left: 8
     margin-right: 6
-    color: #CFCFCF
+    color: #f5e7cc
     text-wrap: true
     text-align: left
 
   $hover:
-    background-color: #525252
+    background-color: #463221
 
   $checked:
-    background-color: #585858
+    background-color: #523b27
 
 LibraryResultItem < UIWidget
   size: 150 44
-  background-color: #484848
+  background-color: #33251c
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 32 32
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 2
-    image-source: /images/ui/item
 
     UIWidget
       id: tierFrame
@@ -185,7 +133,7 @@ LibraryResultItem < UIWidget
       anchors.fill: parent
       visible: false
 
-  Label
+  GothicLabel
     id: Name
     anchors.left: iconBackground.right
     anchors.right: parent.right
@@ -195,77 +143,106 @@ LibraryResultItem < UIWidget
     margin-bottom: 4
     margin-left: 8
     margin-right: 6
-    color: #CFCFCF
+    color: #f5e7cc
     text-wrap: true
     text-align: left
 
   $hover:
-    background-color: #525252
+    background-color: #463221
 
   $checked:
-    background-color: #585858
+    background-color: #523b27
 
-LibrarySectionLabel < Label
-  color: #BEBEBE
+LibrarySectionLabel < GothicLabel
+  color: #e8c98d
   text-auto-resize: true
   margin-top: 10
 
-LibraryUpgradeSeparator < HorizontalSeparator
+LibraryDetailRow < UIWidget
+  height: 22
+
+  Panel
+    id: background
+    anchors.fill: parent
+    background-color: #302219
+
+    GothicLabel
+      id: name
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-left: 8
+      margin-right: 4
+      color: #d2bd9d
+      text-align: left
+      text-wrap: true
+
+    GothicLabel
+      id: value
+      anchors.left: parent.horizontalCenter
+      anchors.right: parent.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-left: 4
+      margin-right: 8
+      text-align: left
+      text-wrap: true
+
+LibraryUpgradeSeparator < LibraryHorizontalSeparator
   width: 360
   margin-top: 12
   margin-bottom: 2
 
-LibraryUpgradeRequirement < Label
+LibraryUpgradeRequirement < GothicLabel
   height: 20
-  color: #BDBDBD
+  color: #d2bd9d
   text-auto-resize: true
   margin-top: 2
   margin-bottom: 2
 
 LibraryUpgradeMaterialRow < UIWidget
   size: 360 36
-  background-color: #484848
+  background-color: #33251c
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 32 32
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 2
-    image-source: /images/ui/item
 
     UIItem
       id: icon
       anchors.fill: parent
 
-  Label
+  GothicLabel
     id: name
     anchors.left: iconBackground.right
     anchors.right: amount.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 8
     margin-right: 8
-    color: #C8C8C8
+    color: #f5e7cc
     text-wrap: true
 
-  Label
+  GothicLabel
     id: amount
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 10
     width: 60
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: right
 
 LibraryLootItem < UIWidget
   size: 48 52
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 34 34
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    image-source: /images/ui/item
     phantom: true
 
     UIItem
@@ -273,14 +250,13 @@ LibraryLootItem < UIWidget
       anchors.fill: parent
       phantom: true
 
-  Label
+  GothicLabel
     id: chance
     anchors.top: iconBackground.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     height: 16
-    color: #C8C8C8
-    font: verdana-10px
+    color: #f5e7cc
     text-align: center
     phantom: true
 
@@ -294,17 +270,16 @@ LibraryLootGrid < UIWidget
 
 LibraryDropSourceItem < UIWidget
   size: 116 44
-  background-color: #45494D
+  background-color: #33251c
   border-width: 1
   border-color: #626A72
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 32 32
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 4
-    image-source: /images/ui/item
     phantom: true
 
     UICreature
@@ -312,7 +287,7 @@ LibraryDropSourceItem < UIWidget
       anchors.fill: parent
       phantom: true
 
-  Label
+  GothicLabel
     id: Name
     anchors.left: iconBackground.right
     anchors.right: parent.right
@@ -320,25 +295,23 @@ LibraryDropSourceItem < UIWidget
     anchors.bottom: parent.bottom
     margin-left: 5
     margin-right: 4
-    color: #CFCFCF
-    font: verdana-10px
+    color: #f5e7cc
     text-wrap: true
     text-align: left
     phantom: true
 
   $hover:
-    background-color: #515960
+    background-color: #463221
     border-color: #91B7D0
 
-LibraryDropSourceCategoryLabel < Label
+LibraryDropSourceCategoryLabel < GothicLabel
   size: 360 18
   fixed-size: true
   margin-top: 3
-  color: #AFC5D4
-  font: verdana-11px-rounded
+  color: #e8c98d
   text-align: center
 
-LibraryDropSourceSeparator < HorizontalSeparator
+LibraryDropSourceSeparator < LibraryHorizontalSeparator
   width: 360
   fixed-size: true
   margin-top: 8
@@ -355,271 +328,271 @@ LibraryDropSourceRow < UIWidget
 LibraryAttackTableHeader < UIWidget
   size: 260 18
   margin-top: 3
-  background-color: #404040
+  background-color: #3a291d
 
-  Label
+  GothicLabel
     id: name
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 6
     width: 125
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Attack')
 
-  Label
+  GothicLabel
     id: range
     anchors.left: name.right
     anchors.verticalCenter: parent.verticalCenter
     width: 75
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Range')
 
-  Label
+  GothicLabel
     id: damage
     anchors.left: range.right
     anchors.verticalCenter: parent.verticalCenter
     width: 75
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Damage')
 
-  Label
+  GothicLabel
     id: chance
     anchors.left: damage.right
     anchors.verticalCenter: parent.verticalCenter
     width: 75
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Chance')
 
-  Label
+  GothicLabel
     id: interval
     anchors.left: chance.right
     anchors.verticalCenter: parent.verticalCenter
     width: 75
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Interval')
 
 LibraryAttackTableRow < UIWidget
   size: 260 20
-  background-color: #484848
+  background-color: #33251c
 
-  Label
+  GothicLabel
     id: name
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 6
     width: 125
-    color: #C8C8C8
+    color: #f5e7cc
     text-wrap: true
     text-align: center
 
-  Label
+  GothicLabel
     id: range
     anchors.left: name.right
     anchors.verticalCenter: parent.verticalCenter
     width: 75
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
-  Label
+  GothicLabel
     id: damage
     anchors.left: range.right
     anchors.verticalCenter: parent.verticalCenter
     width: 75
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
-  Label
+  GothicLabel
     id: chance
     anchors.left: damage.right
     anchors.verticalCenter: parent.verticalCenter
     width: 75
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
-  Label
+  GothicLabel
     id: interval
     anchors.left: chance.right
     anchors.verticalCenter: parent.verticalCenter
     width: 75
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
 LibrarySummonTableHeader < UIWidget
   size: 260 18
   margin-top: 3
-  background-color: #404040
+  background-color: #3a291d
 
-  Label
+  GothicLabel
     id: name
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 6
     width: 130
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Summon')
 
-  Label
+  GothicLabel
     id: chance
     anchors.left: name.right
     anchors.verticalCenter: parent.verticalCenter
     width: 60
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Chance')
 
-  Label
+  GothicLabel
     id: interval
     anchors.left: chance.right
     anchors.verticalCenter: parent.verticalCenter
     width: 70
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Interval')
 
 LibrarySummonTableRow < UIWidget
   size: 260 20
-  background-color: #484848
+  background-color: #33251c
 
-  Label
+  GothicLabel
     id: name
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 6
     width: 130
-    color: #C8C8C8
+    color: #f5e7cc
     text-wrap: true
     text-align: center
 
-  Label
+  GothicLabel
     id: chance
     anchors.left: name.right
     anchors.verticalCenter: parent.verticalCenter
     width: 60
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
-  Label
+  GothicLabel
     id: interval
     anchors.left: chance.right
     anchors.verticalCenter: parent.verticalCenter
     width: 70
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
 LibraryDamageTableHeader < UIWidget
   size: 400 20
   margin-top: 3
-  background-color: #404040
+  background-color: #3a291d
 
-  Label
+  GothicLabel
     id: name
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 4
     width: 104
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Name')
 
-  Label
+  GothicLabel
     id: element
     anchors.left: name.right
     anchors.verticalCenter: parent.verticalCenter
     width: 54
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Element')
 
-  Label
+  GothicLabel
     id: min
     anchors.left: element.right
     anchors.verticalCenter: parent.verticalCenter
     width: 50
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Min')
 
-  Label
+  GothicLabel
     id: max
     anchors.left: min.right
     anchors.verticalCenter: parent.verticalCenter
     width: 50
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Max')
 
-  Label
+  GothicLabel
     id: total
     anchors.left: max.right
     anchors.verticalCenter: parent.verticalCenter
     width: 70
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Total')
 
-  Label
+  GothicLabel
     id: critical
     anchors.left: total.right
     anchors.verticalCenter: parent.verticalCenter
     width: 72
-    color: #D7D7D7
+    color: #f5e7cc
     text-align: center
     !text: tr('Critical')
 
 LibraryDamageTableRow < UIWidget
   size: 400 24
-  background-color: #484848
+  background-color: #33251c
 
-  Label
+  GothicLabel
     id: name
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     margin-left: 4
     width: 104
-    color: #C8C8C8
+    color: #f5e7cc
     text-wrap: true
     text-align: center
 
-  Label
+  GothicLabel
     id: element
     anchors.left: name.right
     anchors.verticalCenter: parent.verticalCenter
     width: 54
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
-  Label
+  GothicLabel
     id: min
     anchors.left: element.right
     anchors.verticalCenter: parent.verticalCenter
     width: 50
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
-  Label
+  GothicLabel
     id: max
     anchors.left: min.right
     anchors.verticalCenter: parent.verticalCenter
     width: 50
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
-  Label
+  GothicLabel
     id: total
     anchors.left: max.right
     anchors.verticalCenter: parent.verticalCenter
     width: 70
-    color: #C8C8C8
+    color: #f5e7cc
     text-align: center
 
-  Label
+  GothicLabel
     id: critical
     anchors.left: total.right
     anchors.verticalCenter: parent.verticalCenter
@@ -629,33 +602,33 @@ LibraryDamageTableRow < UIWidget
 
 LibraryTierButton < UICheckBox
   size: 72 20
-  color: #C0C0C0
+  font: source-sans-3-14px
+  color: #f5e7cc
   text-align: center
-  background-color: #484848
+  background-color: #33251c
   border-width: 1
-  border-color: #222222
+  border-color: #543c2a
 
   $hover:
-    background-color: #525252
+    background-color: #463221
 
   $checked:
-    color: #F6F6F6
-    background-color: #585858
-    border-color: #747474
+    color: #fff0d6
+    background-color: #523b27
+    border-color: #c5a36d
 
 DailyRewardItem < UIButton
   size: 150 104
-  background-color: #484848
+  background-color: #33251c
   border-width: 1
-  border-color: #222222
+  border-color: #543c2a
 
-  UIWidget
+  GothicItemFrame
     id: iconBackground
     size: 32 32
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 8
-    image-source: /images/ui/item
     phantom: true
 
     UIItem
@@ -663,7 +636,7 @@ DailyRewardItem < UIButton
       anchors.fill: parent
       phantom: true
 
-  Label
+  GothicLabel
     id: Name
     anchors.top: iconBackground.bottom
     anchors.left: parent.left
@@ -673,17 +646,17 @@ DailyRewardItem < UIButton
     margin-left: 6
     margin-right: 6
     margin-bottom: 6
-    color: #CFCFCF
+    color: #f5e7cc
     text-wrap: true
     text-align: center
     phantom: true
 
   $hover:
-    background-color: #525252
+    background-color: #463221
 
   $checked:
-    background-color: #4f6244
-    border-color: #89F013
+    background-color: #39412a
+    border-color: #9ccb82
 
   $disabled:
     opacity: 0.55
@@ -697,9 +670,9 @@ DailyRewardGrid < UIWidget
 
 LibraryBlessingItem < UIWidget
   height: 104
-  background-color: #484848
+  background-color: #33251c
   border-width: 1
-  border-color: #222222
+  border-color: #543c2a
 
   UIWidget
     id: godImage
@@ -712,17 +685,17 @@ LibraryBlessingItem < UIWidget
     image-smooth: true
     phantom: true
 
-  Label
+  GothicLabel
     id: blessingName
     anchors.top: parent.top
     anchors.left: godImage.right
     margin-top: 10
     margin-left: 12
-    color: #D7D7D7
+    color: #f5e7cc
     text-auto-resize: true
     phantom: true
 
-  Label
+  GothicLabel
     id: blessingStatus
     anchors.top: parent.top
     anchors.right: parent.right
@@ -731,7 +704,7 @@ LibraryBlessingItem < UIWidget
     text-auto-resize: true
     phantom: true
 
-  Label
+  GothicLabel
     id: blessingDescription
     anchors.top: blessingName.bottom
     anchors.left: blessingName.left
@@ -740,129 +713,75 @@ LibraryBlessingItem < UIWidget
     margin-top: 8
     margin-right: 12
     margin-bottom: 10
-    color: #BDBDBD
+    color: #d2bd9d
     text-wrap: true
     text-align: left
     phantom: true
 
-MainWindow
+GothicMainWindow
   id: libraryWindow
-  size: 700 560
+  size: 790 628
   !text: tr('Library')
   visible: false
 
-  UIWidget
+  Panel
     id: buttonSelection
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    size: 668 36
-    background-color: #404040
-    border-width-top: 1
-    border-color-top: black
-    border-width-left: 1
-    border-color-left: black
-    border-width-bottom: 1
-    border-color-bottom: #747474
-    border-width-right: 1
-    border-color-right: #747474
+    height: 57
 
     LibraryTabButton
       id: itemsTab
       anchors.top: parent.top
       anchors.left: parent.left
-      margin-left: 1
+      !text: tr('Items')
 
     LibraryTabButton
       id: monstersTab
-      anchors.top: parent.top
+      anchors.top: itemsTab.top
       anchors.left: itemsTab.right
       margin-left: 6
-      image-source: /images/game/cyclopedia/bestiary_off
-      image-clip: 0 0 34 34
+      !text: tr('Bestiary')
 
-      $on:
-        size: 150 34
-        image-source: /images/game/cyclopedia/bestiary_on
-        image-clip: 0 0 150 34
-
-      $pressed:
-        size: 34 34
-        image-source: /images/game/cyclopedia/bestiary_off
-        image-clip: 0 34 34 34
-
-    LibraryDailyTabButton
+    LibraryTabButton
       id: dailyRewardsTab
-      anchors.top: parent.top
+      anchors.top: itemsTab.top
       anchors.left: monstersTab.right
       margin-left: 6
+      !text: tr('Daily Rewards')
 
-    LibraryMechanicsTabButton
+    LibraryTabButton
       id: mechanicsTab
-      anchors.top: parent.top
+      anchors.top: itemsTab.top
       anchors.left: dailyRewardsTab.right
       margin-left: 6
-      !tooltip: tr('Mechaniki')
+      !text: tr('Mechanics')
 
     LibraryTabButton
       id: blessingsTab
-      anchors.top: parent.top
-      anchors.left: mechanicsTab.right
-      margin-left: 6
-      image-source: /images/game/cyclopedia/bless
-      image-clip: 0 0 34 34
+      anchors.top: itemsTab.bottom
+      anchors.left: itemsTab.left
+      margin-top: 5
+      !text: tr('Blessings')
 
-      $on:
-        size: 150 34
-        image-source: /images/game/cyclopedia/bless_on
-        image-clip: 0 0 150 34
-
-      $pressed:
-        size: 34 34
-        image-source: /images/game/cyclopedia/bless
-        image-clip: 0 34 34 34
-
-    LibraryDamageTabButton
+    LibraryTabButton
       id: damageCalculatorTab
-      anchors.top: parent.top
-      anchors.left: blessingsTab.right
-      margin-left: 6
+      anchors.top: blessingsTab.top
+      anchors.left: monstersTab.left
+      !text: tr('Damage Calculator')
 
     LibraryTabButton
       id: vocationsTab
-      anchors.top: parent.top
-      anchors.left: damageCalculatorTab.right
-      margin-left: 6
-      image-source: /images/game/cyclopedia/vocation_off
-      image-clip: 0 0 34 34
-
-      $on:
-        size: 150 34
-        image-source: /images/game/cyclopedia/vocation_on
-        image-clip: 0 0 150 34
-
-      $pressed:
-        size: 34 34
-        image-source: /images/game/cyclopedia/vocation_off
-        image-clip: 0 34 34 34
+      anchors.top: blessingsTab.top
+      anchors.left: dailyRewardsTab.left
+      !text: tr('Vocations')
 
     LibraryTabButton
       id: colonyMapTab
-      anchors.top: parent.top
-      anchors.left: vocationsTab.right
-      margin-left: 6
-      image-source: /images/game/cyclopedia/map_off
-      image-clip: 0 0 34 34
-
-      $on:
-        size: 150 34
-        image-source: /images/game/cyclopedia/map_on
-        image-clip: 0 0 150 34
-
-      $pressed:
-        size: 34 34
-        image-source: /images/game/cyclopedia/map_off
-        image-clip: 0 34 34 34
+      anchors.top: blessingsTab.top
+      anchors.left: mechanicsTab.left
+      !text: tr('Colony Map')
 
   UIWidget
     id: contentContainer
@@ -870,61 +789,61 @@ MainWindow
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: bottomSeparator.top
-    margin-top: 5
+    margin-top: 8
 
     UIWidget
       id: colonyMapPanel
       anchors.fill: parent
       visible: false
 
-      UIWidget
+      GothicInsetPanel
         id: colonyMapSidebar
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.bottom: parent.bottom
         width: 150
-        background-color: #404040
+        background-color: #3a291d
         padding: 6
         layout:
           type: verticalBox
           spacing: 6
 
-        Label
+        GothicLabel
           text: Areny
           height: 22
-          color: #dddddd
+          color: #e8c98d
 
-        Button
+        GothicButton
           id: colonyMapMineButton
           text: Stara Kopalnia
           height: 28
 
-        Button
+        GothicButton
           id: colonyMapExchangeButton
           text: Plac Wymian
           height: 28
 
-        Button
+        GothicButton
           id: colonyMapSwampButton
           text: Bagna
           height: 28
 
-        Button
+        GothicButton
           id: colonyMapEastForestButton
           text: Las na wschodzie
           height: 28
 
-        Button
+        GothicButton
           id: colonyMapFreeMineButton
           text: Wolna kopalnia
           height: 28
 
-        Button
+        GothicButton
           id: colonyMapOrcLandsButton
           !text: utf8ToCp1250('Ziemie orków')
           height: 28
 
-        Button
+        GothicButton
           id: colonyMapOldFortressButton
           text: Stara forteca
           height: 28
@@ -950,7 +869,7 @@ MainWindow
             id: colonyMapMine
             anchors.fill: parent
             image-source: /images/game/pvp_map/old_mine_arena.png
-            image-color: #dddddd
+            image-color: #e8c98d
             opacity: 0.35
             phantom: true
 
@@ -958,7 +877,7 @@ MainWindow
             id: colonyMapExchange
             anchors.fill: parent
             image-source: /images/game/pvp_map/exchange_square.png
-            image-color: #dddddd
+            image-color: #e8c98d
             opacity: 0.35
             phantom: true
 
@@ -966,7 +885,7 @@ MainWindow
             id: colonyMapSwamp
             anchors.fill: parent
             image-source: /images/game/pvp_map/swamp.png
-            image-color: #dddddd
+            image-color: #e8c98d
             opacity: 0.35
             phantom: true
 
@@ -974,7 +893,7 @@ MainWindow
             id: colonyMapEastForest
             anchors.fill: parent
             image-source: /images/game/pvp_map/east_forest.png
-            image-color: #dddddd
+            image-color: #e8c98d
             opacity: 0.35
             phantom: true
 
@@ -982,7 +901,7 @@ MainWindow
             id: colonyMapFreeMine
             anchors.fill: parent
             image-source: /images/game/pvp_map/free_mine.png
-            image-color: #dddddd
+            image-color: #e8c98d
             opacity: 0.35
             phantom: true
 
@@ -990,7 +909,7 @@ MainWindow
             id: colonyMapOrcLands
             anchors.fill: parent
             image-source: /images/game/pvp_map/orc_lands.png
-            image-color: #dddddd
+            image-color: #e8c98d
             opacity: 0.35
             phantom: true
 
@@ -998,7 +917,7 @@ MainWindow
             id: colonyMapOldFortress
             anchors.fill: parent
             image-source: /images/game/pvp_map/old_fortress.png
-            image-color: #dddddd
+            image-color: #e8c98d
             opacity: 0.35
             phantom: true
 
@@ -1008,7 +927,7 @@ MainWindow
             image-source: /images/game/pvp_map/sector_outlines.png
             phantom: true
 
-        Button
+        GothicButton
           id: colonyMapZoomIn
           anchors.top: parent.top
           anchors.right: colonyMapZoomOut.left
@@ -1017,7 +936,7 @@ MainWindow
           size: 28 26
           text: +
 
-        Button
+        GothicButton
           id: colonyMapZoomOut
           anchors.top: parent.top
           anchors.right: parent.right
@@ -1026,7 +945,7 @@ MainWindow
           size: 28 26
           text: -
 
-        Button
+        GothicButton
           id: colonyMapResetView
           anchors.bottom: parent.bottom
           anchors.right: parent.right
@@ -1035,12 +954,13 @@ MainWindow
           size: 80 26
           text: Centruj
 
-    UIWidget
+    GothicInsetPanel
       id: leftColumn
       anchors.top: parent.top
       anchors.left: parent.left
       anchors.bottom: parent.bottom
-      width: 200
+      width: 226
+      padding: 8
 
       UIWidget
         id: categoryPanel
@@ -1049,41 +969,36 @@ MainWindow
         anchors.right: parent.right
         height: 152
 
-        UILabel
+        GothicLabel
           id: categoryLabel
           anchors.top: parent.top
           anchors.left: parent.left
           margin-top: 10
           !text: tr('Categories') .. ':'
           text-auto-resize: true
-          color: #BDBDBD
+          color: #d2bd9d
 
-        TextList
+        LibraryTextList
           id: categoryList
           vertical-scrollbar: categoryScrollbar
           anchors.left: parent.left
           anchors.top: categoryLabel.bottom
           margin-top: 4
-          image-source: /images/ui/panel_flat
-          image-border: 10
-          width: 200
+          anchors.right: parent.right
           height: 120
-          padding-left: 2
-          padding-top: 2
-          padding-bottom: 2
           focusable: false
 
-        Label
+        GothicLabel
           id: topListEmptyLabel
           anchors.centerIn: categoryList
           width: 150
           text-wrap: true
           text-align: center
-          color: #9A9A9A
+          color: #baa58c
           height: 48
           visible: false
 
-        VerticalScrollBar
+        GothicVerticalScrollBar
           id: categoryScrollbar
           anchors.top: categoryList.top
           anchors.right: categoryList.right
@@ -1099,31 +1014,26 @@ MainWindow
         height: 360
         visible: false
 
-        UILabel
+        GothicLabel
           id: monsterCategoryLabel
           anchors.top: parent.top
           anchors.left: parent.left
           margin-top: 10
           !text: tr('Categories') .. ':'
           text-auto-resize: true
-          color: #BDBDBD
+          color: #d2bd9d
 
-        TextList
+        LibraryTextList
           id: monsterCategoryList
           vertical-scrollbar: monsterCategoryScrollbar
           anchors.left: parent.left
           anchors.top: monsterCategoryLabel.bottom
           margin-top: 4
-          image-source: /images/ui/panel_flat
-          image-border: 10
-          width: 200
+          anchors.right: parent.right
           height: 74
-          padding-left: 2
-          padding-top: 2
-          padding-bottom: 2
           focusable: false
 
-        VerticalScrollBar
+        GothicVerticalScrollBar
           id: monsterCategoryScrollbar
           anchors.top: monsterCategoryList.top
           anchors.right: monsterCategoryList.right
@@ -1131,41 +1041,36 @@ MainWindow
           step: 10
           pixels-scroll: true
 
-        UILabel
+        GothicLabel
           id: monsterLabel
           anchors.top: monsterCategoryList.bottom
           anchors.left: parent.left
           margin-top: 8
           !text: tr('Monsters') .. ':'
           text-auto-resize: true
-          color: #BDBDBD
+          color: #d2bd9d
 
-        TextList
+        LibraryTextList
           id: monsterList
           vertical-scrollbar: monsterScrollbar
           anchors.left: parent.left
           anchors.top: monsterLabel.bottom
           margin-top: 4
-          image-source: /images/ui/panel_flat
-          image-border: 10
-          width: 200
+          anchors.right: parent.right
           height: 220
-          padding-left: 2
-          padding-top: 2
-          padding-bottom: 2
           focusable: false
 
-        Label
+        GothicLabel
           id: monsterEmptyLabel
           anchors.centerIn: monsterList
           width: 150
           text-wrap: true
           text-align: center
-          color: #9A9A9A
+          color: #baa58c
           height: 48
           visible: false
 
-        VerticalScrollBar
+        GothicVerticalScrollBar
           id: monsterScrollbar
           anchors.top: monsterList.top
           anchors.right: monsterList.right
@@ -1180,23 +1085,23 @@ MainWindow
         anchors.right: parent.right
         height: 213
 
-        Label
+        GothicLabel
           id: itemsLabel
           anchors.top: parent.top
           anchors.left: parent.left
           margin-top: 8
           !text: tr('Items') .. ':'
           text-auto-resize: true
-          color: #BDBDBD
+          color: #d2bd9d
 
-        Panel
+        GothicInsetPanel
           id: resultListBase
           anchors.left: parent.left
           anchors.right: parent.right
           anchors.top: itemsLabel.bottom
           margin-top: 5
           height: 180
-          background-color: #363636
+          background-color: #211813
 
           UIScrollArea
             id: resultList
@@ -1209,7 +1114,7 @@ MainWindow
               type: verticalBox
               spacing: 1
 
-          VerticalScrollBar
+          GothicVerticalScrollBar
             id: resultScrollbar
             anchors.top: resultList.top
             anchors.right: resultList.right
@@ -1217,43 +1122,40 @@ MainWindow
             step: 30
             pixel-scroll: true
 
-          Label
+          GothicLabel
             id: resultEmptyLabel
             anchors.centerIn: parent
             width: 150
             text-wrap: true
             text-align: center
-            color: #9A9A9A
+            color: #baa58c
             height: 48
             !text: tr('Select a category to load items.')
 
-      Label
+      GothicLabel
         id: searchLabel
         anchors.top: itemsSection.bottom
         anchors.left: parent.left
         margin-top: 8
         !text: tr('Search') .. ':'
         text-auto-resize: true
-        color: #BDBDBD
+        color: #d2bd9d
 
-      TextEdit
+      GothicTextEdit
         id: searchEdit
         anchors.top: searchLabel.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         margin-top: 4
-        height: 18
-        padding-top: 2
-        padding-right: 18
-        placeholder: Type to search
-        placeholder-color: #6E706F
+        padding-right: 25
+        !placeholder: tr('Type to search')
 
       UIWidget
         id: searchClearButton
         anchors.right: searchEdit.right
-        anchors.top: searchEdit.top
-        margin-top: 1
-        margin-right: 2
+        anchors.verticalCenter: searchEdit.verticalCenter
+        margin-right: 6
+        size: 16 16
         image-source: /game_cyclopedia/images/button_clear_search
         image-color: white
         opacity: 0.8
@@ -1275,24 +1177,28 @@ MainWindow
         margin-bottom: 12
         height: 20
 
-        PreviousQtButton
+        GothicButton
           id: prevPageButton
           anchors.left: parent.left
           anchors.verticalCenter: parent.verticalCenter
+          size: 26 22
+          !text: '<'
 
-        Label
+        GothicLabel
           id: pageLabel
           anchors.centerIn: parent
           !text: tr('Page 1 / 1')
-          color: #BDBDBD
+          color: #d2bd9d
           text-auto-resize: true
 
-        NextQtButton
+        GothicButton
           id: nextPageButton
           anchors.right: parent.right
           anchors.verticalCenter: parent.verticalCenter
+          size: 26 22
+          !text: '>'
 
-    VerticalSeparator
+    LibraryVerticalSeparator
       id: middleSeparator
       anchors.left: leftColumn.right
       anchors.top: parent.top
@@ -1301,22 +1207,23 @@ MainWindow
       margin-bottom: 10
       margin-left: 10
 
-    UIWidget
+    GothicInsetPanel
       id: detailPanel
       anchors.left: middleSeparator.right
       anchors.top: parent.top
       anchors.right: parent.right
       anchors.bottom: parent.bottom
       margin-left: 10
+      padding: 8
 
-      Label
+      GothicLabel
         id: detailPlaceholder
         anchors.top: parent.top
         anchors.left: parent.left
         width: 420
         margin-top: 10
         text-wrap: true
-        color: #C0C0C0
+        color: #f5e7cc
         !text: tr('Select a category and choose an item to see its details here.')
 
       UIWidget
@@ -1324,12 +1231,11 @@ MainWindow
         anchors.fill: parent
         visible: false
 
-        UIWidget
+        GothicItemFrame
           id: selectedItem
           size: 32 32
           anchors.top: parent.top
           anchors.left: parent.left
-          image-source: /images/ui/item
 
           UIWidget
             id: damageTierFrame
@@ -1348,13 +1254,16 @@ MainWindow
           anchors.left: parent.left
           visible: false
 
-        Label
+        GothicLabel
           id: itemName
           anchors.top: selectedItem.top
           anchors.left: selectedItem.right
+          anchors.right: parent.right
           margin-left: 8
-          color: #D7D7D7
-          text-auto-resize: true
+          font: npc-dialogue-20px
+          color: #e8c98d
+          text-wrap: true
+          text-vertical-auto-resize: true
           !text: tr('Item')
 
         UIWidget
@@ -1382,31 +1291,31 @@ MainWindow
           height: 0
           visible: false
 
-          Label
+          GothicLabel
             id: damageActualSkillLabel
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
             margin-top: 2
             height: 18
-            color: #BDBDBD
+            color: #d2bd9d
 
-          Label
+          GothicLabel
             id: damageSkillOverrideLabel
             anchors.left: parent.left
             anchors.top: damageActualSkillLabel.bottom
             !text: tr('Simulation skill') .. ':'
             text-auto-resize: true
-            color: #BDBDBD
+            color: #d2bd9d
 
-          TextEdit
+          GothicTextEdit
             id: damageSkillEdit
             anchors.top: damageActualSkillLabel.bottom
             anchors.left: damageSkillOverrideLabel.right
             margin-left: 8
             width: 64
-            height: 18
-            padding-top: 2
+            height: 22
+            padding: 2 6 2 6
 
         UIWidget
           id: damageLevelPanel
@@ -1418,40 +1327,40 @@ MainWindow
           height: 0
           visible: false
 
-          Label
+          GothicLabel
             id: damageActualLevelLabel
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
             margin-top: 2
             height: 18
-            color: #BDBDBD
+            color: #d2bd9d
 
-          Label
+          GothicLabel
             id: damageLevelOverrideLabel
             anchors.left: parent.left
             anchors.top: damageActualLevelLabel.bottom
             !text: tr('Simulation level') .. ':'
             text-auto-resize: true
-            color: #BDBDBD
+            color: #d2bd9d
 
-          TextEdit
+          GothicTextEdit
             id: damageLevelEdit
             anchors.top: damageActualLevelLabel.bottom
             anchors.left: damageLevelOverrideLabel.right
             margin-left: 8
             width: 64
-            height: 18
-            padding-top: 2
+            height: 22
+            padding: 2 6 2 6
 
-        Panel
+        GothicInsetPanel
           id: detailListBase
           anchors.top: damageLevelPanel.bottom
           anchors.left: parent.left
           anchors.right: parent.right
           anchors.bottom: parent.bottom
           margin-top: 12
-          background-color: #363636
+          background-color: #211813
 
           UIScrollArea
             id: detailList
@@ -1465,7 +1374,7 @@ MainWindow
               type: verticalBox
               spacing: 2
 
-          VerticalScrollBar
+          GothicVerticalScrollBar
             id: detailScrollbar
             anchors.top: detailList.top
             anchors.right: detailList.right
@@ -1478,26 +1387,26 @@ MainWindow
       anchors.fill: parent
       visible: false
 
-      Panel
+      GothicInsetPanel
         id: dailySummaryPanel
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
         height: 58
-        background-color: #363636
+        background-color: #211813
 
-        Label
+        GothicLabel
           id: dailyTitleLabel
           anchors.top: parent.top
           anchors.left: parent.left
           margin-top: 10
           margin-left: 10
           !text: tr('Daily Rewards')
-          color: #D7D7D7
+          color: #f5e7cc
           text-auto-resize: true
           visible: false
 
-        Label
+        GothicLabel
           id: dailyStatusLabel
           anchors.top: dailyTitleLabel.bottom
           anchors.left: dailyTitleLabel.left
@@ -1505,17 +1414,17 @@ MainWindow
           width: 390
           height: 18
           text-wrap: true
-          color: #BDBDBD
+          color: #d2bd9d
           !text: tr('Loading daily rewards...')
           visible: false
 
-        Button
+        GothicButton
           id: dailyClaimButton
           size: 150 30
           anchors.horizontalCenter: parent.horizontalCenter
           anchors.verticalCenter: parent.verticalCenter
           !text: tr('Claim')
-          color: #C0C0C0
+          color: #f5e7cc
 
       UIScrollArea
         id: dailyRewardsList
@@ -1531,7 +1440,7 @@ MainWindow
           type: verticalBox
           spacing: 8
 
-      VerticalScrollBar
+      GothicVerticalScrollBar
         id: dailyRewardsScrollbar
         anchors.top: dailyRewardsList.top
         anchors.right: dailyRewardsList.right
@@ -1544,13 +1453,13 @@ MainWindow
       anchors.fill: parent
       visible: false
 
-      Label
+      GothicLabel
         id: blessingsStatusLabel
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
         height: 28
-        color: #BDBDBD
+        color: #d2bd9d
         text-align: center
         !text: tr('Loading blessings...')
 
@@ -1568,7 +1477,7 @@ MainWindow
           type: verticalBox
           spacing: 8
 
-      VerticalScrollBar
+      GothicVerticalScrollBar
         id: blessingsScrollbar
         anchors.top: blessingsList.top
         anchors.right: blessingsList.right
@@ -1581,23 +1490,24 @@ MainWindow
       anchors.fill: parent
       visible: false
 
-      UIWidget
+      GothicInsetPanel
         id: mechanicsLeftColumn
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.bottom: parent.bottom
-        width: 200
+        width: 226
+        padding: 8
 
-        UILabel
+        GothicLabel
           id: mechanicsListLabel
           anchors.top: parent.top
           anchors.left: parent.left
           margin-top: 10
-          !text: tr('Mechaniki') .. ':'
+          !text: tr('Mechanics')
           text-auto-resize: true
-          color: #BDBDBD
+          color: #d2bd9d
 
-        TextList
+        LibraryTextList
           id: mechanicsList
           vertical-scrollbar: mechanicsListScrollbar
           anchors.top: mechanicsListLabel.bottom
@@ -1606,14 +1516,9 @@ MainWindow
           anchors.bottom: parent.bottom
           margin-top: 4
           margin-bottom: 10
-          image-source: /images/ui/panel_flat
-          image-border: 10
-          padding-left: 2
-          padding-top: 2
-          padding-bottom: 2
           focusable: false
 
-        VerticalScrollBar
+        GothicVerticalScrollBar
           id: mechanicsListScrollbar
           anchors.top: mechanicsList.top
           anchors.right: mechanicsList.right
@@ -1621,7 +1526,7 @@ MainWindow
           step: 18
           pixels-scroll: true
 
-      VerticalSeparator
+      LibraryVerticalSeparator
         id: mechanicsSeparator
         anchors.left: mechanicsLeftColumn.right
         anchors.top: parent.top
@@ -1630,22 +1535,24 @@ MainWindow
         margin-bottom: 10
         margin-left: 10
 
-      UIWidget
+      GothicInsetPanel
         id: mechanicsDetailPanel
         anchors.left: mechanicsSeparator.right
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         margin-left: 10
+        padding: 8
 
-        Label
+        GothicLabel
           id: mechanicsTitle
           anchors.top: parent.top
           anchors.left: parent.left
           anchors.right: parent.right
           margin-top: 10
-          height: 22
-          color: #D7D7D7
+          height: 28
+          font: npc-dialogue-20px
+          color: #e8c98d
           text-align: left
 
         UIScrollArea
@@ -1659,11 +1566,16 @@ MainWindow
           vertical-scrollbar: mechanicsContentScrollbar
           padding-right: 18
           padding-bottom: 6
+          background-color: #1b1410
+          border-width: 1
+          border-color: #543c2a
+          padding-left: 10
+          padding-top: 8
           layout:
             type: verticalBox
             spacing: 10
 
-        VerticalScrollBar
+        GothicVerticalScrollBar
           id: mechanicsContentScrollbar
           anchors.top: mechanicsContent.top
           anchors.right: mechanicsContent.right
@@ -1671,45 +1583,46 @@ MainWindow
           step: 60
           pixel-scroll: true
 
-        Label
+        GothicLabel
           id: mechanicsStatusLabel
           anchors.centerIn: mechanicsContent
           width: 360
           height: 48
           text-wrap: true
           text-align: center
-          color: #9A9A9A
+          color: #baa58c
           visible: false
 
-  HorizontalSeparator
+  LibraryHorizontalSeparator
     id: bottomSeparator
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: closeButton.top
     margin-bottom: 10
 
-  Label
+  GothicLabel
     id: dailyFooterStatsLabel
     anchors.left: parent.left
     anchors.verticalCenter: closeButton.verticalCenter
     width: 430
-    color: #BDBDBD
+    color: #d2bd9d
     text-wrap: true
     visible: false
 
-  Label
+  GothicLabel
     id: bestiaryFooterStatsLabel
     anchors.left: parent.left
     anchors.verticalCenter: closeButton.verticalCenter
     width: 430
-    color: #BDBDBD
+    color: #d2bd9d
     text-wrap: true
     visible: false
 
-  Button
+  GothicButton
     id: closeButton
-    size: 70 20
+    size: 100 25
     anchors.bottom: parent.bottom
     anchors.right: parent.right
+    margin-right: 32
     !text: tr('Close')
-    color: #C0C0C0
+    color: #f5e7cc

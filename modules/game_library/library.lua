@@ -5,18 +5,18 @@ local CLAIM_BUTTON_COLOR = '#6fbf5f'
 local CLAIMED_BUTTON_COLOR = '#e84a4a'
 local DAILY_REWARD_NOTIFY_COLOR = '#ffd34d'
 local LIBRARY_BUTTON_DEFAULT_COLOR = '#ffffff'
-local MONSTER_ROW_EVEN_COLOR = '#484848'
-local MONSTER_ROW_ODD_COLOR = '#565656'
-local MONSTER_ROW_HOVER_COLOR = '#525252'
-local MONSTER_ROW_SELECTED_COLOR = '#585858'
-local DAILY_TAB_DEFAULT_BACKGROUND = '#484848'
-local DAILY_TAB_ACTIVE_BACKGROUND = '#585858'
-local DAILY_TAB_DEFAULT_BORDER = '#222222'
-local DAILY_TAB_ACTIVE_BORDER = '#747474'
+local MONSTER_ROW_EVEN_COLOR = '#33251c'
+local MONSTER_ROW_ODD_COLOR = '#2c2018'
+local MONSTER_ROW_HOVER_COLOR = '#463221'
+local MONSTER_ROW_SELECTED_COLOR = '#523b27'
+local DAILY_TAB_DEFAULT_BACKGROUND = '#39291d'
+local DAILY_TAB_ACTIVE_BACKGROUND = '#553d28'
+local DAILY_TAB_DEFAULT_BORDER = '#75583b'
+local DAILY_TAB_ACTIVE_BORDER = '#c5a36d'
 local NOTIFICATION_BLINK_INTERVAL = 500
 local VOCATION_FORMULA_POSITIVE_COLOR = '#6fbf5f'
 local VOCATION_FORMULA_NEGATIVE_COLOR = '#e84a4a'
-local VOCATION_FORMULA_NEUTRAL_COLOR = '#BDBDBD'
+local VOCATION_FORMULA_NEUTRAL_COLOR = '#d2bd9d'
 
 local libraryWindow = nil
 local libraryButton = nil
@@ -1423,11 +1423,11 @@ local function updateDailyClaimButton()
 
     if type(status) == 'table' and status.claimed == true then
         ui.dailyClaimButton:setText(tr('Claimed'))
-        ui.dailyClaimButton:setImageColor(CLAIMED_BUTTON_COLOR)
+        ui.dailyClaimButton:setBorderColor(CLAIMED_BUTTON_COLOR)
         ui.dailyClaimButton:setColor('#ffffff')
     else
         ui.dailyClaimButton:setText(tr('Claim'))
-        ui.dailyClaimButton:setImageColor(CLAIM_BUTTON_COLOR)
+        ui.dailyClaimButton:setBorderColor(CLAIM_BUTTON_COLOR)
         ui.dailyClaimButton:setColor('#ffffff')
     end
 
@@ -1463,9 +1463,9 @@ local function makeDailyFooterStatsText(status)
 end
 
 local function createDailyLabel(parent, text, color)
-    local label = g_ui.createWidget('Label', parent)
+    local label = g_ui.createWidget('GothicLabel', parent)
     label:setText(text or '')
-    label:setColor(color or '#BDBDBD')
+    label:setColor(color or '#d2bd9d')
     label:setTextWrap(true)
     label:setWidth(620)
     label:setHeight(20)
@@ -1475,15 +1475,15 @@ end
 local function createDailyPoolHeader(parent, poolName, pool, locked)
     local header = g_ui.createWidget('UIWidget', parent)
     header:setHeight(34)
-    header:setBackgroundColor('#404040')
+    header:setBackgroundColor('#3a291d')
 
-    local title = g_ui.createWidget('Label', header)
+    local title = g_ui.createWidget('GothicLabel', header)
     title:addAnchor(AnchorTop, 'parent', AnchorTop)
     title:addAnchor(AnchorLeft, 'parent', AnchorLeft)
     title:setMarginTop(6)
     title:setMarginLeft(8)
     title:setText(poolName == 'premium' and tr('Premium Rewards') or tr('Free Rewards'))
-    title:setColor(locked and '#8A8A8A' or '#D7D7D7')
+    title:setColor(locked and '#baa58c' or '#f5e7cc')
     title:setTextAutoResize(true)
 
     local modeText = tr('Bundle')
@@ -1494,13 +1494,13 @@ local function createDailyPoolHeader(parent, poolName, pool, locked)
         modeText = modeText .. ' - ' .. tr('Locked')
     end
 
-    local subtitle = g_ui.createWidget('Label', header)
+    local subtitle = g_ui.createWidget('GothicLabel', header)
     subtitle:addAnchor(AnchorTop, 'parent', AnchorTop)
     subtitle:addAnchor(AnchorRight, 'parent', AnchorRight)
     subtitle:setMarginTop(6)
     subtitle:setMarginRight(8)
     subtitle:setText(modeText)
-    subtitle:setColor(locked and '#8A8A8A' or '#BDBDBD')
+    subtitle:setColor(locked and '#baa58c' or '#d2bd9d')
     subtitle:setTextAutoResize(true)
 
     return header
@@ -1525,8 +1525,8 @@ local function applyDailyItemSelectionStyle(widget, checked)
     if widget.setChecked then
         widget:setChecked(checked)
     end
-    widget:setBackgroundColor(checked and '#4f6244' or '#484848')
-    widget:setBorderColor(checked and '#89F013' or '#222222')
+    widget:setBackgroundColor(checked and '#39412a' or '#33251c')
+    widget:setBorderColor(checked and '#9ccb82' or '#543c2a')
 
 end
 
@@ -1614,7 +1614,7 @@ local function renderDailyPool(parent, poolName, pool, locked)
         return
     end
 
-    local counter = createDailyLabel(parent, '', locked and '#8A8A8A' or '#BDBDBD')
+    local counter = createDailyLabel(parent, '', locked and '#baa58c' or '#d2bd9d')
     updateDailyPoolCounter(counter, poolName, pool)
 
     local grid = g_ui.createWidget('DailyRewardGrid', parent)
@@ -1709,8 +1709,8 @@ local function renderBlessingsStatus(data)
             descriptionLabel:setText(getBlessingDescription(blessing))
             statusLabel:setText(active and tr('Active') or tr('Inactive'))
             statusLabel:setColor(active and '#6fbf5f' or '#e84a4a')
-            item:setBackgroundColor(active and '#4f6244' or '#484848')
-            item:setBorderColor(active and '#6f8a5f' or '#222222')
+            item:setBackgroundColor(active and '#39412a' or '#33251c')
+            item:setBorderColor(active and '#6f8a5f' or '#543c2a')
 
             renderedCount = renderedCount + 1
             if active then
@@ -2287,7 +2287,7 @@ local function renderBestiaryDetails(data)
     }
 
     for _, entry in ipairs(rows) do
-        local row = g_ui.createWidget('ItemBasicDetail', list)
+        local row = g_ui.createWidget('LibraryDetailRow', list)
         local background = row:getChildById('background')
         local nameLabel = background and background:getChildById('name')
         local valueLabel = background and background:getChildById('value')
@@ -2296,11 +2296,11 @@ local function renderBestiaryDetails(data)
         end
         if valueLabel then
             valueLabel:setText(entry.value)
-            valueLabel:setColor('#BDBDBD')
+            valueLabel:setColor('#d2bd9d')
         end
     end
 
-    local rewardButton = g_ui.createWidget('Button', list)
+    local rewardButton = g_ui.createWidget('GothicButton', list)
     local rewardPoints = tonumber(bestiary.rewardPoints) or 0
     rewardButton:setHeight(22)
     rewardButton:setWidth(180)
@@ -2309,20 +2309,20 @@ local function renderBestiaryDetails(data)
 
     if bestiary.claimed == true then
         rewardButton:setText(tr('Reward claimed'))
-        rewardButton:setImageColor(CLAIMED_BUTTON_COLOR)
+        rewardButton:setBorderColor(CLAIMED_BUTTON_COLOR)
         rewardButton:setEnabled(false)
     elseif bestiary.claimable == true then
         rewardButton:setText(string.format('%s (+%d)', tr('Claim reward'), rewardPoints))
-        rewardButton:setImageColor(CLAIM_BUTTON_COLOR)
+        rewardButton:setBorderColor(CLAIM_BUTTON_COLOR)
         rewardButton:setEnabled(true)
         rewardButton.onClick = claimBestiaryReward
     elseif bestiary.completed == true then
         rewardButton:setText(tr('Reward available'))
-        rewardButton:setImageColor(CLAIM_BUTTON_COLOR)
+        rewardButton:setBorderColor(CLAIM_BUTTON_COLOR)
         rewardButton:setEnabled(false)
     else
         rewardButton:setText(tr('Reward locked'))
-        rewardButton:setImageColor(CLAIMED_BUTTON_COLOR)
+        rewardButton:setBorderColor(CLAIMED_BUTTON_COLOR)
         rewardButton:setEnabled(false)
     end
 end
@@ -2390,15 +2390,10 @@ local function renderDetailGroups(details, nextUpgrade)
         local heading = g_ui.createWidget('LibrarySectionLabel', list)
         heading:setText(tr('Description') .. ':')
 
-        local descriptionLabel = g_ui.createWidget('Label', list)
-        descriptionLabel:setText(description)
-        descriptionLabel:setColor('#BDBDBD')
+        local descriptionLabel = g_ui.createWidget('GothicLabel', list)
         descriptionLabel:setTextWrap(true)
-        descriptionLabel:setWidth(360)
-        if descriptionLabel.setAutoResize then
-            descriptionLabel:setAutoResize(false)
-        end
-        descriptionLabel:setHeight(math.max(34, math.ceil(#description / 48) * 14))
+        descriptionLabel:setTextVerticalAutoResize(true)
+        descriptionLabel:setText(description)
     end
 
     for _, group in ipairs(groupOrder[state.domain] or {}) do
@@ -2429,7 +2424,7 @@ local function renderDetailGroups(details, nextUpgrade)
 
                         local lineCount = select(2, attackData.name:gsub('\n', '\n')) + 1
                         local requiresTallRow = #attackData.name > 24 or lineCount > 1
-                        row:setHeight(requiresTallRow and math.max(24, lineCount * 14) or 20)
+                        row:setHeight(requiresTallRow and math.max(24, lineCount * 17) or 20)
 
                         if nameLabel then
                             nameLabel:setText(attackData.name)
@@ -2583,7 +2578,7 @@ local function renderDetailGroups(details, nextUpgrade)
                         local name = tostring(entry.name)
                         local lineCount = select(2, name:gsub('\n', '\n')) + 1
                         local requiresTallRow = #name > 18 or lineCount > 1
-                        row:setHeight(requiresTallRow and math.max(24, lineCount * 14) or 20)
+                        row:setHeight(requiresTallRow and math.max(24, lineCount * 17) or 20)
 
                         if nameLabel then
                             nameLabel:setText(name)
@@ -2631,7 +2626,7 @@ local function renderDetailGroups(details, nextUpgrade)
                 for _, entry in ipairs(getOrderedGroupEntries(group.key, displayValues)) do
                     local key = entry.key
                     local value = entry.value
-                    local row = g_ui.createWidget('ItemBasicDetail', list)
+                    local row = g_ui.createWidget('LibraryDetailRow', list)
                     local background = row:getChildById('background')
                     local nameLabel = background and background:getChildById('name')
                     local valueLabel = background and background:getChildById('value')
@@ -2646,13 +2641,13 @@ local function renderDetailGroups(details, nextUpgrade)
                     end
                     local lineCount = select(2, textValue:gsub('\n', '\n')) + 1
                     local requiresTallRow = (type(value) == 'string' and #value > 40) or lineCount > 1
-                    row:setHeight(requiresTallRow and math.max(34, lineCount * 14) or 20)
+                    row:setHeight(requiresTallRow and math.max(34, lineCount * 17) or 20)
                     if nameLabel then
                         nameLabel:setText(getFieldLabel(key))
                     end
                     if valueLabel then
                         valueLabel:setText(textValue)
-                        valueLabel:setColor(valueColor or '#BDBDBD')
+                        valueLabel:setColor(valueColor or '#d2bd9d')
                         valueLabel:setTextWrap(type(value) == 'string' or lineCount > 1)
                     end
                 end
@@ -2690,7 +2685,7 @@ local function calculatorRangeText(range)
 end
 
 local function addCalculatorDetailRow(label, value, color)
-    local row = g_ui.createWidget('ItemBasicDetail', ui.detailList)
+    local row = g_ui.createWidget('LibraryDetailRow', ui.detailList)
     local background = row:getChildById('background')
     local nameLabel = background and background:getChildById('name')
     local valueLabel = background and background:getChildById('value')
@@ -2701,9 +2696,9 @@ local function addCalculatorDetailRow(label, value, color)
         local textValue = calculatorValueText(value)
         local lineCount = select(2, textValue:gsub('\n', '\n')) + 1
         local requiresTallRow = #textValue > 40 or lineCount > 1
-        row:setHeight(requiresTallRow and math.max(34, lineCount * 14, math.ceil(#textValue / 42) * 14) or 20)
+        row:setHeight(requiresTallRow and math.max(34, lineCount * 17, math.ceil(#textValue / 42) * 17) or 20)
         valueLabel:setText(textValue)
-        valueLabel:setColor(color or '#BDBDBD')
+        valueLabel:setColor(color or '#d2bd9d')
         valueLabel:setTextWrap(requiresTallRow)
     end
 end
@@ -2938,7 +2933,7 @@ local function renderCalculationSkill(calculationSkill)
 
     local status = skill.overridden == true and ('  |  ' .. tr('Simulated')) or ''
     ui.damageActualSkillLabel:setText(string.format('%s: %d%s', humanizeKey(skillType), current, status))
-    ui.damageActualSkillLabel:setColor('#BDBDBD')
+    ui.damageActualSkillLabel:setColor('#d2bd9d')
     ui.damageSkillEdit:setValidCharacters('0123456789')
     ui.damageSkillEdit.skillMinimum = minimum
     ui.damageSkillEdit.skillMaximum = maximum
@@ -3029,7 +3024,7 @@ state.damageCalculator.renderCalculationLevel = function(calculationLevel)
 
     local status = level.overridden == true and ('  |  ' .. tr('Simulated')) or ''
     ui.damageActualLevelLabel:setText(string.format('%s: %d%s', tr('Level'), current, status))
-    ui.damageActualLevelLabel:setColor('#BDBDBD')
+    ui.damageActualLevelLabel:setColor('#d2bd9d')
     ui.damageLevelEdit:setValidCharacters('0123456789')
     ui.damageLevelEdit.levelMinimum = minimum
     ui.damageLevelEdit.levelMaximum = maximum
@@ -3361,6 +3356,7 @@ local function renderResults(response)
 
         if nameLabel then
             nameLabel:setText(entry.name or (state.domain == DOMAIN_MONSTERS and tr('Unknown monster') or state.domain == DOMAIN_VOCATIONS and tr('Unknown vocation') or tr('Unknown item')))
+            row:setTooltip(nameLabel:getText())
         end
         if bestiaryProgressLabel then
             local bestiary = getBestiaryData(entry)
@@ -3470,7 +3466,6 @@ local function updateDomainUi()
     ui.damageCalculatorTab:setOn(isDamageCalculator)
     ui.colonyMapTab:setOn(isColonyMap)
     ui.mechanicsTab:setOn(isMechanics)
-    ui.mechanicsTab:setText(isMechanics and tr('Mechaniki') or '')
     if state.dailyRewards.notificationAvailable then
         setDailyRewardsTabNotifyColor(state.dailyRewards.tabNotificationBlinkOn)
     else
@@ -4954,8 +4949,6 @@ function init()
         onGameEnd = offline
     })
 
-    g_ui.importStyle('/game_cyclopedia/cyclopedia_widgets')
-
     libraryWindow = g_ui.loadUI('/game_library/library', g_ui.getRootWidget())
     bindUi()
     MechanicsGuide.bind({
@@ -4990,7 +4983,6 @@ function init()
         mineButton = child('colonyMapMineButton'),
         exchangeButton = child('colonyMapExchangeButton')
     }, sendRequest, function(id) state.pending[id] = nil end)
-    ui.colonyMapTab:setTooltip(utf8ToCp1250('Mapa kolonii'))
     ui.colonyMapTab.onClick = function() switchDomain(ColonyMap.DOMAIN) end
     ui.itemsTab.onClick = function() switchDomain(DOMAIN_ITEMS) end
     ui.monstersTab.onClick = function() switchDomain(DOMAIN_MONSTERS) end
@@ -5029,7 +5021,7 @@ function init()
             state.damageCalculator.applyLevelOverrideFromInput()
         end
     end
-    ui.dailyClaimButton:setImageColor(CLAIM_BUTTON_COLOR)
+    ui.dailyClaimButton:setBorderColor(CLAIM_BUTTON_COLOR)
     ui.dailyClaimButton:setColor('#ffffff')
     libraryWindow.onEscape = hide
     ui.searchEdit.onTextChange = queueSearch

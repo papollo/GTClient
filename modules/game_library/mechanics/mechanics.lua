@@ -3,7 +3,6 @@ MechanicsGuide.DOMAIN = 'mechanics'
 
 local CONTENT_FILE = '/game_library/mechanics/mechanics.json'
 local IMAGE_DIRECTORY = '/game_library/mechanics/images/'
-local TEXT_WIDTH = 410
 
 local ui = nil
 local mechanics = {}
@@ -21,7 +20,7 @@ local function setStatus(text, color)
     end
 
     ui.statusLabel:setText(prepareText(text))
-    ui.statusLabel:setColor(color or '#BDBDBD')
+    ui.statusLabel:setColor(color or '#d2bd9d')
     ui.statusLabel:setVisible(text ~= nil and text ~= '')
 end
 
@@ -36,12 +35,13 @@ local function clearContent()
 end
 
 local function createMessage(text, color)
-    local label = g_ui.createWidget('Label', ui.content)
-    label:setText(prepareText(text))
-    label:setColor(color or '#BDBDBD')
+    local label = g_ui.createWidget('GothicLabel', ui.content)
+    if color then
+        label:setColor(color)
+    end
     label:setTextWrap(true)
     label:setTextVerticalAutoResize(true)
-    label:setWidth(TEXT_WIDTH)
+    label:setText(prepareText(text))
     return label
 end
 
@@ -80,7 +80,7 @@ local function renderImage(fileName)
         return
     end
 
-    local targetWidth = math.min(sourceWidth, TEXT_WIDTH)
+    local targetWidth = math.min(sourceWidth, math.max(1, ui.content:getPaddingRect().width))
     local targetHeight = math.max(1, math.floor(sourceHeight * targetWidth / sourceWidth + 0.5))
     image:resize(targetWidth, targetHeight)
     image:setImageWidth(targetWidth)
@@ -92,7 +92,7 @@ local function renderMechanic(mechanic)
     ui.titleLabel:setText(prepareText(mechanic.title))
 
     if #mechanic.blocks == 0 then
-        createMessage('Opis tej mechaniki nie został jeszcze dodany.', '#9A9A9A')
+        createMessage('Opis tej mechaniki nie został jeszcze dodany.', '#baa58c')
         return
     end
 

@@ -41,58 +41,6 @@ JournalCheckBox < CheckBox
   color: #f5e7cc
   image-color: #e8c98d
 
-JournalScrollArrow < UIButton
-  size: 12 12
-  image-source: /images/ui/scrollbar_new_vertical
-  image-color: #bd9161
-
-  $hover !disabled:
-    image-color: #e8c98d
-
-  $pressed !disabled:
-    image-color: #a57c51
-
-  $disabled:
-    image-color: #8c6c4a
-
-JournalVerticalScrollBar < UIScrollBar
-  orientation: vertical
-  width: 12
-  pixels-scroll: true
-  background-color: #1b1410
-  border-width: 1
-  border-color: #543c2a
-
-  JournalScrollArrow
-    id: decrementButton
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    image-clip: 10 0 12 12
-
-  JournalScrollArrow
-    id: incrementButton
-    anchors.bottom: parent.bottom
-    anchors.horizontalCenter: parent.horizontalCenter
-    image-clip: 10 24 12 12
-
-  UIButton
-    id: sliderButton
-    anchors.centerIn: parent
-    size: 10 22
-    background-color: #755336
-    border-width: 1
-    border-color: #a78354
-
-    $hover !disabled:
-      background-color: #946c44
-
-    $pressed !disabled:
-      background-color: #62452e
-
-    $disabled:
-      background-color: #3a291d
-      border-color: #543c2a
-
 TextListQuestLog < Panel
   focusable: true
 
@@ -106,7 +54,7 @@ TextListQuestLog < Panel
     border-color: #543c2a
     auto-focus: first
 
-  JournalVerticalScrollBar
+  GothicVerticalScrollBar
     id: spellsScrollBar
     anchors.top: questList.top
     anchors.bottom: questList.bottom
@@ -131,7 +79,7 @@ MultiLineQuestLog < GothicInsetPanel
     image-source: none
     background-color: #1b1410
 
-  JournalVerticalScrollBar
+  GothicVerticalScrollBar
     id: spellsScrollBar
     anchors.top: questList.top
     anchors.bottom: questList.bottom

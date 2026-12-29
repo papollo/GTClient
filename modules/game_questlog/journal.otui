@@ -194,7 +194,7 @@ GothicMainWindow
       anchors.right: scrollbar.left
       padding: 4
       vertical-scrollbar: scrollbar
-    JournalVerticalScrollBar
+    GothicVerticalScrollBar
       id: scrollbar
       anchors.top: parent.top
       anchors.bottom: parent.bottom
@@ -217,7 +217,7 @@ GothicMainWindow
       anchors.bottom: parent.bottom
       anchors.right: leftScroll.left
       vertical-scrollbar: leftScroll
-    JournalVerticalScrollBar
+    GothicVerticalScrollBar
       id: leftScroll
       anchors.top: parent.top
       anchors.bottom: parent.bottom
@@ -234,7 +234,7 @@ GothicMainWindow
       margin-left: 5
       padding-right: 8
       vertical-scrollbar: rightScroll
-    JournalVerticalScrollBar
+    GothicVerticalScrollBar
       id: rightScroll
       anchors.top: parent.top
       anchors.bottom: parent.bottom
