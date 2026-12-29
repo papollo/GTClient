@@ -384,9 +384,31 @@ GothicMainWindow
         !placeholder: tr('Search')
         @onTextChange: modules.game_crafting.filterRecipes(self:getText())
 
+      GothicCheckBox
+        id: showLearned
+        anchors.top: recipeSearch.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 5
+        margin-left: 7
+        margin-right: 7
+        !text: tr('Show learned')
+        @onCheckChange: modules.game_crafting.setShowLearned(self:isChecked())
+
+      GothicCheckBox
+        id: showSkillMet
+        anchors.top: showLearned.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 3
+        margin-left: 7
+        margin-right: 7
+        !text: tr('Required skill met')
+        @onCheckChange: modules.game_crafting.setShowSkillMet(self:isChecked())
+
       ScrollablePanel
         id: recipeList
-        anchors.top: recipeSearch.bottom
+        anchors.top: showSkillMet.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
@@ -400,7 +422,7 @@ GothicMainWindow
           type: verticalBox
           spacing: 3
 
-      VerticalScrollBar
+      GothicVerticalScrollBar
         id: recipeScrollbar
         anchors.top: recipeList.top
         anchors.right: recipeList.right
@@ -560,7 +582,7 @@ GothicMainWindow
                 text-align: center
                 text: 1
 
-              HorizontalScrollBar
+              GothicHorizontalScrollBar
                 id: quantitySlider
                 anchors.left: quantityValueLabel.right
                 anchors.right: quantityMaxButton.left
@@ -591,7 +613,7 @@ GothicMainWindow
               text-align: center
               text-wrap: true
 
-        VerticalScrollBar
+        GothicVerticalScrollBar
           id: detailScrollbar
           anchors.top: detailScroll.top
           anchors.right: detailScroll.right
@@ -735,7 +757,7 @@ GothicMainWindow
           type: verticalBox
           spacing: 4
 
-      VerticalScrollBar
+      GothicVerticalScrollBar
         id: masteryScrollbar
         anchors.top: masteryList.top
         anchors.right: masteryList.right

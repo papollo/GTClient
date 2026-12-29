@@ -1,5 +1,5 @@
 local CRAFTING_OPCODE = 219
-local CONTRACT_VERSION = 5
+local CONTRACT_VERSION = 7
 local REFRESH_DEBOUNCE = 100
 local COUNTDOWN_INTERVAL = 250
 local MAX_BATCH_QUANTITY = 100
@@ -23,6 +23,8 @@ local masteryEntries = {}
 local countdownDeadlines = {}
 local locallyReady = {}
 local currentCraftingTab = 'recipes'
+local showLearnedOnly = false
+local showSkillMetOnly = false
 local masteryLoading = false
 local selectedRecipeId = nil
 local selectedDetail = nil
@@ -99,6 +101,8 @@ local function bindUi()
     ui = {
         recipeList = child('recipeList'),
         recipeSearch = child('recipeSearch'),
+        showLearned = child('showLearned'),
+        showSkillMet = child('showSkillMet'),
         recipesEmptyLabel = child('recipesEmptyLabel'),
         recipesTab = child('recipesTab'),
         upgradesTab = child('upgradesTab'),
@@ -204,6 +208,8 @@ local function validateRecipeSummary(recipe)
         and isNonNegativeInteger(recipe.durationSeconds)
         and isNonEmptyString(recipe.category)
         and (recipe.recipeType == 'craft' or recipe.recipeType == 'upgrade')
+        and type(recipe.learned) == 'boolean'
+        and type(recipe.meetsSkill) == 'boolean'
         and (recipe.durationSeconds == 0 or recipe.recipeType == 'craft')
 end
 
@@ -410,6 +416,9 @@ local function setCraftingTab(tabName)
     ui.masteryPanel:setVisible(showMastery)
     if showRecipes then
         ui.recipesTitle:setText(tr(showUpgrades and 'Upgrades' or 'Recipes'))
+        ui.showLearned:setVisible(not showUpgrades)
+        ui.showSkillMet:setVisible(not showUpgrades)
+        ui.recipeList:addAnchor(AnchorTop, showUpgrades and 'recipeSearch' or 'showSkillMet', AnchorBottom)
     end
 end
 
@@ -801,10 +810,17 @@ local function getVisibleRecipeType()
     return currentCraftingTab == 'upgrades' and 'upgrade' or 'craft'
 end
 
+local function matchesCurrentView(recipe)
+    if recipe.recipeType ~= getVisibleRecipeType() then
+        return false
+    end
+    return recipe.recipeType == 'upgrade'
+        or ((recipe.learned or not showLearnedOnly) and (recipe.meetsSkill or not showSkillMetOnly))
+end
+
 local function findFirstVisibleRecipeId()
-    local recipeType = getVisibleRecipeType()
     for _, recipe in ipairs(recipes) do
-        if recipe.recipeType == recipeType then
+        if matchesCurrentView(recipe) then
             return recipe.id
         end
     end
@@ -813,13 +829,17 @@ end
 
 local function isRecipeVisible(recipeId)
     local recipe = recipeId and findRecipe(recipeId) or nil
-    return recipe and recipe.recipeType == getVisibleRecipeType()
+    return recipe and matchesCurrentView(recipe)
 end
 
 local function setRecipeChecked(recipeId)
     for _, widget in ipairs(ui.recipeList:getChildren()) do
         widget:setChecked(widget.recipeId == recipeId)
     end
+end
+
+local function getNoRecipesText()
+    return tr(showSkillMetOnly and 'No recipes found' or 'No unlocked recipes')
 end
 
 local function applyRecipeFilter(filterText)
@@ -840,8 +860,8 @@ local function applyRecipeFilter(filterText)
     end
 
     if entryCount == 0 then
-        ui.recipesEmptyLabel:setText(tr(currentCraftingTab == 'upgrades'
-            and 'No available upgrades' or 'No unlocked recipes'))
+        ui.recipesEmptyLabel:setText(currentCraftingTab == 'upgrades'
+            and tr('No available upgrades') or getNoRecipesText())
     else
         ui.recipesEmptyLabel:setText(tr(currentCraftingTab == 'upgrades'
             and 'No upgrades found' or 'No recipes found'))
@@ -852,9 +872,8 @@ end
 local function renderRecipeList()
     ui.recipeList:destroyChildren()
 
-    local visibleRecipeType = getVisibleRecipeType()
     for _, recipe in ipairs(recipes) do
-        if recipe.recipeType == visibleRecipeType then
+        if matchesCurrentView(recipe) then
             local recipeId = recipe.id
             local row = g_ui.createWidget('CraftingRecipeRow', ui.recipeList)
             local icon = row:recursiveGetChildById('icon')
@@ -869,7 +888,13 @@ local function renderRecipeList()
             icon:setItemId(recipe.clientId)
             icon:setItemCount(recipe.resultCount)
             name:setText(displayName)
-            row:setTooltip(displayName)
+            if recipe.learned then
+                row:setTooltip(displayName)
+            else
+                icon:setOpacity(0.4)
+                name:setColor(COLOR_MUTED)
+                row:setTooltip(string.format('%s - %s', displayName, tr('Locked')))
+            end
             row:setChecked(recipeId == selectedRecipeId)
             row.onClick = function()
                 if craftPending or claimPending then
@@ -1124,7 +1149,7 @@ local function handleOpen(data)
         requestSelectedDetail()
     else
         clearDetails()
-        setFeedback(tr('No unlocked recipes'), COLOR_MUTED)
+        setFeedback(getNoRecipesText(), COLOR_MUTED)
     end
     applyJobs(data.jobs)
 
@@ -1176,6 +1201,13 @@ local function handleDetail(data)
     end
     local wasLoading = detailLoading
     detailLoading = false
+    local recipe = findRecipe(data.detail.id)
+    if recipe and (recipe.learned ~= data.detail.learned
+        or recipe.meetsSkill ~= data.detail.meetsSkill) then
+        recipe.learned = data.detail.learned
+        recipe.meetsSkill = data.detail.meetsSkill
+        renderRecipeList()
+    end
     renderDetail(data.detail)
     applyJobs(data.jobs)
     if wasLoading then
@@ -1569,8 +1601,8 @@ function selectCraftingTab(tabName)
             if selectedRecipeId then
                 requestSelectedDetail()
             else
-                setFeedback(tr(tabName == 'upgrades'
-                    and 'No available upgrades' or 'No unlocked recipes'), COLOR_MUTED)
+                setFeedback(tabName == 'upgrades'
+                    and tr('No available upgrades') or getNoRecipesText(), COLOR_MUTED)
             end
         end
     end
@@ -1585,6 +1617,43 @@ end
 
 function filterRecipes(text)
     applyRecipeFilter(text)
+end
+
+local function refreshRecipeView()
+    if not ui or not sessionId then
+        return
+    end
+
+    -- A pending result reselects a visible recipe by itself.
+    if craftPending or claimPending or isRecipeVisible(selectedRecipeId) then
+        renderRecipeList()
+        return
+    end
+
+    selectedRecipeId = findFirstVisibleRecipeId()
+    selectedQuantity = 1
+    renderRecipeList()
+    if selectedRecipeId then
+        requestSelectedDetail()
+    else
+        detailLoading = false
+        clearDetails()
+        setFeedback(getNoRecipesText(), COLOR_MUTED)
+    end
+end
+
+function setShowLearned(checked)
+    if showLearnedOnly ~= checked then
+        showLearnedOnly = checked
+        refreshRecipeView()
+    end
+end
+
+function setShowSkillMet(checked)
+    if showSkillMetOnly ~= checked then
+        showSkillMetOnly = checked
+        refreshRecipeView()
+    end
 end
 
 function onQuantityChange(quantity)
