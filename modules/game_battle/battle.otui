@@ -1,6 +1,6 @@
 BattleIcon < UICheckBox
   size: 20 20
-  image-color: white
+  image-color: #d3a578
   image-rect: 0 0 20 20
 
   $hover !disabled:
@@ -19,7 +19,7 @@ BattleIcon < UICheckBox
     image-clip: 0 60 20 20
 
   $disabled:
-    image-color: #ffffff88
+    image-color: #d3a57888
 
 BattlePlayers < BattleIcon
   image-source: /images/game/battle/battle_players
@@ -42,7 +42,7 @@ BattleSummons < BattleIcon
 MiniWindow
   id: battleWindow
   !text: tr('Battle')
-  color: #ffffff
+  color: #e8c98d
   height: 166
   icon: /images/topbuttons/battle
   @onOpen: onOpen()
@@ -105,6 +105,7 @@ MiniWindow
 
       ComboBox
         id: sortTypeBox
+        image-color: #d3a578
         width: 74
         anchors.top: parent.top
         anchors.left: prev.right
@@ -113,6 +114,7 @@ MiniWindow
 
       ComboBox
         id: sortOrderBox
+        image-color: #d3a578
         width: 54
         anchors.top: parent.top
         anchors.left: prev.right
@@ -131,12 +133,14 @@ MiniWindow
       width: 21
       anchors.horizontalCenter: parent.horizontalCenter
       image-source: /images/ui/arrow_vertical
+      image-color: #d3a578
       image-rect: 0 0 21 12
       image-clip: 21 0 21 12
       @onClick: modules.game_battle.toggleFilterPanel()
       phantom: false
 
   HorizontalSeparator
+    image-color: #d3a578
     anchors.top: prev.top
     anchors.left: parent.left
     anchors.right: miniwindowScrollBar.left

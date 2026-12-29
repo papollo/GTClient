@@ -189,6 +189,7 @@ StatsBarTopWithShrink < UIWidget
   UIWidget
     anchors.fill: parent
     image-source: /images/ui/background
+    image-color: #bd8f65
     image-repeated: true
 
   UIWidget
@@ -757,6 +758,7 @@ StatsBarBottomWithShrink < UIWidget
   UIWidget
     anchors.fill: parent
     image-source: /images/ui/background
+    image-color: #bd8f65
     image-repeated: true
 
   UIWidget

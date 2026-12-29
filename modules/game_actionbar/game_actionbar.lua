@@ -5,6 +5,9 @@ HOTKEY_USEWITH = 3
 
 local maxSlots = 60
 local isLocked = false
+local EMPTY_SLOT_IMAGE = '/images/game/actionbar/slot-actionbar'
+local ITEM_SLOT_IMAGE = '/images/game/actionbar/item-background'
+local HUD_SLOT_TINT = '#d3a578'
 actionBar = nil
 actionBarPanel = nil
 bottomPanel = nil
@@ -27,6 +30,12 @@ local ProgressCallback = {
     update = 1,
     finish = 2
 }
+
+local function setSlotImage(slot, source)
+    slot:setImageSource(source)
+    local isSlotBackground = source == EMPTY_SLOT_IMAGE or source == ITEM_SLOT_IMAGE
+    slot:setImageColor(isSlotBackground and HUD_SLOT_TINT or 'white')
+end
 
 function init()
     bottomPanel = modules.game_interface.getBottomPanel()
@@ -121,10 +130,10 @@ function copySlot(fromSlotId, toSlotId, visible)
     local imageClip = fromSlot:getImageClip()
     local imgsrcbool = not imageSource
     local imgclipbool = not imageClip
-    imageSource = (imgsrcbool or (tmptext and tmpid and tmpwords)) and '/images/game/actionbar/slot-actionbar' or
+    imageSource = (imgsrcbool or (tmptext and tmpid and tmpwords)) and EMPTY_SLOT_IMAGE or
                       imageSource
     imageClip = imgclipbool and '0 0 0 0' or imageClip
-    tmpslot:setImageSource(imageSource)
+    setSlotImage(tmpslot, imageSource)
     tmpslot:setImageClip(imageClip)
     local tmpItem = fromSlot:getItem()
     if tmpItem then
@@ -337,7 +346,7 @@ function spellAssignAccept()
     local spell = Spells.getSpellByName(spellName)
     local profile = Spells.getSpellProfileByName(spellName)
     local slot = actionBarPanel:getChildById(slotToEdit)
-    slot:setImageSource(Spells.getIconFileByProfile(profile))
+    setSlotImage(slot, Spells.getIconFileByProfile(profile))
     slot:setImageClip(Spells.getImageClip(iconId, profile))
     slot.words = spell.words
     slot.itemId = 469
@@ -353,7 +362,7 @@ end
 
 function clearSlot()
     local slot = actionBarPanel:getChildById(slotToEdit)
-    slot:setImageSource('/images/game/actionbar/slot-actionbar')
+    setSlotImage(slot, EMPTY_SLOT_IMAGE)
     slot:setImageClip('0 0 0 0')
     slot:clearItem()
     slot:setText('')
@@ -370,7 +379,7 @@ end
 
 function clearSlotById(slotId)
     local slot = actionBarPanel:getChildById(slotId)
-    slot:setImageSource('/images/game/actionbar/slot-actionbar')
+    setSlotImage(slot, EMPTY_SLOT_IMAGE)
     slot:setImageClip('0 0 0 0')
     slot:clearItem()
     slot:setText('')
@@ -424,7 +433,7 @@ function textAssignAccept()
     if spellName then
         iconId = tonumber(Spells.getClientId(spellName))
         clearSlot()
-        slot:setImageSource(Spells.getIconFileByProfile(profile))
+        setSlotImage(slot, Spells.getIconFileByProfile(profile))
         slot:setImageClip(Spells.getImageClip(iconId, profile))
         slot.words = spell.words
         slot.itemId = 469
@@ -442,7 +451,7 @@ function textAssignAccept()
             subString = string.sub(subString, 1, #subString - 1)
             slot:getChildById('text'):setText(subString)
         end
-        slot:setImageSource('/images/game/actionbar/item-background')
+        setSlotImage(slot, ITEM_SLOT_IMAGE)
         slot.text = text
         slot.itemId = 469
         slot:setItemId(469)
@@ -490,7 +499,7 @@ function objectAssignAccept()
     end
     local slot = actionBarPanel:getChildById(slotToEdit)
     slot:setItem(item)
-    slot:setImageSource('/images/game/actionbar/item-background')
+    setSlotImage(slot, ITEM_SLOT_IMAGE)
     slot:setBorderWidth(0)
     slot.itemId = item:getId()
     slot.getTier = objectAssignWindow:getChildById('previewItem').auxTier
@@ -852,7 +861,7 @@ end
 function loadSpell(slot)
     local spell, profile, spellName = Spells.getSpellByWords(slot.words)
     iconId = tonumber(Spells.getClientId(spellName))
-    slot:setImageSource(Spells.getIconFileByProfile(profile))
+    setSlotImage(slot, Spells.getIconFileByProfile(profile))
     slot:setImageClip(Spells.getImageClip(iconId, profile))
     slot:getChildById('text'):setText('')
     slot:setBorderWidth(0)
@@ -861,7 +870,7 @@ end
 
 function loadObject(slot)
     slot:setItemId(slot.itemId)
-    slot:setImageSource('/images/game/actionbar/item-background')
+    setSlotImage(slot, ITEM_SLOT_IMAGE)
     slot:setImageClip('0 0 0 0')
     slot:getChildById('text'):setText('')
     slot:setBorderWidth(0)
@@ -876,7 +885,7 @@ function loadText(slot)
         subString = string.sub(subString, 1, #subString - 1)
         slot:getChildById('text'):setText(subString)
     end
-    slot:setImageSource('/images/game/actionbar/item-background')
+    setSlotImage(slot, ITEM_SLOT_IMAGE)
     slot:setImageClip('0 0 0 0')
     setupHotkeys()
 end

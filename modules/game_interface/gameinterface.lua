@@ -28,6 +28,8 @@ rightDecreaseSidePanels = nil
 hookedMenuOptions = {}
 local lastStopAction = 0
 local NPC_TALK_OPCODE = 216
+local HUD_PANEL_TINT = '#bd8f65'
+local HUD_OVERLAY_TINT = '#bd8f6588'
 local mobileConfig = {
     mobileWidthJoystick = 0,
     mobileWidthShortcuts = 0,
@@ -1249,15 +1251,15 @@ function setupViewMode(mode)
         gameLeftPanel:setOn(modules.client_options.getOption('showLeftPanel'))
         gameRightExtraPanel:setOn(modules.client_options.getOption('showRightExtraPanel'))
         gameLeftExtraPanel:setOn(modules.client_options.getOption('showLeftExtraPanel'))
-        gameLeftPanel:setImageColor('white')
-        gameRightPanel:setImageColor('white')
-        gameRightExtraPanel:setImageColor('white')
-        gameLeftExtraPanel:setImageColor('white')
+        gameLeftPanel:setImageColor(HUD_PANEL_TINT)
+        gameRightPanel:setImageColor(HUD_PANEL_TINT)
+        gameRightExtraPanel:setImageColor(HUD_PANEL_TINT)
+        gameLeftExtraPanel:setImageColor(HUD_PANEL_TINT)
         gameLeftPanel:setMarginTop(0)
         gameRightPanel:setMarginTop(0)
         gameRightExtraPanel:setMarginTop(0)
         gameLeftExtraPanel:setMarginTop(0)
-        gameBottomPanel:setImageColor('white')
+        gameBottomPanel:setImageColor(HUD_PANEL_TINT)
         if g_platform.isMobile() then
             gameRightPanel:setMarginBottom(mobileConfig.mobileHeightShortcuts)
             gameLeftPanel:setMarginBottom(mobileConfig.mobileHeightJoystick)
@@ -1310,7 +1312,7 @@ function setupViewMode(mode)
         gameLeftExtraPanel:setOn(false)
         gameLeftExtraPanel:setVisible(false)
         gameMapPanel:setOn(true)
-        gameBottomPanel:setImageColor('#ffffff88')
+        gameBottomPanel:setImageColor(HUD_OVERLAY_TINT)
         if g_platform.isMobile() then
             gameRightPanel:setMarginBottom(mobileConfig.mobileHeightShortcuts)
             gameLeftPanel:setMarginBottom(mobileConfig.mobileHeightJoystick)
@@ -1446,7 +1448,7 @@ function testExtendedView(mode)
         -- Reset to normal view
         gameMainRightPanel:setHeight(200)
         gameMainRightPanel:setMarginTop(0)
-        gameMainRightPanel:setImageColor('white')
+        gameMainRightPanel:setImageColor(HUD_PANEL_TINT)
 
         local buttons = {leftIncreaseSidePanels, rightIncreaseSidePanels, rightDecreaseSidePanels,
                          leftDecreaseSidePanels}

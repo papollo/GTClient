@@ -13,6 +13,7 @@ PhantomMiniWindow
     Button
       size: 44 20
       image-source: /images/options/button_enlarge
+      image-color: #d3a578
       image-clip: 0 0 44 20
       anchors.top: parent.top
       anchors.right: parent.right
@@ -45,6 +46,7 @@ PhantomMiniWindow
       id: resizer
       size: 44 20
       image-source: /images/options/button_enlarge
+      image-color: #d3a578
       image-clip: 0 0 44 20
       anchors.top: parent.top
       anchors.right: parent.right
@@ -73,6 +75,7 @@ PhantomMiniWindow
 
     UIWidget
       image-source: /images/ui/vertical_line_bright
+      image-color: #d3a578
       anchors.top: options.top
       anchors.bottom: options.bottom
       anchors.left: store.right

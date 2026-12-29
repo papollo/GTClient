@@ -38,6 +38,7 @@ PhantomMiniWindow
       anchors.right: text.left
       anchors.verticalCenter: parent.verticalCenter
       image-source: /images/healthmana/hitpoints_manapoints_bar_border
+      image-color: #d3a578
       image-border-left: 6
       image-border-right: 6
       margin-left: 4
@@ -87,6 +88,7 @@ PhantomMiniWindow
       anchors.right: text.left
       anchors.verticalCenter: parent.verticalCenter
       image-source: /images/healthmana/hitpoints_manapoints_bar_border
+      image-color: #d3a578
       image-border-left: 6
       image-border-right: 6
       margin-left: 4

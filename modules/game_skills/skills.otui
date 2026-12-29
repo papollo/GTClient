@@ -109,6 +109,7 @@ MiniWindow
       RedPercentPanel
 
     HorizontalSeparator
+      image-color: #d3a578
       margin-top: 5
       margin-bottom: 5
 
@@ -194,6 +195,7 @@ MiniWindow
       SkillPercentPanel
     
     HorizontalSeparator
+      image-color: #d3a578
       margin-top: 5
       margin-bottom: 5
 

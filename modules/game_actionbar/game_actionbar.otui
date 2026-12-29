@@ -7,7 +7,8 @@ SpellProgressRect < UIProgressRect
 
 ActionSlot < UIActionSlot
   size: 34 34
-  image-source: /data/images/game/actionbar/slot-actionbar
+  image-source: /images/game/actionbar/slot-actionbar
+  image-color: #d3a578
   anchors.left: prev.right
   anchors.top: parent.top
   margin-left: 3
@@ -67,6 +68,7 @@ UIWindow
   Button
     id: prevButton
     image-source: /images/ui/lenshelp
+    image-color: #d3a578
     image-clip: 0 17 17 17
     anchors.left: parent.left
     anchors.top: parent.top
@@ -84,6 +86,7 @@ UIWindow
   Button
     id: prevSkipButton
     image-source: /images/ui/lenshelp
+    image-color: #d3a578
     image-clip: 0 34 17 17
     anchors.left: parent.left
     anchors.top: prevButton.bottom
@@ -125,6 +128,7 @@ UIWindow
   Button
     id: lockButton
     image-source: /images/ui/actionbar_unlocked
+    image-color: #d3a578
     image-clip: 0 0 12 34
     anchors.right: parent.right
     anchors.top: parent.top
@@ -147,6 +151,7 @@ UIWindow
   Button
     id: nextButton
     image-source: /images/ui/lenshelp
+    image-color: #d3a578
     image-clip: 0 0 17 17
     anchors.right: lockButton.left
     anchors.top: parent.top
@@ -164,6 +169,7 @@ UIWindow
   Button
     id: nextSkipButton
     image-source: /images/ui/lenshelp
+    image-color: #d3a578
     image-clip: 0 51 17 17
     anchors.right: lockButton.left
     anchors.top: nextButton.bottom

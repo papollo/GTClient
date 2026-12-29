@@ -13,6 +13,7 @@ PhantomMiniWindow
     margin-left: 8
     size: 108 111
     image-source: /images/ui/1pixel_down_frame
+    image-color: #d3a578
 
     Minimap
       id: minimap
@@ -36,6 +37,7 @@ PhantomMiniWindow
 
     UIWidget
       image-source: /images/ui/vertical_line_dark
+      image-color: #d3a578
       margin-left: 2
       margin-top: 4
       margin-bottom: 4
@@ -70,6 +72,7 @@ PhantomMiniWindow
   Button
     id: fullMap
     image-source: /images/automap/automap_buttons
+    image-color: #d3a578
     image-clip: 0 0 20 20
     anchors.right: layersPanel.left
     anchors.bottom: minimapBorder.bottom
@@ -83,6 +86,7 @@ PhantomMiniWindow
   Button
     id: zoomIn
     image-source: /images/automap/automap_buttons
+    image-color: #d3a578
     image-clip: 0 40 20 20
     anchors.right: fullMap.right
     anchors.bottom: fullMap.top
@@ -96,6 +100,7 @@ PhantomMiniWindow
   Button
     id: zoomOut
     image-source: /images/automap/automap_buttons
+    image-color: #d3a578
     image-clip: 0 20 20 20
     anchors.right: fullMap.right
     anchors.bottom: zoomIn.top
@@ -120,6 +125,7 @@ PhantomMiniWindow
       UIWidget
         id: main
         image-source: /images/automap/timedisplay_scroll
+        image-color: #d3a578
         anchors.left: parent.left
         anchors.top: parent.top
         image-clip: 100 0 24 31
@@ -128,6 +134,7 @@ PhantomMiniWindow
       UIWidget
         id: secondary
         image-source: /images/automap/timedisplay_scroll
+        image-color: #d3a578
         anchors.left: main.right
         anchors.top: parent.top
         image-clip: 0 0 7 31

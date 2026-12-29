@@ -1,6 +1,7 @@
 PageButton < Button
   size: 30 18
   margin: 1
+  image-color: #d3a578
 
 
 ContainerWindow < MiniWindow
@@ -22,6 +23,7 @@ ContainerWindow < MiniWindow
     margin-right: 3
     size: 14 14
     image-source: /images/ui/miniwindow_buttons
+    image-color: #d3a578
     image-clip: 42 0 14 14
 
     $hover:
@@ -37,7 +39,7 @@ ContainerWindow < MiniWindow
     anchors.top: miniwindowTopBar.bottom
     height: 20
     margin: 2 3 0 3
-    background: #00000066
+    background: #1b141066
     visible: false
 
     Label

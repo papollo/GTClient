@@ -6,7 +6,7 @@ ConsoleLabel < UITextEdit
   text-wrap: true
   text-auto-resize: true
   selection-color: #f4f4f4ff
-  selection-background-color: #808080ff
+  selection-background-color: #705333
   change-cursor-image: false
   cursor-visible: false
   editable: false
@@ -21,7 +21,7 @@ ConsolePhantomLabel < UILabel
   text-wrap: true
   text-auto-resize: true
   selection-color: #111416
-  selection-background-color: #999999
+  selection-background-color: #9c754d
 
 ConsoleTabBar < MoveableTabBar
   height: 28
@@ -34,6 +34,7 @@ ConsoleTabBarPanel < MoveableTabBarPanel
     id: consoleBuffer
     anchors.fill: parent
     image-source: /images/ui/3pixel_frame_borderimage
+    image-color: #bd8f65
     image-border: 4
     padding: 1
     padding-right: 12
@@ -46,12 +47,14 @@ ConsoleTabBarPanel < MoveableTabBarPanel
       align-bottom: true
     inverted-scroll: true
 
-  VerticalQtScrollBar
+  GothicVerticalScrollBar
     id: consoleScrollBar
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     anchors.right: parent.right
     step: 14
+    width: 10
+    parent-scroll: true
     pixels-scroll: true
     margin-top: 4
     margin-right: 4
@@ -60,8 +63,9 @@ ConsoleTabBarPanel < MoveableTabBarPanel
 ConsoleTabBarButton < UIButton
   size: 96 18
   image-source: /images/ui/console_button
+  image-color: #b6875d
   image-clip: 0 18 96 18
-  color: #7f7f7fff
+  color: #cfb79a
   font: verdana-11px-rounded
   &ignoreTextResize: true
   anchors.top: parent.top
@@ -71,11 +75,11 @@ ConsoleTabBarButton < UIButton
 
   $checked:
     image-clip: 0 0 96 18
-    color: #dfdfdfff
+    color: #e8c98d
 
   $on !checked:
     image-clip: 0 18 96 18
-    color: #7f7f7fff
+    color: #cfb79a
 
 Panel
   id: consolePanel
@@ -83,6 +87,7 @@ Panel
 
   UIWidget
     image-source: /images/ui/2pixel_up_frame_borderimage
+    image-color: #bd8f65
     image-border: 3
     anchors.fill: parent
     margin-top: 16
@@ -117,6 +122,7 @@ Panel
       margin-right: 12
       vertical-scrollbar: consoleScrollBarReadOnlyPanel
       image-source: /images/ui/3pixel_frame_borderimage
+      image-color: #bd8f65
       image-border: 4
       padding: 1
       padding-right: 12
@@ -127,12 +133,14 @@ Panel
       layout:
         type: verticalBox
         align-bottom: true
-    VerticalQtScrollBar
+    GothicVerticalScrollBar
       id: consoleScrollBarReadOnlyPanel
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       anchors.right: parent.right
       step: 14
+      width: 10
+      parent-scroll: true
       pixels-scroll: true
       margin-top: 4
       margin-bottom: 4
@@ -151,6 +159,7 @@ Panel
   TabButton
     id: prevChannelButton
     image-source: /images/ui/console_flash_left
+    image-color: #d3a578
     image-clip: 36 0 18 18
     anchors.left: parent.left
     anchors.top: consoleTabBar.top
@@ -170,6 +179,7 @@ Panel
   TabButton
     id: nextChannelButton
     image-source: /images/ui/console_flash_right
+    image-color: #d3a578
     image-clip: 36 0 18 18
     anchors.left: consoleTabBar.right
     anchors.top: consoleTabBar.top
@@ -193,6 +203,7 @@ Panel
     id: extendedViewDraggable
     !tooltip: tr('Enable/ Disable draggable chat')
     image-source: /images/ui/console_buttons
+    image-color: #d3a578
     image-clip: 0 64 16 16
     anchors.right: extendedViewHide.left
     anchors.bottom: consoleContentPanel.top
@@ -216,6 +227,7 @@ Panel
     id: extendedViewHide
     !tooltip: tr('Hide Chat')
     image-source: /images/ui/console_buttons
+    image-color: #d3a578
     image-clip: 0 80 16 16
     anchors.right: closeChannelButton.left
     anchors.bottom: consoleContentPanel.top
@@ -238,6 +250,7 @@ Panel
     id: closeChannelButton
     !tooltip: tr('Close this channel') .. ' (Ctrl+E)'
     image-source: /images/ui/console_buttons
+    image-color: #d3a578
     image-clip: 0 48 16 16
     anchors.right: channelsButton.left
     anchors.bottom: consoleContentPanel.top
@@ -256,6 +269,7 @@ Panel
     id: channelsButton
     !tooltip: tr('Open new channel') .. ' (Ctrl+O)'
     image-source: /images/ui/console_buttons
+    image-color: #d3a578
     image-clip: 0 0 16 16
     anchors.right: ignoreButton.left
     anchors.bottom: consoleContentPanel.top
@@ -274,6 +288,7 @@ Panel
     id: ignoreButton
     !tooltip: tr('Ignore players')
     image-source: /images/ui/console_buttons
+    image-color: #d3a578
     image-clip: 0 32 16 16
     anchors.right: readOnlyButton.left
     anchors.bottom: consoleContentPanel.top
@@ -297,6 +312,8 @@ Panel
     size: 96 18
     image-clip: 0 0 96 18
     icon: /images/game/console/readOnly
+    image-color: #d3a578
+    icon-color: #d3a578
     color: #dfdfdfff
     font: verdana-11px-rounded
     padding: 5
@@ -314,6 +331,7 @@ Panel
   UIButton
     id: sayModeButton
     image-source: /images/ui/console_say
+    image-color: #d3a578
     image-clip: 0 0 18 18
     !tooltip: tr('Set talk type')
     &sayMode: 2
@@ -331,6 +349,8 @@ Panel
 
   TextEdit
     id: consoleTextEdit
+    image-color: #bd8f65
+    selection-background-color: #705333
     anchors.left: sayModeButton.right
     anchors.right: toggleChat.left
     anchors.bottom: parent.bottom
@@ -344,6 +364,7 @@ Panel
 
   TopToggleButton
     id: toggleChat
+    image-color: #d3a578
     !tooltip: tr('Disable chat mode, allow to walk using WASD')
     color: #c0c0c0ff
     font: cipsoftFont

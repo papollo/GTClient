@@ -23,6 +23,7 @@ TopButton < UIButton
 TopToggleButton < UIButton
   size: 26 26
   image-source: /images/ui/button_topgame
+  image-color: #d3a578
   image-clip: 26 0 26 26
   image-border: 3
   icon-offset: 0 0
@@ -38,6 +39,7 @@ TopToggleButton < UIButton
 largeToggleButton < UIButton
   size: 108 20
   image-source: /images/options/store_large
+  image-color: #d3a578
   image-clip: 0 0 108 20
   image-border: 3
 
@@ -50,6 +52,7 @@ largeToggleButton < UIButton
 MainToggleButton < UIButton
   size: 20 20
   image-source: /images/options/button_empty
+  image-color: #d3a578
   image-clip: 0 0 20 20
   image-border: 3
 
@@ -69,6 +72,7 @@ TopMenuButtonsPanel < Panel
 TopMenuPanel < Panel
   height: 36
   image-source: /images/ui/panel_top
+  image-color: #d3a578
   image-repeated: true
   focusable: false
 

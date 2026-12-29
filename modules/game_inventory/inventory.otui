@@ -12,6 +12,7 @@ SafeFightBox < CombatBox
 StandModeBox < UICheckBox
   size: 20 20
   image-source: /images/inventory/buttons_general
+  image-color: #d3a578
   image-clip: 0 0 20 20
   $checked:
     image-clip: 20 0 20 20
@@ -19,6 +20,7 @@ StandModeBox < UICheckBox
 ChaseModeBox < UICheckBox
   size: 20 20
   image-source: /images/inventory/buttons_general
+  image-color: #d3a578
   image-clip: 0 20 20 20
   $checked:
     image-clip: 20 20 20 20
@@ -74,6 +76,7 @@ PhantomMiniWindow
     TopToggleButton
       id: standPosture
       image-source: /images/inventory/buttons_general
+      image-color: #d3a578
       image-clip: 0 0 20 20
       anchors.right: parent.right
       anchors.top: inventoryAnchor.top
@@ -91,6 +94,7 @@ PhantomMiniWindow
     TopToggleButton
       id: followPosture
       image-source: /images/inventory/buttons_general
+      image-color: #d3a578
       image-clip: 0 20 20 20
       anchors.right: standPosture.right
       anchors.top: standPosture.bottom
@@ -107,6 +111,7 @@ PhantomMiniWindow
     UICheckBox
       id: expert
       image-source: /images/inventory/buttons_general
+      image-color: #d3a578
       image-clip: 0 140 20 20
       anchors.right: standPosture.right
       anchors.top: followPosture.bottom
@@ -118,6 +123,7 @@ PhantomMiniWindow
     UICheckBox
       id: pvp
       image-source: /images/game/combatmodes/onPanel
+      image-color: #d3a578
       size: 44 21
       image-clip: 0 0 44 21
       margin: 2 4
@@ -161,6 +167,7 @@ PhantomMiniWindow
     TopToggleButton
       id: attack
       image-source: /images/inventory/buttons_general
+      image-color: #d3a578
       image-clip: 0 40 20 20
       anchors.right: standPosture.left
       anchors.top: standPosture.top
@@ -178,6 +185,7 @@ PhantomMiniWindow
     TopToggleButton
       id: balanced
       image-source: /images/inventory/buttons_general
+      image-color: #d3a578
       image-clip: 0 80 20 20
       anchors.right: attack.right
       anchors.top: attack.bottom
@@ -195,6 +203,7 @@ PhantomMiniWindow
     TopToggleButton
       id: defense
       image-source: /images/inventory/buttons_general
+      image-color: #d3a578
       image-clip: 0 60 20 20
       anchors.right: attack.right
       anchors.top: balanced.bottom
@@ -228,6 +237,7 @@ PhantomMiniWindow
       padding: 2
 
       image-source: /images/ui/containerslot
+      image-color: #d3a578
       image-border: 3
       anchors.left: inventoryAnchor.left
       anchors.right: backpack.right
@@ -350,6 +360,7 @@ PhantomMiniWindow
     Panel
       id: capacityBar
       image-source: /images/ui/containerslot
+      image-color: #d3a578
       image-border: 3
       anchors.left: inventoryAnchor.left
       anchors.right: backpack.right

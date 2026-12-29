@@ -39,6 +39,7 @@ Item < UIItem
     
 MainInventoryItem < UIWidget
   image-source: /images/inventory/containerslot
+  image-color: #d3a578
   image-border: 3
   phantom: false
   size: 34 34
@@ -260,6 +261,7 @@ MainInventoryItem < UIWidget
 ContainerItemSlot < UIWidget
   size: 34 34
   image-source: /images/ui/item
+  image-color: #d3a578
 
   UIWidget
     id: tierFrame
