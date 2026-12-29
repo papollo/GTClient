@@ -11,7 +11,6 @@ radioTabs = nil
 radioItems = nil
 searchText = nil
 setupPanel = nil
-quantity = nil
 quantityScroll = nil
 nameLabel = nil
 priceLabel = nil
@@ -42,6 +41,7 @@ cancelNextRelease = nil
 
 local NPC_TRADE_LIMIT_OPCODE = 224
 local NPC_TRADE_LIMIT_DOMAIN = 'npc_trade'
+local quantityValueLabel
 local strictShopSession
 local limitItemId
 local purchaseLimit
@@ -111,13 +111,14 @@ function init()
 
     setupPanel = npcWindow:recursiveGetChildById('setupPanel')
     quantityScroll = setupPanel:getChildById('quantityScroll')
+    quantityValueLabel = setupPanel:getChildById('quantityValue')
     nameLabel = setupPanel:getChildById('name')
     priceLabel = setupPanel:getChildById('price')
-    moneyLabel = setupPanel:getChildById('money')
+    moneyLabel = npcWindow:recursiveGetChildById('money')
     weightDesc = setupPanel:getChildById('weightDesc')
     weightLabel = setupPanel:getChildById('weight')
-    capacityDesc = setupPanel:getChildById('capacityDesc')
-    capacityLabel = setupPanel:getChildById('capacity')
+    capacityDesc = npcWindow:recursiveGetChildById('capacityDesc')
+    capacityLabel = npcWindow:recursiveGetChildById('capacity')
     tradeButton = npcWindow:recursiveGetChildById('tradeButton')
 
     buyWithBackpack = npcWindow:recursiveGetChildById('buyWithBackpack')
@@ -208,6 +209,9 @@ function onItemBoxChecked(widget)
 end
 
 function onQuantityValueChange(quantity)
+    if quantityValueLabel then
+        quantityValueLabel:setText(tostring(quantity))
+    end
     if selectedItem then
         weightLabel:setText(string.format('%.2f', selectedItem.weight * quantity) .. ' ' .. WEIGHT_UNIT)
         priceLabel:setText(formatCurrency(getItemPrice(selectedItem)))
@@ -309,16 +313,17 @@ end
 
 function clearSelectedItem()
     clearPurchaseLimit()
+    if selectedItem then
+        selectedItem = nil
+        radioItems:selectWidget(nil)
+    end
     nameLabel:clearText()
+    nameLabel:removeTooltip()
     weightLabel:clearText()
     priceLabel:clearText()
     tradeButton:disable()
-    quantityScroll:setMinimum(0)
-    quantityScroll:setMaximum(0)
-    if selectedItem then
-        radioItems:selectWidget(nil)
-        selectedItem = nil
-    end
+    quantityScroll:setRange(0, 0)
+    quantityValueLabel:setText('0')
 end
 
 function getCurrentTradeType()
@@ -378,6 +383,7 @@ end
 
 function refreshItem(item)
     nameLabel:setText(item.name)
+    nameLabel:setTooltip(item.name)
 
     if getCurrentTradeType() == BUY then
         local finalCount
@@ -430,16 +436,14 @@ function refreshTradeItems()
         local itemBox = g_ui.createWidget('NPCItemBox', itemsPanel)
         itemBox.item = item
 
-        local text = ''
-        local name = item.name
-        text = text .. name
+        itemBox:getChildById('offerName'):setText(item.name)
+        itemBox:setTooltip(item.name)
+        local offerWeight = itemBox:getChildById('offerWeight')
+        offerWeight:setVisible(showWeight)
         if showWeight then
-            local weight = string.format('%.2f', item.weight) .. ' ' .. WEIGHT_UNIT
-            text = text .. '\n' .. weight
+            offerWeight:setText(string.format('%.2f', item.weight) .. ' ' .. WEIGHT_UNIT)
         end
-        local price = formatCurrency(item.price)
-        text = text .. '\n' .. price
-        itemBox:setText(text)
+        itemBox:getChildById('offerPrice'):setText(formatCurrency(item.price))
 
         local itemWidget = itemBox:getChildById('item')
         itemWidget:setItem(item.ptr)

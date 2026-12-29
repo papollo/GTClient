@@ -1,42 +1,101 @@
-NPCOfferLabel < Label
+NPCTradeTab < GothicButton
+  height: 28
+
+  $on:
+    background-color: #553d28
+    border-color: #c5a36d
+    color: #fff0d6
+
+NPCOfferCaption < GothicLabel
+  width: 110
+  height: 19
+  color: #d2bd9d
+  text-align: left
+
+NPCOfferLabel < GothicLabel
   anchors.left: prev.right
+  anchors.right: parent.right
   anchors.top: prev.top
-  margin-left: 5
-  text-auto-resize: true
+  anchors.bottom: prev.bottom
+  margin-left: 6
+  text-align: left
+
+NPCTradeCheckBox < CheckBox
+  height: 20
+  font: source-sans-3-14px
+  color: #f5e7cc
+  image-color: #e8c98d
 
 NPCItemBox < UICheckBox
+  size: 142 126
+  background-color: #33251c
   border-width: 1
-  border-color: #000000
-  color: #aaaaaa
-  text-align: center
-  text-offset: 0 20
+  border-color: #543c2a
   @onCheckChange: modules.game_npctrade.onItemBoxChecked(self)
+
+  $hover on:
+    background-color: #463221
+    border-color: #a28154
+
+  $checked on:
+    background-color: #523b27
+    border-color: #c5a36d
+
+  $disabled:
+    opacity: 0.55
 
   Item
     id: item
     phantom: true
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    image-color: #ffffffff
-    margin-top: 5
+    margin-top: 10
+    image-source: none
+    background-color: #1b1410
+    border-width: 1
+    border-color: #75583b
 
-  $checked on:
-    border-color: #ffffff
+  GothicLabel
+    id: offerName
+    anchors.top: item.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 3
+    margin-left: 5
+    margin-right: 5
+    height: 34
+    text-align: center
+    text-wrap: true
+    phantom: true
 
-  $!checked:
-    border-color: #000000
+  GothicLabel
+    id: offerWeight
+    anchors.bottom: offerPrice.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 17
+    color: #baa58c
+    text-align: center
+    phantom: true
 
-  $!on:
-    image-color: #ffffff88
-    color: #aaaaaa88
+  GothicLabel
+    id: offerPrice
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 8
+    height: 17
+    color: #e8c98d
+    text-align: center
+    phantom: true
 
-MainWindow
+GothicMainWindow
   id: npcWindow
   !text: tr('NPC Trade')
-  size: 550 515
+  size: 650 600
   @onEscape: modules.game_npctrade.closeNpcTrade()
 
-  TabButton
+  NPCTradeTab
     id: buyTab
     !tooltip: tr("List of items that you're able to buy")
     !text: tr('Buy')
@@ -45,226 +104,239 @@ MainWindow
     anchors.left: parent.left
     anchors.right: parent.horizontalCenter
     anchors.top: parent.top
-    margin-right: 5
-    margin-top: 5
+    margin-right: 4
 
-  TabButton
+  NPCTradeTab
     id: sellTab
     !tooltip: tr("List of items that you're able to sell")
     !text: tr('Sell')
     anchors.left: parent.horizontalCenter
     anchors.right: parent.right
     anchors.top: parent.top
-    margin-left: 5
-    margin-top: 5
+    margin-left: 4
 
-  FlatPanel
-    height: 250
+  GothicInsetPanel
+    id: offersPanel
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 10
+    anchors.top: buyTab.bottom
+    anchors.bottom: setupPanel.top
+    margin-top: 8
+    margin-bottom: 8
+    padding: 6
 
-    VerticalScrollBar
+    GothicVerticalScrollBar
       id: itemsPanelListScrollBar
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       anchors.right: parent.right
-      step: 24
-      pixels-scroll: true
+      step: 32
 
     ScrollablePanel
       id: itemsPanel
-      height: 250
       anchors.left: parent.left
-      anchors.right: prev.left
+      anchors.right: itemsPanelListScrollBar.left
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       vertical-scrollbar: itemsPanelListScrollBar
-      margin-left: 5
       margin-right: 5
       layout:
         type: grid
-        cell-size: 160 95
+        cell-size: 142 126
+        cell-spacing: 5
         flow: true
-        auto-spacing: true
 
-  FlatPanel
+  GothicInsetPanel
     id: setupPanel
-    height: 140
+    height: 177
     enabled: false
     anchors.left: parent.left
     anchors.right: parent.horizontalCenter
-    anchors.top: prev.bottom
-    margin-top: 10
-    margin-right: 5
-    image-color: #ffffff88
+    anchors.bottom: footer.top
+    margin-bottom: 8
+    margin-right: 4
+    padding: 8
 
-    Label
-      !text: tr('Name') .. ':'
+    NPCOfferCaption
+      id: nameDesc
+      !text: tr('Name')
       anchors.left: parent.left
       anchors.top: parent.top
-      margin-top: 5
-      margin-left: 5
-      width: 85
+      height: 34
 
     NPCOfferLabel
       id: name
+      color: #e8c98d
+      text-wrap: true
 
-    Label
-      !text: tr('Price') .. ':'
+    NPCOfferCaption
+      id: priceDesc
+      !text: tr('Price')
       anchors.left: parent.left
-      anchors.top: prev.bottom
-      margin-top: 5
-      margin-left: 5
-      width: 85
+      anchors.top: nameDesc.bottom
+      margin-top: 2
 
     NPCOfferLabel
       id: price
+      color: #e8c98d
 
-    Label
-      !text: tr('Your Money') .. ':'
-      anchors.left: parent.left
-      anchors.top: prev.bottom
-      margin-top: 5
-      margin-left: 5
-      width: 85
-
-    NPCOfferLabel
-      id: money
-
-    Label
+    NPCOfferCaption
       id: weightDesc
-      !text: tr('Weight') .. ':'
+      !text: tr('Weight')
       anchors.left: parent.left
-      anchors.top: prev.bottom
-      margin-top: 5
-      margin-left: 5
-      width: 85
+      anchors.top: priceDesc.bottom
+      margin-top: 2
 
     NPCOfferLabel
       id: weight
 
-    Label
-      id: capacityDesc
-      !text: tr('Your Capacity') .. ':'
+    NPCOfferCaption
+      id: quantityDesc
+      !text: tr('Quantity')
       anchors.left: parent.left
-      anchors.top: prev.bottom
-      margin-top: 5
-      margin-left: 5
-      width: 85
+      anchors.bottom: quantityScroll.top
+      margin-bottom: 4
+
+    GothicLabel
+      id: quantityValue
+      anchors.right: parent.right
+      anchors.top: quantityDesc.top
+      anchors.bottom: quantityDesc.bottom
+      width: 65
+      text-align: right
+      color: #e8c98d
+      text: 0
+
+    GothicHorizontalScrollBar
+      id: quantityScroll
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      minimum: 0
+      maximum: 0
+      step: 1
+      @onValueChange: modules.game_npctrade.onQuantityValueChange(self:getValue())
+
+  GothicInsetPanel
+    id: buyOptions
+    anchors.top: setupPanel.top
+    anchors.bottom: setupPanel.bottom
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    margin-left: 4
+    padding: 8
+
+    NPCOfferCaption
+      id: searchLabel
+      !text: tr('Search')
+      anchors.left: parent.left
+      anchors.top: parent.top
+
+    GothicTextEdit
+      id: searchText
+      anchors.left: parent.left
+      anchors.top: searchLabel.bottom
+      anchors.right: parent.right
+      margin-top: 4
+      !placeholder: tr('Type to search')
+      @onTextChange: modules.game_npctrade.onSearchTextChange()
+
+    NPCOfferCaption
+      id: moneyDesc
+      !text: tr('Your Money')
+      anchors.left: parent.left
+      anchors.top: searchText.bottom
+      margin-top: 8
+
+    NPCOfferLabel
+      id: money
+
+    NPCOfferCaption
+      id: capacityDesc
+      !text: tr('Your Capacity')
+      anchors.left: parent.left
+      anchors.top: moneyDesc.bottom
+      margin-top: 2
 
     NPCOfferLabel
       id: capacity
 
-    HorizontalScrollBar
-      id: quantityScroll
-      anchors.left: parent.left
-      anchors.right: parent.right
-      anchors.top: prev.bottom
-      margin-top: 5
-      margin-left: 5
-      margin-right: 5
-      show-value: true
-      minimum: 1
-      maximum: 100
-      step: 1
-      @onValueChange: modules.game_npctrade.onQuantityValueChange(self:getValue())
-
-  FlatPanel
-    id: buyOptions
-    height: 140
-    anchors.top: prev.top
-    anchors.left: parent.horizontalCenter
-    anchors.right: parent.right
-    margin-left: 5
-    image-color: #ffffff88
-
-    Label
-      id: searchLabel
-      !text: tr('Search') .. ':'
-      anchors.left: parent.left
-      anchors.top: parent.top
-      text-auto-resize: true
-      margin-top: 7
-      margin-left: 5
-
-    TextEdit
-      id: searchText
-      anchors.left: prev.right
-      anchors.top: prev.top
-      anchors.right: parent.right
-      margin-top: -2
-      margin-left: 5
-      margin-right: 5
-      @onTextChange: modules.game_npctrade.onSearchTextChange()
-
-    CheckBox
+    NPCTradeCheckBox
       id: buyWithBackpack
       !text: tr('Buy with backpack')
-      anchors.top: searchText.bottom
+      anchors.top: capacityDesc.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-left: 5
-      margin-top: 5
+      margin-top: 9
       @onCheckChange: modules.game_npctrade.onBuyWithBackpackChange()
 
-    CheckBox
+    NPCTradeCheckBox
       id: ignoreCapacity
       !text: tr('Ignore capacity')
-      anchors.top: prev.bottom
+      anchors.top: buyWithBackpack.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-left: 5
       margin-top: 5
       @onCheckChange: modules.game_npctrade.onIgnoreCapacityChange()
 
-    CheckBox
+    NPCTradeCheckBox
       id: ignoreEquipped
       !text: tr('Ignore equipped')
-      anchors.top: searchText.bottom
+      anchors.top: capacityDesc.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-left: 5
-      margin-top: 5
+      margin-top: 9
       visible: false
       checked: true
       @onCheckChange: modules.game_npctrade.onIgnoreEquippedChange()
 
-    CheckBox
+    NPCTradeCheckBox
       id: showAllItems
       !text: tr('Show all items')
-      anchors.top: prev.bottom
+      anchors.top: ignoreEquipped.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-left: 5
       margin-top: 5
       visible: false
       checked: true
       @onCheckChange: modules.game_npctrade.onShowAllItemsChange()
 
-  Button
+  UIWidget
+    id: footer
+    height: 1
+    background-color: #75583b
+    phantom: true
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: closeButton.top
+    margin-bottom: 8
+
+  GothicButton
     id: sellAllButton
     !text: tr('Sell All')
-    width: 64
-    anchors.right: next.left
+    size: 155 26
+    anchors.right: tradeButton.left
     anchors.bottom: parent.bottom
-    margin-right: 10
+    margin-right: 8
     visible: false
     @onClick: modules.game_npctrade.sellAll()
 
-  Button
+  GothicButton
     id: tradeButton
     !text: tr('Buy')
-    width: 64
-    anchors.right: next.left
+    size: 108 26
+    anchors.right: closeButton.left
     anchors.bottom: parent.bottom
-    margin-right: 10
+    margin-right: 8
+    background-color: #553d28
+    border-color: #b6925a
     @onClick: modules.game_npctrade.onTradeClick()
 
-  Button
+  GothicButton
+    id: closeButton
     !text: tr('Close')
-    width: 64
+    size: 100 26
     anchors.right: parent.right
     anchors.bottom: parent.bottom
+    margin-right: 32
     @onClick: modules.game_npctrade.closeNpcTrade()

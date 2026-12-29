@@ -82,13 +82,32 @@ GothicScrollArrow < UIButton
   $disabled:
     image-color: #8c6c4a
 
-GothicVerticalScrollBar < UIScrollBar
-  orientation: vertical
-  width: 12
-  pixels-scroll: true
+GothicScrollTrack < UIScrollBar
   background-color: #1b1410
   border-width: 1
   border-color: #543c2a
+
+GothicScrollThumb < UIButton
+  id: sliderButton
+  anchors.centerIn: parent
+  background-color: #755336
+  border-width: 1
+  border-color: #a78354
+
+  $hover !disabled:
+    background-color: #946c44
+
+  $pressed !disabled:
+    background-color: #62452e
+
+  $disabled:
+    background-color: #3a291d
+    border-color: #543c2a
+
+GothicVerticalScrollBar < GothicScrollTrack
+  orientation: vertical
+  width: 12
+  pixels-scroll: true
 
   GothicScrollArrow
     id: decrementButton
@@ -102,20 +121,26 @@ GothicVerticalScrollBar < UIScrollBar
     anchors.horizontalCenter: parent.horizontalCenter
     image-clip: 10 24 12 12
 
-  UIButton
-    id: sliderButton
-    anchors.centerIn: parent
+  GothicScrollThumb
     size: 10 22
-    background-color: #755336
-    border-width: 1
-    border-color: #a78354
 
-    $hover !disabled:
-      background-color: #946c44
+GothicHorizontalScrollBar < GothicScrollTrack
+  orientation: horizontal
+  height: 14
 
-    $pressed !disabled:
-      background-color: #62452e
+  GothicScrollArrow
+    id: decrementButton
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    image-source: /images/ui/scrollbar_new_horizontal
+    image-clip: 42 10 12 12
 
-    $disabled:
-      background-color: #3a291d
-      border-color: #543c2a
+  GothicScrollArrow
+    id: incrementButton
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    image-source: /images/ui/scrollbar_new_horizontal
+    image-clip: 66 10 12 12
+
+  GothicScrollThumb
+    size: 22 12
