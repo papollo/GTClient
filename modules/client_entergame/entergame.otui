@@ -114,7 +114,7 @@ EnterGameWindow
     id: rememberEmailTip
     image-source: /images/icons/show_gui_help_grey
     image-color: #e8c98d
-    !specialtooltip: 'Be aware that your email address will be stored on your configuration file "config.otml" if you activate this option.'
+    !specialtooltip: tr('Your email address will be stored in config.otml if you enable this option.')
     anchors.right: accountNameTextEdit.right
     anchors.verticalCenter: rememberEmailBox.verticalCenter
     visible: false

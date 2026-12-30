@@ -141,7 +141,7 @@ end
 
 function onGameLoginError(message)
     CharacterList.destroyLoadBox()
-    errorBox = displayErrorBox(tr('Login Error'), message)
+    errorBox = displayErrorBox(tr('Login Error'), EnterGame.translateLoginError(message))
     errorBox.onOk = function()
         errorBox = nil
         CharacterList.showAgain()

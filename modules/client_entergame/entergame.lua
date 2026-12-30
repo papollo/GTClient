@@ -9,6 +9,16 @@ local clientBox
 local protocolLogin
 local motdEnabled = true
 
+local loginErrorFormats = {
+    {'^Only clients with protocol (%S+) allowed!$', 'Only clients with protocol %s allowed!'},
+    {'^Your IP has been banned until (.-) by (.-)%.\n\nReason specified:\n(.*)$',
+     'Your IP has been banned until %s by %s.\n\nReason specified:\n%s'},
+    {'^Your account has been banned until (.-) by (.-)%.\n\nReason specified:\n(.*)$',
+     'Your account has been banned until %s by %s.\n\nReason specified:\n%s'},
+    {'^Your account has been permanently banned by (.-)%.\n\nReason specified:\n(.*)$',
+     'Your account has been permanently banned by %s.\n\nReason specified:\n%s'}
+}
+
 -- private functions
 local function onError(protocol, message, errorCode)
     if loadBox then
@@ -20,7 +30,7 @@ local function onError(protocol, message, errorCode)
         EnterGame.clearAccountFields()
     end
 
-    local errorBox = displayErrorBox(tr('Login Error'), message)
+    local errorBox = displayErrorBox(tr('Login Error'), EnterGame.translateLoginError(message))
     connect(errorBox, {
         onOk = EnterGame.show
     })
@@ -113,18 +123,35 @@ local function onUpdateNeeded(protocol, signature)
 end
 
 local function updateLabelText()
-    if enterGame:getChildById('clientComboBox') and tonumber(enterGame:getChildById('clientComboBox'):getText()) > 1080 then
-        enterGame:setText("Witamy w koloni!")
-        enterGame:getChildById('emailLabel'):setText("Login:")
-        enterGame:getChildById('rememberEmailBox'):setText("Zapamietaj login:")
+    local clientVersion = tonumber(clientBox:getText())
+    if clientVersion and clientVersion > 1080 then
+        enterGame:setText(tr('Welcome to the Colony!'))
+        enterGame:getChildById('emailLabel'):setText(tr('Login:'))
+        enterGame:getChildById('rememberEmailBox'):setText(tr('Remember login'))
     else
-        enterGame:setText("Enter Game")
-        enterGame:getChildById('emailLabel'):setText("Acc Name:")
-        enterGame:getChildById('rememberEmailBox'):setText("Remember password:")
+        enterGame:setText(tr('Enter Game'))
+        enterGame:getChildById('emailLabel'):setText(tr('Acc Name:'))
+        enterGame:getChildById('rememberEmailBox'):setText(tr('Remember password'))
     end
 end
 
 -- public functions
+function EnterGame.translateLoginError(message)
+    local locale = modules.client_locales.getCurrentLocale()
+    if not locale then
+        return message
+    end
+
+    for _, errorFormat in ipairs(loginErrorFormats) do
+        local arguments = {message:match(errorFormat[1])}
+        if #arguments > 0 then
+            return tr(errorFormat[2], unpack(arguments))
+        end
+    end
+
+    return locale.translation[message] or message
+end
+
 function EnterGame.init()
     enterGame = g_ui.displayUI('entergame')
     Keybind.new("Misc.", "Change Character", "Ctrl+G", "")
@@ -589,7 +616,7 @@ function EnterGame.tryHttpLogin(clientVersion, httpLogin)
             loadBox = nil
         end
 
-        local errorBox = displayErrorBox(tr("Login Error"), string.format("Things are not loaded, please put assets in things/%d/<assets>.", clientVersion))
+        local errorBox = displayErrorBox(tr('Login Error'), tr('Things are not loaded, please put assets in things/%d/<assets>.', clientVersion))
         connect(errorBox, {
             onOk = EnterGame.show
         })
@@ -763,7 +790,7 @@ function EnterGame.doLogin()
                 loadBox = nil
             end
 
-            local errorBox = displayErrorBox(tr("Login Error"), string.format("Things are not loaded, please put spr and dat in things/%d/<here>.", clientVersion))
+            local errorBox = displayErrorBox(tr('Login Error'), tr('Things are not loaded, please put spr and dat in things/%d/<here>.', clientVersion))
             connect(errorBox, {
                onOk = EnterGame.show
             })
