@@ -49,6 +49,8 @@ public:
     void setDrawNames(const bool enable) { m_mapView->setDrawNames(enable); }
     void setDrawHealthBars(const bool enable) { m_mapView->setDrawHealthBars(enable); }
     void setDrawLights(const bool enable) { m_mapView->setDrawLights(enable); }
+    void setDrawLightShadows(const bool enable) { m_mapView->setDrawLightShadows(enable); }
+    bool isDrawingLightShadows() { return m_mapView->isDrawingLightShadows(); }
     void setLimitVisibleDimension(const bool enable) { m_mapView->setLimitVisibleDimension(enable); updateVisibleDimension(); }
     void setDrawManaBar(const bool enable) { m_mapView->setDrawManaBar(enable); }
     void setKeepAspectRatio(bool enable);

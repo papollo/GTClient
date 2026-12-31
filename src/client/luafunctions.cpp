@@ -673,6 +673,8 @@ void Client::registerLuaFunctions()
     g_lua.bindClassMemberFunction<ThingType>("isNotWalkable", &ThingType::isNotWalkable);
     g_lua.bindClassMemberFunction<ThingType>("isNotMoveable", &ThingType::isNotMoveable);
     g_lua.bindClassMemberFunction<ThingType>("blockProjectile", &ThingType::blockProjectile);
+    g_lua.bindClassMemberFunction<ThingType>("getLightBlock", &ThingType::getLightBlock);
+    g_lua.bindClassMemberFunction<ThingType>("setLightBlock", &ThingType::setLightBlock);
     g_lua.bindClassMemberFunction<ThingType>("isNotPathable", &ThingType::isNotPathable);
     g_lua.bindClassMemberFunction<ThingType>("setPathable", &ThingType::setPathable);
     g_lua.bindClassMemberFunction<ThingType>("isPickupable", &ThingType::isPickupable);
@@ -1065,6 +1067,8 @@ void Client::registerLuaFunctions()
     g_lua.bindClassMemberFunction<UIMap>("setDrawNames", &UIMap::setDrawNames);
     g_lua.bindClassMemberFunction<UIMap>("setDrawHealthBars", &UIMap::setDrawHealthBars);
     g_lua.bindClassMemberFunction<UIMap>("setDrawLights", &UIMap::setDrawLights);
+    g_lua.bindClassMemberFunction<UIMap>("setDrawLightShadows", &UIMap::setDrawLightShadows);
+    g_lua.bindClassMemberFunction<UIMap>("isDrawingLightShadows", &UIMap::isDrawingLightShadows);
     g_lua.bindClassMemberFunction<UIMap>("setLimitVisibleDimension", &UIMap::setLimitVisibleDimension);
     g_lua.bindClassMemberFunction<UIMap>("setDrawManaBar", &UIMap::setDrawManaBar);
     g_lua.bindClassMemberFunction<UIMap>("setKeepAspectRatio", &UIMap::setKeepAspectRatio);

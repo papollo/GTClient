@@ -143,6 +143,7 @@ public:
     bool isFullGround() { return m_thingTypeFlag & FULL_GROUND; }
     bool isFullyOpaque() { return m_thingTypeFlag & IS_OPAQUE; }
     bool isSingleDimension() { return (m_thingTypeFlag & NOT_SINGLE_DIMENSION) == 0 && m_walkingCreatures.empty(); }
+    uint8_t getLightBlock() const { return m_lightBlock; }
     bool isLookPossible() { return (m_thingTypeFlag & BLOCK_PROJECTTILE) == 0; }
     bool isEmpty() { return m_things.empty(); }
     bool isDrawable() { return !isEmpty() || !m_localItems.empty() || !m_walkingCreatures.empty() || hasEffect() || hasAttachedEffects(); }
@@ -229,6 +230,7 @@ private:
     void recalculateThingFlag()
     {
         m_thingTypeFlag = 0;
+        m_lightBlock = 0;
         for (const auto& thing : m_things)
             setThingFlag(thing);
     }
@@ -267,6 +269,7 @@ private:
     uint8_t m_drawElevation{ 0 };
     uint8_t m_minimapColor{ 0 };
     uint8_t m_elevation{ 0 };
+    uint8_t m_lightBlock{ 0 };
 
     int8_t m_highlightThingStackPos = -1;
 

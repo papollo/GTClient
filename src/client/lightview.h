@@ -27,6 +27,9 @@
 #include <framework/graphics/declarations.h>
 #include <framework/graphics/framebuffer.h>
 
+#include <atomic>
+#include <unordered_map>
+
 class LightView final : public LuaObject
 {
 public:
@@ -38,6 +41,23 @@ public:
 
     void addLightSource(const Point& pos, const Light& light, float brightness = 1.f);
     void resetShade(const Point& pos);
+
+    // Obstacles stop the lights of their own floor, so every floor has its own set of them.
+    // They stop the given percent of light, one that stops all of it is treated as a wall.
+    void beginFloor();
+    void addObstacle(const Point& pos, uint8_t block);
+
+    // Grid cell the next lights shine from. Without it the cell is taken from the light position.
+    void setSourceCell(const Point& cell) { m_sourceCell = cell; m_hasSourceCell = true; }
+    void resetSourceCell() { m_hasSourceCell = false; }
+
+    // While the source walks its shadows blend from the cell it leaves, at the given offset, to its source cell.
+    void setSourceStep(const Point& previousCellOffset, const float progress) { m_stepOffset = previousCellOffset; m_stepProgress = progress; }
+    void resetSourceStep() { m_stepOffset = {}; m_stepProgress = 1.f; }
+    Point toCell(const Point& pos) const { return { pos.x / m_tileSize, pos.y / m_tileSize }; }
+
+    void setShadows(const bool v) { m_shadows = v; }
+    bool hasShadows() const { return m_shadows; }
 
     void setGlobalLight(const Light& light)
     {
@@ -52,6 +72,11 @@ public:
     void clear() {
         m_lightData.lights.clear();
         m_lightData.tiles.assign(m_mapSize.area(), {});
+        m_floorCount = 0;
+        m_wallsHash = 0;
+        m_hasSourceCell = false;
+        resetSourceStep();
+        m_drawShadows = m_shadows;
     }
 
 private:
@@ -59,8 +84,40 @@ private:
     {
         Point pos;
         float brightness{ 1.f };
+        Point cell;
+        size_t floor{ 0 };
+        Point previousCell;
+        float progress{ 1.f };
 
-        TileLight(const Point& pos, const uint8_t intensity, const uint8_t color, const float brightness) : Light(intensity, color), pos(pos), brightness(brightness) {}
+        TileLight(const Point& pos, const uint8_t intensity, const uint8_t color, const float brightness, const Point& cell, const size_t floor, const Point& previousCell, const float progress) :
+            Light(intensity, color), pos(pos), brightness(brightness), cell(cell), floor(floor), previousCell(previousCell), progress(progress) {}
+    };
+
+    // One byte per grid cell.
+    using CellMask = std::vector<uint8_t>;
+
+    struct LightMask
+    {
+        const CellMask* current{ nullptr };
+        const CellMask* previous{ nullptr };
+        float progress{ 1.f };
+
+        float getCoverage(const size_t index) const
+        {
+            if (!current)
+                return 1.f;
+
+            float coverage = (*current)[index];
+            if (previous)
+                coverage = (*previous)[index] * (1.f - progress) + coverage * progress;
+            return coverage / UINT8_MAX;
+        }
+    };
+
+    struct FloorWalls
+    {
+        CellMask cells;
+        bool empty{ true };
     };
 
     struct LightData
@@ -71,6 +128,29 @@ private:
 
     void updateCoords(const Rect& dest, const Rect& src);
     void updatePixels();
+
+    bool isWall(const CellMask& walls, int x, int y) const;
+    float getPassedLight(const CellMask& walls, const Point& from, const Point& to, const Point& offset) const;
+    uint8_t getCoverage(const CellMask& walls, const Point& from, const Point& to) const;
+    const CellMask* getLitCells(const TileLight& light, const Point& source);
+
+    std::atomic_bool m_shadows{ true };
+    bool m_drawShadows{ true };
+
+    Point m_sourceCell;
+    bool m_hasSourceCell{ false };
+    Point m_stepOffset;
+    float m_stepProgress{ 1.f };
+
+    std::vector<FloorWalls> m_floors;
+    size_t m_floorCount{ 0 };
+    size_t m_wallsHash{ 0 };
+
+    // Lit cells per light, kept until a wall in view changes.
+    std::unordered_map<uint64_t, CellMask> m_litCells;
+    size_t m_litCellsHash{ 0 };
+    Size m_litCellsSize;
+    std::vector<LightMask> m_lightMasks;
 
     bool m_isDark{ false };
 

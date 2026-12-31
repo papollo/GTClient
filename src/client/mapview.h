@@ -133,6 +133,8 @@ public:
     bool isDrawingHealthBars() const { return m_drawHealthBars; }
 
     void setDrawLights(bool enable);
+    void setDrawLightShadows(const bool enable) { m_lightView->setShadows(enable); }
+    bool isDrawingLightShadows() const { return m_lightView->hasShadows(); }
     bool isDrawingLights() const { return m_drawingLight && m_lightView->isDark(); }
 
     void setLimitVisibleDimension(const bool v) { m_limitVisibleDimension = v; }

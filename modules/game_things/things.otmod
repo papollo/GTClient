@@ -3,6 +3,6 @@ Module
   description: Contains things spr and dat
   reloadable: false
   sandboxed: true
-  scripts: [things]
+  scripts: [things, light_blockers]
   @onLoad: ThingsLoaderController:init()
   @onUnload: ThingsLoaderController:terminate()

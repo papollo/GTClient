@@ -154,11 +154,21 @@ void Tile::drawCreature(const Point& dest, const int flags, const bool forceDraw
             dest.y + ((creature->getPosition().y - m_position.y) * g_gameConfig.getSpriteSize() - creature->getDrawElevation()) * g_drawPool.getScaleFactor()
         );
 
-        if (flags == Otc::DrawLights)
+        if (flags == Otc::DrawLights) {
+            // the tile it is drawn from may be a wall corner it only passes by, its destination never is
+            if (lightView) {
+                lightView->setSourceCell(lightView->toCell({
+                    static_cast<int>(dest.x + (creature->getPosition().x - m_position.x) * g_gameConfig.getSpriteSize() * g_drawPool.getScaleFactor()),
+                    static_cast<int>(dest.y + (creature->getPosition().y - m_position.y) * g_gameConfig.getSpriteSize() * g_drawPool.getScaleFactor())
+                }));
+            }
             creature->drawLight(cDest, lightView);
-        else
+        } else
             creature->draw(cDest, flags & Otc::DrawThings);
     }
+
+    if (lightView && !m_walkingCreatures.empty())
+        lightView->setSourceCell(lightView->toCell(dest));
 
     // draw the local character if he is on a virtual tile, that is, his visual position is not the same as the server.
     if (!localPlayerDrawed && g_game.getLocalPlayer() && !g_game.getLocalPlayer()->isWalking() && g_game.getLocalPlayer()->getPosition() == m_position) {
@@ -204,6 +214,7 @@ void Tile::clean()
     m_tilesRedraw = nullptr;
 
     m_thingTypeFlag = 0;
+    m_lightBlock = 0;
 
 #ifdef FRAMEWORK_EDITOR
     m_flags = 0;
@@ -915,6 +926,8 @@ void Tile::setThingFlag(const ThingPtr& thing)
 
     if (thing->blockProjectile())
         m_thingTypeFlag |= BLOCK_PROJECTTILE;
+
+    m_lightBlock = std::max<uint8_t>(m_lightBlock, thing->getLightBlock());
 
     if (thing->isFullGround())
         m_thingTypeFlag |= FULL_GROUND;

@@ -411,6 +411,11 @@ public:
     bool isNotMoveable() { return (m_flags & ThingFlagAttrNotMoveable); }
     bool blockProjectile() { return (m_flags & ThingFlagAttrBlockProjectile); }
     bool isNotPathable() { return (m_flags & ThingFlagAttrNotPathable); }
+
+    // Percent of light this thing stops. Things that block projectiles stop all of it.
+    uint8_t getLightBlock() { return blockProjectile() ? 100 : m_lightBlock; }
+    void setLightBlock(const int percent) { m_lightBlock = static_cast<uint8_t>(std::clamp<int>(percent, 0, 100)); }
+
     bool isPickupable() { return (m_flags & ThingFlagAttrPickupable); }
     bool isHangable() { return (m_flags & ThingFlagAttrHangable); }
     bool isHookSouth() { return (m_flags & ThingFlagAttrHookSouth); }
@@ -531,6 +536,7 @@ private:
     Light m_light;
 
     float m_opacity{ 1.f };
+    uint8_t m_lightBlock{ 0 };
 
     std::string m_customImage;
 

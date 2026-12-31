@@ -209,8 +209,28 @@ void MapView::drawLights() {
             }
         }
 
-        for (const auto& tile : map.tiles)
-            tile->drawLight(transformPositionTo2D(tile->getPosition()), m_lightView);
+        m_lightView->beginFloor();
+
+        for (const auto& tile : map.tiles) {
+            const auto& dest = transformPositionTo2D(tile->getPosition());
+            auto sourceCell = m_lightView->toCell(dest);
+
+            if (tile->getLightBlock() > 0)
+                m_lightView->addObstacle(dest, tile->getLightBlock());
+
+            if (!tile->isLookPossible()) {
+                // a lamp hanging on a wall shines only to the side it hangs on
+                if (tile->mustHookSouth())
+                    ++sourceCell.y;
+                else if (tile->mustHookEast())
+                    ++sourceCell.x;
+            }
+
+            m_lightView->setSourceCell(sourceCell);
+            tile->drawLight(dest, m_lightView);
+        }
+
+        m_lightView->resetSourceCell();
 
         for (const auto& missile : g_map.getFloorMissiles(z))
             missile->draw(transformPositionTo2D(missile->getPosition()), false, m_lightView);

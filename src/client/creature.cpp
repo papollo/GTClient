@@ -110,11 +110,20 @@ void Creature::drawLight(const Point& dest, const LightViewPtr& lightView) {
         }
     }
 
+    // the walk offset points back to the tile the creature is leaving
+    if (!m_walkOffset.isNull()) {
+        const auto sign = [](const int v) { return v > 0 ? 1 : (v < 0 ? -1 : 0); };
+        const int remaining = std::max<int>(std::abs(m_walkOffset.x), std::abs(m_walkOffset.y));
+        const float progress = 1.f - remaining / static_cast<float>(g_gameConfig.getSpriteSize());
+        lightView->setSourceStep({ sign(m_walkOffset.x), sign(m_walkOffset.y) }, std::clamp<float>(progress, 0.f, 1.f));
+    }
+
     if (light.intensity > 0) {
         lightView->addLightSource(dest + (m_walkOffset + (Point(g_gameConfig.getSpriteSize() / 2))) * g_drawPool.getScaleFactor(), light);
     }
 
     drawAttachedLightEffect(dest + m_walkOffset * g_drawPool.getScaleFactor(), lightView);
+    lightView->resetSourceStep();
 }
 
 void Creature::draw(const Rect& destRect, const int size, const bool center)

@@ -100,6 +100,7 @@ public:
     int getClothSlot() { return getThingType()->getClothSlot(); }
 
     bool blockProjectile() const { return getThingType()->blockProjectile(); }
+    uint8_t getLightBlock() const { return getThingType()->getLightBlock(); }
 
     virtual bool isContainer() { return getThingType()->isContainer(); }
 

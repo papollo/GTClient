@@ -43,6 +43,25 @@ local function tryLoadDatWithFallbacks(datPath)
     return false
 end
 
+-- The ids in light_blockers.lua belong to the 1098 files.
+local function applyLightBlockers(version)
+    if version ~= 1098 then
+        return
+    end
+
+    for _, group in ipairs(lightBlockers) do
+        for _, range in ipairs(group.ranges) do
+            for id = range[1], range[2] do
+                local thingType = g_things.getThingType(id, ThingCategoryItem)
+                -- an invalid id returns a shared empty type, which must not be changed
+                if thingType and thingType:getId() == id and thingType.setLightBlock then
+                    thingType:setLightBlock(group.block)
+                end
+            end
+        end
+    end
+end
+
 local function load(version)
     local errorList = {}
 
@@ -84,6 +103,8 @@ local function load(version)
 
     loaded = #errorList == 0
     if loaded then
+        applyLightBlockers(version)
+
         -- loading client files was successful, try to load sounds now
         -- sound files are optional, this means that failing to load them
         -- will not block logging into game
