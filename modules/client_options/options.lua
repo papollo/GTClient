@@ -159,6 +159,10 @@ end
 local function setup()
     panels.gameMapPanel = modules.game_interface.getMapPanel()
 
+    -- lighting is part of the gameplay, so players cannot turn it off or brighten it
+    panels.gameMapPanel:setMinimumAmbientLight(0)
+    panels.gameMapPanel:setDrawLights(true)
+
     setupComboBox()
 
     -- load options

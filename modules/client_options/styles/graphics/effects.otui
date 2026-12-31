@@ -7,25 +7,10 @@ UIWidget
     anchors.right: parent.right
     anchors.top: parent.top
 
-    height: 78
-  
-    OptionCheckBox
-      id: enableLights
-      !text: tr('Enable lights')
-
-    OptionScaleScroll
-      id: ambientLight
-      anchors.top: prev.bottom
-      &minimumScrollValue: 0
-      &maximumScrollValue: 100
-      &scrollSize: 21
-      @onSetup: |
-        local value = modules.client_options.getOption('ambientLight')
-        self:setText(string.format('Ambient light: %s%%', value))
+    height: 40
 
     OptionScaleScroll
       id: shadowFloorIntensity
-      anchors.top: prev.bottom
       &minimumScrollValue: 0
       &maximumScrollValue: 100
       &scrollSize: 21

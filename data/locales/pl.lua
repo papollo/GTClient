@@ -574,6 +574,7 @@ locale = {
     ["Leave Party"] = "Opusc druzyne",
     ["Level"] = "Poziom",
     ["LearningPoints"] = "Punkty Nauki",
+    ["Game time"] = "Czas gry",
     ["Life Leech Amount"] = false,
     ["Life Leech Chance"] = false,
     ["Critical Damage:"] = "Obrażenia krytyczne:",

@@ -18,6 +18,9 @@ local STORY_GUILD_OPCODE = 222
 local relogWindowState = nil
 local trackedSkillGroups = {}
 local trackedSkillsSeparator
+-- One in-game minute lasts 2.5 real seconds (a full day takes one hour).
+local GAME_MINUTE_MS = 2500
+local gameTimeEvent
 local resistValues = {
     fire = 0,
     ice = 0,
@@ -102,6 +105,31 @@ local function refreshTrackedSkills()
     end
 end
 
+local function stopGameTime()
+    if gameTimeEvent then
+        gameTimeEvent:cancel()
+        gameTimeEvent = nil
+    end
+end
+
+-- The server sends the time once per connection; count from there locally.
+function onChangeWorldTime(hour, minute)
+    stopGameTime()
+    local startMinutes = hour * 60 + minute
+    local startMillis = g_clock.millis()
+
+    local function updateGameTime()
+        local elapsed = math.floor((g_clock.millis() - startMillis) / GAME_MINUTE_MS)
+        local minutes = (startMinutes + elapsed) % (24 * 60)
+        SkillData.set('gameTime', {
+            text = string.format('%02d:%02d', math.floor(minutes / 60), minutes % 60)
+        })
+    end
+
+    updateGameTime()
+    gameTimeEvent = cycleEvent(updateGameTime, 500)
+end
+
 function init()
     connect(LocalPlayer, {
         onExperienceChange = onExperienceChange,
@@ -144,7 +172,8 @@ function init()
     })
     connect(g_game, {
         onGameStart = online,
-        onGameEnd = offline
+        onGameEnd = offline,
+        onChangeWorldTime = onChangeWorldTime
     })
 
     skillsButton = modules.game_mainpanel.addToggleButton('skillsButton', tr('Skills') .. ' (Alt+S)',
@@ -216,9 +245,11 @@ function terminate()
         onBowBonusSkillChange = onBowBonusSkillChange,
         onCrossbowBonusSkillChange = onCrossbowBonusSkillChange
     })
+    stopGameTime()
     disconnect(g_game, {
         onGameStart = online,
-        onGameEnd = offline
+        onGameEnd = offline,
+        onChangeWorldTime = onChangeWorldTime
     })
 
     Keybind.delete("Windows", "Show/hide skills windows")
@@ -621,6 +652,7 @@ function updateHeight()
 end
 
 function offline()
+    stopGameTime()
     local parent = skillsWindow:getParent()
     if parent then
         relogWindowState = {

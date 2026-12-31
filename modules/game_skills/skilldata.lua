@@ -41,7 +41,7 @@ SkillData.groups = {
     { title = 'Character', column = 'left', trackable = false, rows = {
         {'characterName', 'Name'}, {'guild', 'Guild'}, {'level', 'Level'},
         {'experience', 'Experience'}, {'nextLevelExperience', 'Experience to next level'},
-        {'learningPoints', 'LearningPoints'}
+        {'learningPoints', 'LearningPoints'}, {'gameTime', 'Game time'}
     }},
     { title = 'AttributesLabel', column = 'left', rows = {
         {'skillId8', 'Strength'}, {'skillId9', 'Agility'},

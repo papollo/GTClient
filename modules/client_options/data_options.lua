@@ -87,13 +87,6 @@ return {
             panels.soundPanel:recursiveGetChildById('musicSoundVolume'):setText(tr('Music volume: %d', value))
         end
     },
-    enableLights                      = {
-        value = true,
-        action = function(value, options, controller, panels, extraWidgets)
-            panels.gameMapPanel:setDrawLights(value and options.ambientLight.value < 100)
-            panels.graphicsEffectsPanel:recursiveGetChildById('ambientLight'):setEnabled(value)
-        end
-    },
     limitVisibleDimension             = {
         value = false,
         action = function(value, options, controller, panels, extraWidgets)
@@ -104,15 +97,6 @@ return {
         value = false,
         action = function(value, options, controller, panels, extraWidgets)
             g_map.setFloatingEffect(value)
-        end
-    },
-    ambientLight                      = {
-        value = 0,
-        action = function(value, options, controller, panels, extraWidgets)
-            panels.graphicsEffectsPanel:recursiveGetChildById('ambientLight'):setText(string.format(
-                'Ambient light: %s%%', value))
-            panels.gameMapPanel:setMinimumAmbientLight(value / 100)
-            panels.gameMapPanel:setDrawLights(options.enableLights.value)
         end
     },
     displayNames                      = {

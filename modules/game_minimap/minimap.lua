@@ -67,8 +67,9 @@ tfs lua (new) : function Player.sendWorldTime(self, time)
 Canary: void ProtocolGame::sendTibiaTime(int32_t time)
  ]]
 
+    hour = hour % 24
     currentDayTime = {
-        h = hour % 24,
+        h = hour,
         m = minute
     }
 
