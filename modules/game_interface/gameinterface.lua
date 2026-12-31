@@ -152,18 +152,6 @@ function bindKeys()
         gameMapPanel:zoomOut()
     end, gameRootPanel)
 
-    -- temporary: compares lights with and without wall shadows
-    g_keyboard.bindKeyDown('Ctrl+Shift+O', function()
-        if not gameMapPanel.setDrawLightShadows then
-            modules.game_textmessage.displayGameMessage('Light shadows: not supported by this client build')
-            return
-        end
-
-        local enabled = not gameMapPanel:isDrawingLightShadows()
-        gameMapPanel:setDrawLightShadows(enabled)
-        modules.game_textmessage.displayGameMessage('Light shadows: ' .. (enabled and 'on' or 'off'))
-    end, gameRootPanel)
-
     Keybind.new("Movement", "Stop All Actions", "Escape", "", true)
     Keybind.bind("Movement", "Stop All Actions", {
         {

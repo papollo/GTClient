@@ -83,10 +83,8 @@ void LightView::addLightSource(const Point& pos, const Light& light, const float
     size_t hash = pos.hash();
     stdext::hash_combine(hash, light.intensity);
     stdext::hash_combine(hash, light.color);
-    if (m_drawShadows) {
-        stdext::hash_combine(hash, cell.hash());
-        stdext::hash_combine(hash, m_floorCount);
-    }
+    stdext::hash_combine(hash, cell.hash());
+    stdext::hash_combine(hash, m_floorCount);
 
     if (g_drawPool.getOpacity() < 1.f)
         stdext::hash_combine(hash, g_drawPool.getOpacity());
@@ -116,7 +114,7 @@ void LightView::beginFloor()
 
 void LightView::addObstacle(const Point& pos, const uint8_t block)
 {
-    if (!m_drawShadows || m_floorCount == 0 || pos.x < 0 || pos.y < 0)
+    if (m_floorCount == 0 || pos.x < 0 || pos.y < 0)
         return;
 
     const auto& cell = toCell(pos);
@@ -233,7 +231,7 @@ uint8_t LightView::getCoverage(const CellMask& walls, const Point& from, const P
 // Returns how much of each cell the light reaches, or nullptr when nothing stops it.
 const LightView::CellMask* LightView::getLitCells(const TileLight& light, const Point& source)
 {
-    if (!m_drawShadows || light.intensity > MAX_SHADOWED_INTENSITY || light.floor == 0 || light.floor > m_floorCount)
+    if (light.intensity > MAX_SHADOWED_INTENSITY || light.floor == 0 || light.floor > m_floorCount)
         return nullptr;
 
     const auto& floor = m_floors[light.floor - 1];
@@ -301,7 +299,7 @@ void LightView::draw(const Rect& dest, const Rect& src)
     m_pool->getHashController().put(m_globalLightColor.hash());
 
     // walls only matter while there is a light to stop
-    if (m_drawShadows && !m_lightData.lights.empty())
+    if (!m_lightData.lights.empty())
         m_pool->getHashController().put(m_wallsHash);
 
     if (m_pool->getHashController().wasModified()) {

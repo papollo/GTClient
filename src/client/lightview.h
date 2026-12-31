@@ -27,7 +27,6 @@
 #include <framework/graphics/declarations.h>
 #include <framework/graphics/framebuffer.h>
 
-#include <atomic>
 #include <unordered_map>
 
 class LightView final : public LuaObject
@@ -56,9 +55,6 @@ public:
     void resetSourceStep() { m_stepOffset = {}; m_stepProgress = 1.f; }
     Point toCell(const Point& pos) const { return { pos.x / m_tileSize, pos.y / m_tileSize }; }
 
-    void setShadows(const bool v) { m_shadows = v; }
-    bool hasShadows() const { return m_shadows; }
-
     void setGlobalLight(const Light& light)
     {
         std::scoped_lock l(m_pool->getMutex());
@@ -76,7 +72,6 @@ public:
         m_wallsHash = 0;
         m_hasSourceCell = false;
         resetSourceStep();
-        m_drawShadows = m_shadows;
     }
 
 private:
@@ -133,9 +128,6 @@ private:
     float getPassedLight(const CellMask& walls, const Point& from, const Point& to, const Point& offset) const;
     uint8_t getCoverage(const CellMask& walls, const Point& from, const Point& to) const;
     const CellMask* getLitCells(const TileLight& light, const Point& source);
-
-    std::atomic_bool m_shadows{ true };
-    bool m_drawShadows{ true };
 
     Point m_sourceCell;
     bool m_hasSourceCell{ false };

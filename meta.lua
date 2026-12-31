@@ -2975,12 +2975,6 @@ function UIMap:setDrawHealthBars(enable) end
 function UIMap:setDrawLights(enable) end
 
 ---@param enable boolean
-function UIMap:setDrawLightShadows(enable) end
-
----@return boolean
-function UIMap:isDrawingLightShadows() end
-
----@param enable boolean
 function UIMap:setLimitVisibleDimension(enable) end
 
 ---@param enable boolean
