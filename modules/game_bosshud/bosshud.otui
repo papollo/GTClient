@@ -1,0 +1,108 @@
+BossHudElement < Panel
+  size: 38 36
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: icon
+    size: 18 18
+    image-size: 18 18
+    image-smooth: false
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    phantom: true
+    focusable: false
+
+  UILabel
+    id: value
+    anchors.top: icon.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    height: 16
+    font: verdana-11px-rounded
+    text-align: center
+    phantom: true
+    focusable: false
+
+Panel
+  id: bossHud
+  height: 88
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  margin-left: 160
+  margin-right: 160
+  margin-top: 4
+  visible: false
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: healthFrame
+    height: 48
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    phantom: true
+    focusable: false
+
+    Panel
+      id: healthTrack
+      anchors.fill: parent
+      margin: 12 38 12 38
+      background-color: #14181f
+      phantom: true
+      focusable: false
+
+    UIProgressBar
+      id: healthBar
+      anchors.fill: healthTrack
+      background-color: #a01818
+      font: verdana-11px-rounded
+      color: #f0f0f0
+      text-align: center
+      phantom: true
+
+    UIWidget
+      id: silverFrame
+      anchors.fill: parent
+      image-source: images/frame
+      image-border-left: 56
+      image-border-right: 56
+      image-smooth: false
+      phantom: true
+      focusable: false
+
+    UIWidget
+      id: silverCrest
+      size: 84 16
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 1
+      image-source: images/crest
+      image-smooth: false
+      phantom: true
+      focusable: false
+
+  Panel
+    id: resistances
+    anchors.top: healthFrame.bottom
+    anchors.left: parent.left
+    margin-left: 32
+    anchors.right: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-top: 2
+    phantom: true
+    focusable: false
+
+  Panel
+    id: vulnerabilities
+    anchors.top: healthFrame.bottom
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    margin-right: 32
+    anchors.bottom: parent.bottom
+    margin-top: 2
+    phantom: true
+    focusable: false

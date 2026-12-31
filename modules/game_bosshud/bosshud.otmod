@@ -1,0 +1,10 @@
+Module
+  name: game_bosshud
+  description: Displays the health bar and element modifiers of the visible boss
+  author: Gothic Tales
+  sandboxed: true
+  scripts: [ bosshud ]
+  dependencies:
+    - game_interface
+  @onLoad: init()
+  @onUnload: terminate()
