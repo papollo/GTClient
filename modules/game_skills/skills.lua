@@ -16,6 +16,8 @@ local crossbowBonusSkill = 0
 local RESIST_OPCODE = 201
 local STORY_GUILD_OPCODE = 222
 local relogWindowState = nil
+local trackedSkillGroups = {}
+local trackedSkillsSeparator
 local resistValues = {
     fire = 0,
     ice = 0,
@@ -23,6 +25,82 @@ local resistValues = {
     poison = 0,
     armor = 0
 }
+
+local function createTrackedSkillGroups()
+    local contents = skillsWindow:getChildById('contentsPanel')
+    trackedSkillsSeparator = g_ui.createWidget('TrackedSkillsSeparator', contents)
+    for _, group in ipairs(SkillData.groups) do
+        if group.trackable ~= false then
+            local header = g_ui.createWidget('TrackedSkillHeader', contents)
+            header:setText(tr(group.title):gsub(':%s*$', '') .. ':')
+            local buttons = {}
+            for _, definition in ipairs(group.rows) do
+                local id, label, icon = unpack(definition)
+                local button = g_ui.createWidget('TrackedSkillButton', contents)
+                button:setId('tracked_' .. id)
+                button.skillId = id
+                button.labelKey = label
+                if icon then
+                    local image = g_ui.createWidget('ImageSkill', button)
+                    image:setImageSource('/images/icons/icon_' .. icon)
+                    button:getChildById('name'):setMarginLeft(12)
+                end
+                table.insert(buttons, button)
+            end
+            table.insert(trackedSkillGroups, { header = header, buttons = buttons })
+        end
+    end
+end
+
+local function refreshTrackedSkill(button)
+    local id = button.skillId
+    local state = SkillData.values[id]
+    local visible = state ~= nil and state.visible and SkillData.isTracked(id)
+    local visibilityChanged = button:isExplicitlyVisible() ~= visible
+    button:setVisible(visible)
+    if not visible then
+        return false, visibilityChanged
+    end
+
+    local label = tr(state.label or button.labelKey)
+    local value, color = SkillData.formatValue(state)
+    button:getChildById('name'):setText(label)
+    button:getChildById('value'):setText(value)
+    button:getChildById('value'):setColor(color)
+    button:setTooltip(SkillData.formatTooltip(state, label, value))
+
+    local hasProgress = state.hasProgress and state.percent ~= nil
+    local progressChanged = button.hasProgress ~= hasProgress
+    button.hasProgress = hasProgress
+    if hasProgress then
+        local percent = button:getChildById('percent')
+        percent:setPercent(state.percent)
+        percent:setBackgroundColor(state.progressColor)
+    end
+    return true, visibilityChanged or progressChanged
+end
+
+local function refreshTrackedSkills()
+    local anyVisible = false
+    local heightChanged = false
+    for _, group in ipairs(trackedSkillGroups) do
+        local groupVisible = false
+        for _, button in ipairs(group.buttons) do
+            local visible, changed = refreshTrackedSkill(button)
+            groupVisible = groupVisible or visible
+            heightChanged = heightChanged or changed
+        end
+        group.header:setVisible(groupVisible)
+        if groupVisible then
+            group.header:setMarginTop(anyVisible and 8 or 0)
+            anyVisible = true
+        end
+    end
+    trackedSkillsSeparator:setVisible(anyVisible)
+    if heightChanged then
+        updateHeight()
+    end
+end
 
 function init()
     connect(LocalPlayer, {
@@ -73,6 +151,8 @@ function init()
                                                                    '/images/options/button_skills', toggle, false, 1)
     skillsButton:setOn(true)
     skillsWindow = g_ui.loadUI('skills')
+    createTrackedSkillGroups()
+    connect(SkillData, { onChange = refreshTrackedSkills })
     ProtocolGame.registerExtendedJSONOpcode(RESIST_OPCODE, onResistsOpcode)
     ProtocolGame.registerExtendedJSONOpcode(STORY_GUILD_OPCODE, onStoryGuildOpcode)
 
@@ -142,11 +222,14 @@ function terminate()
     })
 
     Keybind.delete("Windows", "Show/hide skills windows")
+    disconnect(SkillData, { onChange = refreshTrackedSkills })
     skillsWindow:destroy()
     skillsButton:destroy()
 
     skillsWindow = nil
     skillsButton = nil
+    trackedSkillGroups = {}
+    trackedSkillsSeparator = nil
 
     pcall(ProtocolGame.unregisterExtendedJSONOpcode, RESIST_OPCODE)
     pcall(ProtocolGame.unregisterExtendedJSONOpcode, STORY_GUILD_OPCODE)
@@ -443,6 +526,7 @@ function refresh()
         return
     end
 
+    SkillData.loadTracking(g_game.getCharacterName())
     SkillData.set('characterName', { text = player:getName() })
     SkillData.ensureStoryGuild()
 
@@ -518,26 +602,22 @@ function updateHeight()
             skillSettings[char] = {}
         end
 
-        local skillsButtons = skillsWindow:recursiveGetChildById('experience'):getParent():getChildren()
+        local contentsPanel = skillsWindow:getChildById('contentsPanel')
 
-        for _, skillButton in pairs(skillsButtons) do
-            local percentBar = skillButton:getChildById('percent')
-
-            if skillButton:isVisible() then
-                if percentBar then
-                    showPercentBar(skillButton, skillSettings[char][skillButton:getId()] ~= 1)
+        for _, widget in ipairs(contentsPanel:getChildren()) do
+            if widget:isExplicitlyVisible() then
+                if widget.skillId then
+                    showPercentBar(widget, widget.hasProgress and skillSettings[char][widget.skillId] ~= 1)
                 end
-                maximumHeight = maximumHeight + skillButton:getMarginTop() + skillButton:getHeight() +
-                                    skillButton:getMarginBottom()
+                maximumHeight = maximumHeight + widget:getMarginTop() + widget:getHeight() + widget:getMarginBottom()
             end
         end
     else
         maximumHeight = 390
     end
 
-    local contentsPanel = skillsWindow:getChildById('contentsPanel')
     skillsWindow:setContentMinimumHeight(44)
-    skillsWindow:setContentMaximumHeight(maximumHeight)
+    skillsWindow:setContentMaximumHeight(math.max(44, maximumHeight))
 end
 
 function offline()
@@ -623,35 +703,18 @@ function onMiniWindowClose()
 end
 
 function onSkillButtonClick(button)
-    local percentBar = button:getChildById('percent')
-    local skillIcon = button:getChildById('icon')
-    if percentBar and skillIcon then
-        showPercentBar(button, not percentBar:isVisible())
-        skillIcon:setVisible(true)
-
-        local char = g_game.getCharacterName()
-        if percentBar:isVisible() then
-            skillsWindow:modifyMaximumHeight(6)
-            skillSettings[char][button:getId()] = 0
-        else
-            skillsWindow:modifyMaximumHeight(-6)
-            skillSettings[char][button:getId()] = 1
-        end
-    end     
+    if not button.hasProgress then
+        return
+    end
+    local show = not button:getChildById('percent'):isExplicitlyVisible()
+    showPercentBar(button, show)
+    skillSettings[g_game.getCharacterName()][button.skillId] = show and 0 or 1
+    skillsWindow:modifyMaximumHeight(show and 6 or -6)
 end
 
 function showPercentBar(button, show)
-    local percentBar = button:getChildById('percent')
-    local skillIcon = button:getChildById('icon')
-    if percentBar and skillIcon then
-        percentBar:setVisible(show)
-        skillIcon:setVisible(true)
-        if show then
-            button:setHeight(21)
-        else
-            button:setHeight(21 - 6)
-        end
-    end
+    button:getChildById('percent'):setVisible(show == true)
+    button:setHeight(show and 21 or 15)
 end
 
 function onExperienceChange(localPlayer, value)

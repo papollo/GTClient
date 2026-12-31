@@ -64,6 +64,19 @@ JournalStat < UIWidget
     visible: false
     phantom: true
 
+JournalTrackedStat < JournalStat
+  focusable: false
+  border-width-left: 0
+  border-color-left: #00000000
+
+  $hover:
+    background-color: #3a2a1e
+
+  $on:
+    background-color: #453322
+    border-width-left: 2
+    border-color-left: #aa8453
+
 AchievementRow < GothicInsetPanel
   height: 144
   UIWidget

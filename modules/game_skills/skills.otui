@@ -1,12 +1,7 @@
-SkillFirstWidget < UIWidget
-
 SkillButton < UIButton
   height: 21
   margin-bottom: 2
   &onClick: onSkillButtonClick
-
-SmallSkillButton < SkillButton
-  height: 14
 
 SkillNameLabel < GameLabel
   font: verdana-11px-monochrome
@@ -27,10 +22,11 @@ ImageSkill < UIWidget
   id: icon
   size: 9 9
   width: 9
+  image-size: 9 9
   margin-top: 3
   anchors.left: parent.left
   anchors.top: parent.top
-  phantom: false
+  phantom: true
 
 RedPercentPanel < ProgressBar
   id: percent
@@ -50,7 +46,39 @@ SkillPercentPanel < ProgressBar
   anchors.left: parent.left
   anchors.right: parent.right
   anchors.top: parent.top
-  phantom: false
+  phantom: true
+
+TrackedSkillsSeparator < HorizontalSeparator
+  image-color: #d3a578
+  margin-top: 5
+  margin-bottom: 5
+  visible: false
+
+TrackedSkillHeader < GameLabel
+  height: 17
+  margin-bottom: 3
+  color: #e8c98d
+  text-align: left
+  visible: false
+
+TrackedSkillButton < SkillButton
+  height: 15
+  visible: false
+  SkillNameLabel
+    id: name
+    anchors.right: value.left
+    margin-right: 4
+    text-align: topleft
+  GameLabel
+    id: value
+    font: verdana-11px-monochrome
+    text-align: topright
+    text-horizontal-auto-resize: true
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+  SkillPercentPanel
+    visible: false
 
 MiniWindow
   id: skillWindow
@@ -107,232 +135,3 @@ MiniWindow
         !text: tr('Offline Training')
       SkillValueLabel
       RedPercentPanel
-
-    HorizontalSeparator
-      image-color: #d3a578
-      margin-top: 5
-      margin-bottom: 5
-
-    Label
-      !text: tr('FightingLabel')
-      font: verdana-11px-antialised
-      margin-top: 3
-      margin-bottom: 3
-      color: #FFFFFF
-      text-align: center
-
-    SkillButton
-      id: skillId0
-      height: 15
-      visible: false
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Fist Fighting')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_fist
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId2
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('One handed')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_sword
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId1
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Two handed')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_club
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId3
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Bow Fighting')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_bow
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId4
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Crossbow Fighting')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_crossbow
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId5
-      height: 15
-      visible: false
-      SkillNameLabel
-        !text: tr('Shielding')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_shielding
-        image-size: 9 9
-      SkillPercentPanel
-    
-    HorizontalSeparator
-      image-color: #d3a578
-      margin-top: 5
-      margin-bottom: 5
-
-    Label
-      !text: tr('SkillExperience')
-      font: verdana-11px-antialised
-      margin-top: 3
-      margin-bottom: 3
-      color: #FFFFFF
-      text-align: center
-
-    SkillButton
-      id: skillId6
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Fishing')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_fishing
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId7
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Mining')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_mining
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId10
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Cooking')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_cooking
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId11
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Alchemy')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_alchemy
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId12
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Smithing')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_smith
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId13
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Hunting')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_bow
-        image-size: 9 9
-      SkillPercentPanel
-
-    SkillButton
-      id: skillId14
-      height: 15
-      SkillNameLabel
-        margin-left: 12
-        !text: tr('Bowmastery')
-      SkillValueLabel
-      ImageSkill
-        image-source: /images/icons/icon_bow
-        image-size: 9 9
-      SkillPercentPanel
-
-    SmallSkillButton
-      id: skillId17
-      visible: false
-      SkillNameLabel
-        !text: tr('Life Leech Chance')
-      SkillValueLabel
-
-    SmallSkillButton
-      id: skillId18
-      visible: false
-      SkillNameLabel
-        !text: tr('Life Leech Amount')
-      SkillValueLabel
-
-    SmallSkillButton
-      id: skillId19
-      visible: false
-      SkillNameLabel
-        !text: tr('Mana Leech Chance')
-      SkillValueLabel
-
-    SmallSkillButton
-      id: skillId20
-      visible: false
-      SkillNameLabel
-        !text: tr('Mana Leech Amount')
-      SkillValueLabel
-
-    SmallSkillButton
-      id: skillId21
-      SkillNameLabel
-        !text: tr('Fatal')
-      SkillValueLabel
-
-    SmallSkillButton
-      id: skillId23
-      SkillNameLabel
-        !text: tr('Momentum')
-      SkillValueLabel
-
-    SmallSkillButton
-      id: skillId24
-      SkillNameLabel
-        !text: tr('Transcendence')
-      SkillValueLabel

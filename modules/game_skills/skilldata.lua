@@ -1,6 +1,9 @@
 -- Shared presentation data. Neither consumer reads values from the other view.
 SkillData = { values = {} }
 local changeEvent
+local TRACKED_SETTINGS_KEY = 'skills-tracked'
+local trackedCharacter
+local trackedRows = {}
 
 SkillData.specializationRanks = {
     [0] = 'None',
@@ -35,7 +38,7 @@ SkillData.storyGuilds = {
 }
 
 SkillData.groups = {
-    { title = 'Character', column = 'left', rows = {
+    { title = 'Character', column = 'left', trackable = false, rows = {
         {'characterName', 'Name'}, {'guild', 'Guild'}, {'level', 'Level'},
         {'experience', 'Experience'}, {'nextLevelExperience', 'Experience to next level'},
         {'learningPoints', 'LearningPoints'}
@@ -49,8 +52,9 @@ SkillData.groups = {
         {'resistPoison', 'Poison:'}, {'resistPhysical', 'Damage:'}, {'skillId22', 'Dodge Chance:'}
     }},
     { title = 'FightingLabel', column = 'right', rows = {
-        {'skillId0', 'Fist Fighting'}, {'skillId2', 'One handed'}, {'skillId1', 'Two handed'},
-        {'skillId3', 'Bow Fighting'}, {'skillId4', 'Crossbow Fighting'}, {'skillId5', 'Shielding'}
+        {'skillId0', 'Fist Fighting', 'fist'}, {'skillId2', 'One handed', 'sword'},
+        {'skillId1', 'Two handed', 'club'}, {'skillId3', 'Bow Fighting', 'bow'},
+        {'skillId4', 'Crossbow Fighting', 'crossbow'}, {'skillId5', 'Shielding', 'shielding'}
     }},
     { title = 'Additional combat statistics', column = 'right', rows = {
         {'skillId15', 'Critical hit chance'}, {'skillId16', 'Critical hit damage'},
@@ -69,9 +73,9 @@ SkillData.groups = {
         {'acrobaticSkill', 'AcrobaticSkill'}, {'alchemySkill', 'AlchemySkill'}
     }},
     { title = 'SkillExperience', column = 'right', rows = {
-        {'skillId6', 'Fishing'}, {'skillId7', 'Mining'}, {'skillId10', 'Cooking'},
-        {'skillId11', 'Alchemy'}, {'skillId12', 'Smithing'}, {'skillId13', 'Hunting'},
-        {'skillId14', 'Bowmastery'}
+        {'skillId6', 'Fishing', 'fishing'}, {'skillId7', 'Mining', 'mining'}, {'skillId10', 'Cooking', 'cooking'},
+        {'skillId11', 'Alchemy', 'alchemy'}, {'skillId12', 'Smithing', 'smith'}, {'skillId13', 'Hunting', 'bow'},
+        {'skillId14', 'Bowmastery', 'bow'}
     }}
 }
 
@@ -88,6 +92,65 @@ for id = Skill.Fist, Skill.Bowmastery do
     end
 end
 
+local function notifyChange()
+    if not changeEvent then
+        -- Coalesce the value, colour and progress changes of a single packet.
+        changeEvent = addEvent(function()
+            changeEvent = nil
+            signalcall(SkillData.onChange)
+        end)
+    end
+end
+
+function SkillData.loadTracking(characterName)
+    local settings = g_settings.getNode(TRACKED_SETTINGS_KEY) or {}
+    trackedCharacter = characterName
+    trackedRows = settings[characterName] or {}
+    notifyChange()
+end
+
+function SkillData.isTracked(id)
+    return trackedRows[id] == true
+end
+
+function SkillData.toggleTracking(id)
+    local state = SkillData.values[id]
+    if not trackedCharacter or not g_game.isOnline() or not state or not state.visible then
+        return
+    end
+    local settings = g_settings.getNode(TRACKED_SETTINGS_KEY) or {}
+    trackedRows[id] = not trackedRows[id] or nil
+    settings[trackedCharacter] = trackedRows
+    g_settings.setNode(TRACKED_SETTINGS_KEY, settings)
+    notifyChange()
+end
+
+function SkillData.formatValue(state)
+    local value = state.text
+    local color = state.color
+    if state.specializationRank ~= nil then
+        local rank = SkillData.specializationRanks[state.specializationRank]
+        value = rank and tr(rank) or tostring(state.specializationRank)
+        color = SkillData.specializationRankColors[state.specializationRank] or color
+    end
+    if state.maximum then
+        value = value .. ' / ' .. state.maximum
+    end
+    return value, color
+end
+
+function SkillData.formatTooltip(state, label, value)
+    local tooltipLabel = label:gsub(':%s*$', '')
+    local tooltip = tooltipLabel .. ': ' .. value
+    for _, key in ipairs({'tooltip', 'valueTooltip', 'progressTooltip'}) do
+        local detail = state[key]
+        if detail and detail ~= '' and detail ~= tooltipLabel then
+            tooltip = tooltip .. '\n' .. detail
+        end
+    end
+    return tooltip
+end
+
 function SkillData.set(id, changes)
     local state = SkillData.values[id] or {
         text = '', color = '#bbbbbb', visible = not hiddenByDefault[id],
@@ -102,12 +165,8 @@ function SkillData.set(id, changes)
         end
     end
     SkillData.values[id] = state
-    if changed and not changeEvent then
-        -- Coalesce the value, colour and progress changes of a single packet.
-        changeEvent = addEvent(function()
-            changeEvent = nil
-            signalcall(SkillData.onChange)
-        end)
+    if changed then
+        notifyChange()
     end
     return state
 end
@@ -149,5 +208,7 @@ function SkillData.reset()
         changeEvent = nil
     end
     SkillData.values = {}
+    trackedCharacter = nil
+    trackedRows = {}
     signalcall(SkillData.onChange)
 end

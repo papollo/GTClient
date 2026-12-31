@@ -818,24 +818,16 @@ function questLogController:refreshCharacter()
     if not self.ui or activeTab ~= 'character' or not self.ui:isVisible() then
         return
     end
-    local snapshot = modules.game_skills.SkillData.getSnapshot()
+    local skillData = modules.game_skills.SkillData
+    local snapshot = skillData.getSnapshot()
     for id, row in pairs(characterRows) do
         local state = snapshot[id]
         local visible = state ~= nil and state.visible
         row:setVisible(visible == true)
         if visible then
             local label = tr(state.label or row.labelKey)
-            local value = state.text
-            local valueColor = state.color
-            if state.specializationRank ~= nil then
-                local rank = modules.game_skills.SkillData.specializationRanks[state.specializationRank]
-                value = rank and tr(rank) or tostring(state.specializationRank)
-                valueColor = modules.game_skills.SkillData.specializationRankColors[state.specializationRank]
-                    or state.color
-            end
-            if state.maximum then
-                value = value .. ' / ' .. state.maximum
-            end
+            local value, valueColor = skillData.formatValue(state)
+            row:setOn(skillData.isTracked(id))
             row:getChildById('name'):setText(label)
             row:getChildById('value'):setText(value)
             row:getChildById('value'):setColor(valueColor == '#bbbbbb' and '#f5e7cc' or valueColor)
@@ -847,15 +839,7 @@ function questLogController:refreshCharacter()
                 progress:setPercent(state.percent)
                 progress:setBackgroundColor(state.progressColor or '#008b00')
             end
-            local tooltipLabel = label:gsub(':%s*$', '')
-            local tooltip = tooltipLabel .. ': ' .. value
-            for _, key in ipairs({'tooltip', 'valueTooltip', 'progressTooltip'}) do
-                local detail = state[key]
-                if detail and detail ~= '' and detail ~= tooltipLabel then
-                    tooltip = tooltip .. '\n' .. detail
-                end
-            end
-            row:setTooltip(tooltip)
+            row:setTooltip(skillData.formatTooltip(state, label, value))
         end
     end
     for _, section in ipairs(characterSections) do
@@ -1377,10 +1361,14 @@ function questLogController:onInit()
         local section = g_ui.createWidget('JournalSection', column)
         section:getChildById('title'):setText(tr(group.title))
         table.insert(characterSections, { widget = section, rows = group.rows })
+        local trackable = group.trackable ~= false
         for _, definition in ipairs(group.rows) do
-            local row = g_ui.createWidget('JournalStat', section)
+            local row = g_ui.createWidget(trackable and 'JournalTrackedStat' or 'JournalStat', section)
             row:setId(definition[1])
             row.labelKey = definition[2]
+            if trackable then
+                row.onClick = function(widget) skillData.toggleTracking(widget:getId()) end
+            end
             characterRows[definition[1]] = row
         end
     end
