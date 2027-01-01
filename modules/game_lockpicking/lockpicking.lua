@@ -1,4 +1,5 @@
--- Lockpicking minigame. The protocol is described in the server file
+-- Lock minigame: picking (W, S, A and D in the keyhole) and forcing (F when the shrinking ring is inside the ball on
+-- the padlock). The protocol is described in the server file
 -- data/lib/gothicTales/lockpicking_service.lua (extended opcode 227, domain: lockpicking).
 local LOCKPICKING_OPCODE = 227
 local PROTOCOL_VERSION = 1
@@ -10,14 +11,20 @@ local KEY_RELEASE_INTERVAL = 50
 local TRACK_RADIUS = 150 -- way of a key from the edge of the track to the middle of the keyhole
 local FADE_WIDTH = 30 -- keys fade in and out at the edges of the track
 local MAX_KEYS = 20
+local RING_RADIUS = 80 -- of the first, biggest ring; the zone of the ball is a percent of it
+local RING_PAD = 2 -- empty margin in images/ring_<radius>.png
+local RING_IMAGES = { 9, 13, 18, 25, 34, 45, 60, 80 } -- drawn by Sprites/script/make_lockpicking_ui.py
 local HIT_COLOR = '#ffd21f'
 local MISS_COLOR = '#e8291c'
 
-local KEYS = {
+local PICK_KEYS = {
     [KeyW] = 'W',
     [KeyS] = 'S',
     [KeyA] = 'A',
     [KeyD] = 'D'
+}
+local FORCE_KEYS = {
+    [KeyF] = 'F'
 }
 
 local bar = nil
@@ -26,7 +33,7 @@ local frameEvent = nil
 local closeEvent = nil
 local flashEvent = nil
 local unlockEvent = nil
-local inputLocked = false
+local lockedKeys = nil -- keys taken by the minigame
 
 local function cancelEvent(event)
     if event then
@@ -41,27 +48,27 @@ local function setChatEditable(editable)
     end
 end
 
-local function lockInput()
+local function lockInput(keys)
     cancelEvent(unlockEvent)
     unlockEvent = nil
-    inputLocked = true
+    lockedKeys = keys
     setChatEditable(false)
 end
 
--- A held key repeats, so the chat and walking get W, S, A and D back only after they are released.
+-- A held key repeats, so the chat, walking and the hotkeys get the keys back only after they are released.
 local function unlockInput()
     cancelEvent(unlockEvent)
     unlockEvent = nil
-    if not inputLocked then
+    if not lockedKeys then
         return
     end
-    for keyCode in pairs(KEYS) do
+    for keyCode in pairs(lockedKeys) do
         if g_keyboard.isKeyPressed(keyCode) then
             unlockEvent = scheduleEvent(unlockInput, KEY_RELEASE_INTERVAL)
             return
         end
     end
-    inputLocked = false
+    lockedKeys = nil
     setChatEditable(true)
 end
 
@@ -90,17 +97,25 @@ local function hideFlash()
     flashEvent = nil
     if bar and not bar:isDestroyed() then
         bar:getChildById('flash'):hide()
-        bar:getChildById('keyholeFlash'):hide()
+        local ball = bar:getChildById('ball')
+        if ball then
+            ball:setImageColor('#ffffff')
+        else
+            bar:getChildById('keyholeFlash'):hide()
+        end
     end
 end
 
 local function showFlash(color)
     cancelEvent(flashEvent)
     flashEvent = nil
-    for _, id in ipairs({ 'flash', 'keyholeFlash' }) do
+    -- Forcing has the ball, which is always visible, picking has the light inside the keyhole.
+    for _, id in ipairs({ 'flash', 'ball', 'keyholeFlash' }) do
         local widget = bar:getChildById(id)
-        widget:setImageColor(color)
-        widget:show()
+        if widget then
+            widget:setImageColor(color)
+            widget:show()
+        end
     end
 end
 
@@ -108,7 +123,8 @@ local function getElapsed()
     return math.max(0, math.floor(g_clock.millis() - session.startedAt))
 end
 
--- Way of a key in percent, 100 is the middle of the keyhole. Keys speed up like the marker in game_gathering.
+-- Way of a key in percent, 100 is the middle of the keyhole. A ring has vanished at 100.
+-- Both speed up like the marker in game_gathering.
 local function getWay(index, elapsed)
     local onTrack = math.max(0, elapsed - session.times[index] + session.travelMs)
     return 100 * (onTrack / session.travelMs) ^ 2
@@ -128,6 +144,43 @@ local function updateKeys(elapsed)
     end
 end
 
+local function updateRing(elapsed)
+    local ring = bar:getChildById('ring')
+    local radius = RING_RADIUS * (1 - getWay(session.index, elapsed) / 100)
+    local visible = elapsed >= session.times[session.index] - session.travelMs and radius >= 1
+    ring:setVisible(visible)
+    if not visible then
+        return
+    end
+
+    local imageRadius = RING_RADIUS
+    for _, candidate in ipairs(RING_IMAGES) do
+        if candidate >= radius then
+            imageRadius = candidate
+            break
+        end
+    end
+    if session.ringImage ~= imageRadius then
+        session.ringImage = imageRadius
+        ring:setImageSource('/modules/game_lockpicking/images/ring_' .. imageRadius)
+    end
+    -- An even size keeps the ring centred on the ball.
+    local size = 2 * math.floor((imageRadius + RING_PAD) * radius / imageRadius + 0.5)
+    ring:setSize({ width = size, height = size })
+end
+
+local function updateCounter()
+    bar:getChildById('counter'):setText(session.index .. '/' .. #session.times)
+end
+
+local function updateWidgets(elapsed)
+    if session.force then
+        updateRing(elapsed)
+    else
+        updateKeys(elapsed)
+    end
+end
+
 local function send(action, data)
     local protocol = g_game.getProtocolGame()
     if not protocol then
@@ -140,7 +193,7 @@ local function send(action, data)
     protocol:sendExtendedJSONOpcode(LOCKPICKING_OPCODE, data)
 end
 
--- Freezes the keys until the server answers.
+-- Freezes the minigame until the server answers.
 local function waitForResult()
     session.finished = true
     cancelEvent(frameEvent)
@@ -150,8 +203,11 @@ end
 
 local function onMistake()
     showFlash(MISS_COLOR)
-    local widget = session.widgets[session.index]
-    widget:setColor(MISS_COLOR)
+    if session.force then
+        bar:getChildById('ring'):setImageColor(MISS_COLOR)
+    else
+        session.widgets[session.index]:setColor(MISS_COLOR)
+    end
     waitForResult()
 end
 
@@ -162,8 +218,8 @@ local function onFrame()
     end
 
     local elapsed = getElapsed()
-    updateKeys(elapsed)
-    if getWay(session.index, elapsed) > 100 + session.zone then
+    updateWidgets(elapsed)
+    if getWay(session.index, elapsed) > 100 + session.lateZone then
         send('miss')
         onMistake()
         return
@@ -174,26 +230,38 @@ end
 local function pressKey(key)
     local elapsed = getElapsed()
     local index = session.index
-    updateKeys(elapsed)
+    if session.force and elapsed < session.times[index] - session.travelMs then
+        return -- no ring yet
+    end
+    updateWidgets(elapsed)
     send('press', { index = index, key = key, elapsedMs = elapsed })
 
-    if key ~= session.keys:sub(index, index) or math.abs(getWay(index, elapsed) - 100) > session.zone then
+    local way = getWay(index, elapsed)
+    if key ~= session.keys:sub(index, index) or way < 100 - session.zone or way > 100 + session.lateZone then
         onMistake()
         return
     end
 
-    session.widgets[index]:hide()
+    if session.force then
+        bar:getChildById('ring'):hide()
+    else
+        session.widgets[index]:hide()
+    end
     showFlash(HIT_COLOR)
     if index == #session.times then
         waitForResult()
         return
     end
     session.index = index + 1
+    if session.force then
+        updateCounter()
+    end
     flashEvent = scheduleEvent(hideFlash, HIT_FLASH_MS)
 end
 
 local function isStartValid(data)
-    if type(data.keys) ~= 'string' or not data.keys:match('^[WSAD]+$') or #data.keys > MAX_KEYS or
+    local pattern = data.mode == 'force' and '^F+$' or '^[WSAD]+$'
+    if type(data.keys) ~= 'string' or not data.keys:match(pattern) or #data.keys > MAX_KEYS or
         type(data.times) ~= 'table' or #data.times ~= #data.keys or
         type(data.travelMs) ~= 'number' or data.travelMs <= 0 or type(data.zone) ~= 'number' or data.zone <= 0 then
         return false
@@ -218,7 +286,8 @@ local function startSession(data)
     end
 
     destroyBar()
-    bar = g_ui.loadUI('lockpicking', modules.game_interface.getMapPanel())
+    local force = data.mode == 'force'
+    bar = g_ui.loadUI(force and 'lockforcing' or 'lockpicking', modules.game_interface.getMapPanel())
     if not bar then
         g_logger.error('[Lockpicking] The minigame could not be created.')
         return
@@ -226,22 +295,30 @@ local function startSession(data)
 
     session = {
         id = data.sessionId,
+        force = force,
         keys = data.keys,
         times = data.times,
         travelMs = data.travelMs,
         zone = data.zone,
+        lateZone = force and 0 or data.zone, -- a ring cannot shrink any further
         index = 1,
         widgets = {},
         startedAt = g_clock.millis()
     }
-    bar:getChildById('zone'):setWidth(math.floor(2 * TRACK_RADIUS * session.zone / 100 + 0.5))
-    for index = 1, #session.keys do
-        local widget = g_ui.createWidget('LockpickingKey', bar)
-        widget:setText(session.keys:sub(index, index))
-        session.widgets[index] = widget
+    if force then
+        local size = 2 * math.floor(RING_RADIUS * session.zone / 100 + 0.5)
+        bar:getChildById('ball'):setSize({ width = size, height = size })
+        updateCounter()
+    else
+        bar:getChildById('zone'):setWidth(math.floor(2 * TRACK_RADIUS * session.zone / 100 + 0.5))
+        for index = 1, #session.keys do
+            local widget = g_ui.createWidget('LockpickingKey', bar)
+            widget:setText(session.keys:sub(index, index))
+            session.widgets[index] = widget
+        end
     end
     player:attachWidget(bar)
-    lockInput()
+    lockInput(force and FORCE_KEYS or PICK_KEYS)
     onFrame()
 end
 
@@ -278,8 +355,8 @@ local function onExtendedOpcode(_, _, data)
 end
 
 local function getLockpickingKey(keyCode, keyboardModifiers)
-    if inputLocked and (keyboardModifiers == KeyboardNoModifier or keyboardModifiers == KeyboardShiftModifier) then
-        return KEYS[keyCode]
+    if lockedKeys and (keyboardModifiers == KeyboardNoModifier or keyboardModifiers == KeyboardShiftModifier) then
+        return lockedKeys[keyCode]
     end
 end
 
@@ -321,8 +398,8 @@ function terminate()
     destroyBar()
     cancelEvent(unlockEvent)
     unlockEvent = nil
-    if inputLocked then
-        inputLocked = false
+    if lockedKeys then
+        lockedKeys = nil
         setChatEditable(true)
     end
 end

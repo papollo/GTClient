@@ -1,0 +1,62 @@
+UIWidget
+  id: lockforcingBar
+  size: 176 176
+  margin-left: -88
+  margin-top: -176
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: flash
+    anchors.centerIn: parent
+    size: 144 144
+    image-source: images/glow
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: lock
+    anchors.centerIn: parent
+    size: 120 120
+    image-source: images/padlock
+    phantom: true
+
+  UIWidget
+    id: ball
+    anchors.centerIn: parent
+    size: 28 28
+    image-source: images/ball
+    phantom: true
+
+  GothicLabel
+    id: key
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    size: 20 18
+    text: F
+    text-align: center
+    background-color: #1b1410e6
+    border-width: 1
+    border-color: #d8ad62
+    phantom: true
+
+  GothicLabel
+    id: counter
+    anchors.top: key.top
+    anchors.left: key.right
+    margin-left: 4
+    size: 32 18
+    text-align: center
+    background-color: #1b1410e6
+    border-width: 1
+    border-color: #d8ad62
+    phantom: true
+
+  UIWidget
+    id: ring
+    anchors.centerIn: parent
+    size: 164 164
+    image-source: images/ring_80
+    visible: false
+    phantom: true

@@ -1,6 +1,6 @@
 Module
   name: game_lockpicking
-  description: Displays the lockpicking minigame above the player
+  description: Displays the lockpicking and lock forcing minigame above the player
   author: Gothic Tales
   sandboxed: true
   scripts: [ lockpicking ]
