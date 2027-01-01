@@ -28,6 +28,7 @@ Module
     - game_bosshud
     - game_combatlogout
     - game_gathering
+    - game_lockpicking
     - game_containers
     - game_viplist
     - game_battle

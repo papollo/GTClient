@@ -1,0 +1,62 @@
+LockpickingKey < GothicLabel
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-top: 55
+  size: 22 22
+  image-source: images/key
+  text-align: center
+  visible: false
+  phantom: true
+
+UIWidget
+  id: lockpickingBar
+  size: 320 144
+  margin-left: -160
+  margin-top: -160
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: flash
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    size: 144 144
+    image-source: images/glow
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: track
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 51
+    size: 320 30
+    image-source: images/track
+    phantom: true
+
+  UIWidget
+    id: lock
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12
+    size: 120 120
+    image-source: images/lock
+    phantom: true
+
+  UIWidget
+    id: keyholeFlash
+    anchors.fill: lock
+    image-source: images/keyhole_glow
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: zone
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 52
+    size: 24 28
+    background-color: #ffffff40
+    border-width: 1
+    border-color: #ffffff
+    phantom: true

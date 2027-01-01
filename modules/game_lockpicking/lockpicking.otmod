@@ -1,0 +1,11 @@
+Module
+  name: game_lockpicking
+  description: Displays the lockpicking minigame above the player
+  author: Gothic Tales
+  sandboxed: true
+  scripts: [ lockpicking ]
+  dependencies:
+    - game_interface
+    - game_console
+  @onLoad: init()
+  @onUnload: terminate()
