@@ -3,13 +3,14 @@
 local GATHERING_OPCODE = 226
 local PROTOCOL_VERSION = 1
 local FRAME_INTERVAL = 16
-local RESULT_DISPLAY_MS = 450
+local RESULT_DISPLAY_MS = 600
 local RESULT_TIMEOUT_MS = 3000
 local KEY_RELEASE_INTERVAL = 50
+local FLASH_WIDTH = 8 -- glow shown around the frame after a hit or a miss (images/glow.png)
 local FRAME_WIDTH = 3 -- margin of the track inside the frame
 local TRACK_BORDER = 1
-local PERFECT_COLOR = '#ffd75e'
-local MISS_COLOR = '#b04a3a'
+local PERFECT_COLOR = '#ffd21f'
+local MISS_COLOR = '#e8291c'
 local FRAME_COLOR = '#d8ad62'
 local ZONE_COLOR = '#3f9d3f'
 
@@ -83,7 +84,7 @@ end
 
 -- Taken from the bar, whose size is known before the first layout.
 local function getTrackWidth()
-    return bar:getWidth() - 2 * (FRAME_WIDTH + TRACK_BORDER)
+    return bar:getWidth() - 2 * (FLASH_WIDTH + FRAME_WIDTH + TRACK_BORDER)
 end
 
 local function updateMarker(elapsed)
@@ -149,6 +150,7 @@ local function startRound(data)
     zone:setWidth(math.floor(width * data.zoneEnd / 100 + 0.5) - zoneLeft)
     zone:setBackgroundColor(ZONE_COLOR)
     bar:getChildById('frame'):setBorderColor(FRAME_COLOR)
+    bar:getChildById('flash'):hide()
 
     local counter = bar:getChildById('counter')
     counter:setText(session.round .. '/' .. session.rounds)
@@ -159,6 +161,9 @@ end
 local function showColors(perfect)
     local color = perfect and PERFECT_COLOR or MISS_COLOR
     bar:getChildById('frame'):setBorderColor(color)
+    local flash = bar:getChildById('flash')
+    flash:setImageColor(color)
+    flash:show()
     bar:recursiveGetChildById(perfect and 'zone' or 'marker'):setBackgroundColor(color)
 end
 

@@ -1,10 +1,21 @@
 UIWidget
   id: gatheringBar
-  size: 156 46
-  margin-left: -78
+  size: 172 54
+  margin-left: -86
   margin-top: -66
   phantom: true
   focusable: false
+
+  UIWidget
+    id: flash
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 40
+    image-source: images/glow
+    image-border: 8
+    visible: false
+    phantom: true
 
   GothicLabel
     id: key
@@ -35,6 +46,9 @@ UIWidget
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
+    margin-left: 8
+    margin-right: 8
+    margin-bottom: 8
     height: 24
     background-color: #3a2818
     border-width: 2
