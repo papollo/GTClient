@@ -27,6 +27,7 @@ Module
     - game_pvparenahud
     - game_bosshud
     - game_combatlogout
+    - game_gathering
     - game_containers
     - game_viplist
     - game_battle

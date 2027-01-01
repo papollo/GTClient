@@ -1,0 +1,74 @@
+UIWidget
+  id: gatheringBar
+  size: 156 46
+  margin-left: -78
+  margin-top: -66
+  phantom: true
+  focusable: false
+
+  GothicLabel
+    id: key
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    size: 20 18
+    text: F
+    text-align: center
+    background-color: #1b1410e6
+    border-width: 1
+    border-color: #d8ad62
+    phantom: true
+
+  GothicLabel
+    id: counter
+    anchors.top: key.top
+    anchors.left: key.right
+    margin-left: 4
+    size: 32 18
+    text-align: center
+    background-color: #1b1410e6
+    border-width: 1
+    border-color: #d8ad62
+    phantom: true
+
+  UIWidget
+    id: frame
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 24
+    background-color: #3a2818
+    border-width: 2
+    border-color: #d8ad62
+    phantom: true
+
+    UIWidget
+      id: track
+      anchors.fill: parent
+      margin: 3
+      background-color: #0d0907
+      border-width: 1
+      border-color: #000000
+      phantom: true
+
+      UIWidget
+        id: zone
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin-top: 1
+        margin-bottom: 1
+        width: 20
+        background-color: #3f9d3f
+        phantom: true
+
+      UIWidget
+        id: marker
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin-top: 1
+        margin-bottom: 1
+        margin-left: 1
+        width: 3
+        background-color: #ffffff
+        phantom: true

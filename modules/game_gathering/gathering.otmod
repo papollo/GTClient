@@ -1,0 +1,11 @@
+Module
+  name: game_gathering
+  description: Displays the gathering timing bar above the player
+  author: Gothic Tales
+  sandboxed: true
+  scripts: [ gathering ]
+  dependencies:
+    - game_interface
+    - game_console
+  @onLoad: init()
+  @onUnload: terminate()
