@@ -295,6 +295,17 @@ local PreviewOptions = {
     ["showEffects"] = onShowEffectsChange
 }
 
+local function configureOutfitAddons(outfitType)
+    for _, outfitData in ipairs(ServerData.outfits) do
+        if outfitData[1] == outfitType then
+            configureAddons(outfitData[3])
+            return
+        end
+    end
+
+    configureAddons(0)
+end
+
 function create(player, outfitList, creatureMount, mountList, familiarList, wingsList, auraList, effectsList, shaderList)
     if ignoreNextOutfitWindow and g_clock.millis() < ignoreNextOutfitWindow + 1000 then
         return
@@ -374,20 +385,7 @@ function create(player, outfitList, creatureMount, mountList, familiarList, wing
         end
     end
 
-    if currentOutfit.addons == 3 then
-        window.configure.addon1.check:setChecked(true)
-        window.configure.addon2.check:setChecked(true)
-    elseif currentOutfit.addons == 2 then
-        window.configure.addon1.check:setChecked(false)
-        window.configure.addon2.check:setChecked(true)
-    elseif currentOutfit.addons == 1 then
-        window.configure.addon1.check:setChecked(true)
-        window.configure.addon2.check:setChecked(false)
-    end
-    window.configure.addon1.check.onCheckChange = onAddonChange
-    window.configure.addon2.check.onCheckChange = onAddonChange
-
-    configureAddons(currentOutfit.addons)
+    configureOutfitAddons(tempOutfit.type)
 
     movementCheck = window.preview.panel.movement
     showFloorCheck = window.preview.options.showFloor.check
@@ -1183,12 +1181,7 @@ function onPresetSelect(list, focusedChild, unfocusedChild, reason)
         local preset = settings.presets[presetId]
         tempOutfit = table.copy(preset.outfit)
 
-        for _, outfitData in ipairs(ServerData.outfits) do
-            if tempOutfit.type == outfitData[1] then
-                configureAddons(outfitData[3])
-                break
-            end
-        end
+        configureOutfitAddons(tempOutfit.type)
 
         if g_game.getFeature(GamePlayerMounts) then
             window.configure.mount.check:setChecked(preset.mounted and tempOutfit.mount > 0)
